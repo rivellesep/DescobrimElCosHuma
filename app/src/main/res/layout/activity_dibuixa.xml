@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".DibuixaActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <ImageView
+        android:id="@+id/btnGuardar"
+        android:layout_width="53dp"
+        android:layout_height="49.7dp"
+        android:layout_marginTop="17dp"
+        android:layout_marginEnd="13dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/desc_guardar"
+        android:focusable="true"
+        android:src="@drawable/btn_guardar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Pissarra (y=103.3dp, h=349dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocLlenc"
+        style="@style/Bloc"
+        android:layout_height="349dp"
+        app:layout_constraintVertical_bias="0.3550">
+
+        <ImageView
+            android:id="@+id/imgLlenc"
+            android:layout_width="288.3dp"
+            android:layout_height="349dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/llenc"
+            android:importantForAccessibility="no" />
+
+        <!-- "DIBUIXA: CARA" -->
+        <ImageView
+            android:id="@+id/imgTitolParaula"
+            android:layout_width="210.3dp"
+            android:layout_height="41.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="78dp"
+            android:layout_marginTop="18.4dp"
+            android:src="@drawable/titol_dibuixa_cara"
+            android:importantForAccessibility="no" />
+
+        <View
+            android:layout_width="244.7dp"
+            android:layout_height="0.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="63.3dp"
+            android:layout_marginTop="73dp"
+            android:background="@color/gris_linia" />
+
+        <!-- Dibuix de fons per resseguir -->
+        <ImageView
+            android:id="@+id/imgGuia"
+            android:layout_width="185.3dp"
+            android:layout_height="180dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="88.7dp"
+            android:layout_marginTop="126dp"
+            android:src="@drawable/guia_cara"
+            android:importantForAccessibility="no" />
+
+        <!-- Zona on anirà la vista de dibuix (buida) -->
+        <FrameLayout
+            android:id="@+id/zonaDibuix"
+            android:layout_width="286dp"
+            android:layout_height="346dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38dp"
+            android:layout_marginTop="0dp" />
+
+    </FrameLayout>
+
+    <!-- Eines i colors (y=481dp, h=110.7dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocEines"
+        style="@style/Bloc"
+        android:layout_height="110.7dp"
+        app:layout_constraintVertical_bias="0.9087">
+
+        <!-- Eines -->
+        <ImageView
+            android:id="@+id/einaLlapis"
+            android:layout_width="54.3dp"
+            android:layout_height="58dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="58.7dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/eina_llapis"
+            android:contentDescription="@string/desc_llapis"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/einaPinzell"
+            android:layout_width="54.3dp"
+            android:layout_height="57.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="123dp"
+            android:layout_marginTop="0.7dp"
+            android:src="@drawable/eina_pinzell"
+            android:contentDescription="@string/desc_pinzell"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/einaGoma"
+            android:layout_width="54.7dp"
+            android:layout_height="57.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="187.3dp"
+            android:layout_marginTop="0.7dp"
+            android:src="@drawable/eina_goma"
+            android:contentDescription="@string/desc_goma"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/einaPaperera"
+            android:layout_width="55dp"
+            android:layout_height="57dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="251dp"
+            android:layout_marginTop="0.7dp"
+            android:src="@drawable/eina_paperera"
+            android:contentDescription="@string/desc_paperera"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Colors (el vermell és el seleccionat al Figma) -->
+        <ImageView
+            android:id="@+id/colorNegre"
+            android:layout_width="37.3dp"
+            android:layout_height="37.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="34.7dp"
+            android:layout_marginTop="68.7dp"
+            android:src="@drawable/color_negre"
+            android:contentDescription="@string/desc_color_negre"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorVermell"
+            android:layout_width="46dp"
+            android:layout_height="46.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="73.3dp"
+            android:layout_marginTop="64dp"
+            android:src="@drawable/color_vermell"
+            android:contentDescription="@string/desc_color_vermell"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorTaronja"
+            android:layout_width="39.3dp"
+            android:layout_height="37.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="118.7dp"
+            android:layout_marginTop="68.3dp"
+            android:src="@drawable/color_taronja"
+            android:contentDescription="@string/desc_color_taronja"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorGroc"
+            android:layout_width="38dp"
+            android:layout_height="37.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="162.7dp"
+            android:layout_marginTop="68dp"
+            android:src="@drawable/color_groc"
+            android:contentDescription="@string/desc_color_groc"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorVerd"
+            android:layout_width="37dp"
+            android:layout_height="37.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="206.3dp"
+            android:layout_marginTop="68.7dp"
+            android:src="@drawable/color_verd"
+            android:contentDescription="@string/desc_color_verd"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorBlau"
+            android:layout_width="37dp"
+            android:layout_height="38dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="249.3dp"
+            android:layout_marginTop="67.7dp"
+            android:src="@drawable/color_blau"
+            android:contentDescription="@string/desc_color_blau"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/colorLila"
+            android:layout_width="37dp"
+            android:layout_height="37.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="68.7dp"
+            android:src="@drawable/color_lila"
+            android:contentDescription="@string/desc_color_lila"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+    <!-- Avís "DIBUIX GUARDAT!" (amagat) -->
+    <include
+        android:id="@+id/avisGuardat"
+        layout="@layout/toast_dibuix_guardat"
+        android:layout_width="280dp"
+        android:layout_height="82.7dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. Sempre clar: el disseny no té mode fosc. -->
+    <style name="Base.Theme.DescobrimElCosHuma" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/crema</item>
+        <item name="colorPrimary">@color/fosc</item>
+        <item name="colorAccent">@color/taronja</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">@font/comic_neue_bold_italic</item>
+        <item name="fontFamily">@font/comic_neue_bold_italic</item>
+    </style>
+
+    <style name="Theme.DescobrimElCosHuma" parent="Base.Theme.DescobrimElCosHuma" />
+
+    <!-- Tema per als popups (Dialog) -->
+    <style name="Theme.DescobrimElCosHuma.Popup" parent="Theme.Material3.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:fontFamily">@font/comic_neue_bold_italic</item>
+    </style>
+</resources>

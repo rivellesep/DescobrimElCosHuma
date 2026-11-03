@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".DibuixaSeleccioActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <ImageView
+        android:id="@+id/btnInfo"
+        style="@style/BotoInfo" />
+
+    <!-- Títol (y=84.3dp, h=88.3dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocTitol"
+        style="@style/Bloc"
+        android:layout_height="88.3dp"
+        app:layout_constraintVertical_bias="0.1528">
+
+        <ImageView
+            android:id="@+id/imgTitol"
+            android:layout_width="247.3dp"
+            android:layout_height="88.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="57.7dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/titol_dibuixa"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <!-- Graella 4x4 de paraules (les 2 primeres amb check, com al Figma) (y=206dp, h=290.7dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocCaselles"
+        style="@style/Bloc"
+        android:layout_height="290.7dp"
+        app:layout_constraintVertical_bias="0.5898">
+
+        <FrameLayout
+            android:id="@+id/casella1"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="36dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella1"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella2"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="110dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella2"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella3"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="188.7dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella3"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella4"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="266.7dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella4"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella5"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="36dp"
+            android:layout_marginTop="76dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella5"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella6"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="110dp"
+            android:layout_marginTop="76dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella6"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella7"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="188.7dp"
+            android:layout_marginTop="76dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella7"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella8"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="266.7dp"
+            android:layout_marginTop="76dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella8"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella9"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="36dp"
+            android:layout_marginTop="152dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella9"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella10"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="110dp"
+            android:layout_marginTop="152dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella10"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella11"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="188.7dp"
+            android:layout_marginTop="152dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella11"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella12"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="266.7dp"
+            android:layout_marginTop="152dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella12"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella13"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="36dp"
+            android:layout_marginTop="228dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella13"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella14"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="110dp"
+            android:layout_marginTop="228dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella14"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella15"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="188.7dp"
+            android:layout_marginTop="228dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella15"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/casella16"
+            android:layout_width="61dp"
+            android:layout_height="62.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="266.7dp"
+            android:layout_marginTop="228dp"
+            android:background="@drawable/casella"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/checkCasella16"
+                android:layout_width="52.3dp"
+                android:layout_height="48.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="4.7dp"
+                android:layout_marginTop="6.3dp"
+                android:src="@drawable/check_verd"
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!-- Fletxa següent (y=528.7dp, h=60dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocSeguent"
+        style="@style/Bloc"
+        android:layout_height="60dp"
+        app:layout_constraintVertical_bias="0.9116">
+
+        <ImageView
+            android:id="@+id/btnSeguent"
+            android:layout_width="91dp"
+            android:layout_height="60dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="134.3dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/btn_seguent"
+            android:contentDescription="@string/desc_seguent"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

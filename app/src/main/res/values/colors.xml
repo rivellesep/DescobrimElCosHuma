@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta del disseny (Figma) -->
+    <color name="crema">#FFF6E5</color>              <!-- fons de totes les pantalles -->
+    <color name="fosc">#3B2F4A</color>               <!-- text, vores i botons foscos -->
+    <color name="beix">#F7E2BD</color>               <!-- panells "Arrossega..." -->
+    <color name="verd">#5FB760</color>               <!-- encert, comptador complet, etiquetes -->
+    <color name="taronja">#E89B2C</color>            <!-- anell del punt actiu / forat actiu -->
+    <color name="vermell_portada">#D91921</color>
+    <color name="gris_camp">#D9D9D9</color>          <!-- camp de contrasenya -->
+    <color name="gris_linia">#808080</color>         <!-- línia sota "Dibuixa: Cara" -->
+    <color name="gris_vora">#B8B8B8</color>
+    <color name="ombra_suau">#BBB6C0</color>
+    <color name="verd_toast">#B2FFAE</color>         <!-- "Dibuix guardat!" -->
+
+    <!-- Puzzle -->
+    <color name="forat">#F3E3C4</color>
+    <color name="forat_vora">#A0928D</color>
+    <color name="forat_interrogant">#C9B48F</color>
+    <color name="forat_actiu">#FDEEB8</color>
+    <color name="graella">#000000</color>
+
+    <!-- Relaciona -->
+    <color name="paraula_buida_vora">#BFAD9B</color>
+
+    <!-- Estrelles -->
+    <color name="estrella_groga">#F5C936</color>
+    <color name="estrella_rosa">#E8457A</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Punt fosc amb anell taronja (Relaciona: punt on es pot deixar una paraula) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/taronja" />
+        </shape>
+    </item>
+    <item android:left="1.8dp" android:top="1.8dp" android:right="1.8dp" android:bottom="1.8dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/fosc" />
+        </shape>
+    </item>
+</layer-list>

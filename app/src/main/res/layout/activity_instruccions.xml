@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".InstruccionsActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <!-- Cos (y=171dp, h=468.3dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocCos"
+        style="@style/Bloc"
+        android:layout_height="468.3dp"
+        app:layout_constraintVertical_bias="0.9959">
+
+        <ImageView
+            android:id="@+id/imgCos"
+            android:layout_width="260dp"
+            android:layout_height="468.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="19.7dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/cos_huma"
+            android:importantForAccessibility="no" />
+
+        <!-- Ona de so (la veu) -->
+        <ImageView
+            android:id="@+id/imgOnaSo"
+            android:layout_width="51dp"
+            android:layout_height="46dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.3dp"
+            android:layout_marginTop="32.3dp"
+            android:src="@drawable/ona_so"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/btnSeguent"
+            android:layout_width="83dp"
+            android:layout_height="58dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="258.3dp"
+            android:layout_marginTop="65dp"
+            android:src="@drawable/btn_fletxa"
+            android:contentDescription="@string/desc_seguent"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

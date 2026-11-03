@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".NivellsRelacionaActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <ImageView
+        android:id="@+id/btnInfo"
+        style="@style/BotoInfo" />
+
+    <!-- Títol (y=82.7dp, h=86dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocTitol"
+        style="@style/Bloc"
+        android:layout_height="86dp"
+        app:layout_constraintVertical_bias="0.1493">
+
+        <ImageView
+            android:id="@+id/imgTitol"
+            android:layout_width="240.3dp"
+            android:layout_height="86dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="61dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/titol_relaciona"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <!-- Nivells (y=221.7dp, h=244dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocNivells"
+        style="@style/Bloc"
+        android:layout_height="244dp"
+        app:layout_constraintVertical_bias="0.5598">
+
+        <!-- Nivell 1 -->
+        <FrameLayout
+            android:id="@+id/btnNivell1"
+            android:layout_width="304.7dp"
+            android:layout_height="77.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="28.7dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/marc_nivell_1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/desc_nivell_1">
+
+            <ImageView
+                android:layout_width="118.3dp"
+                android:layout_height="49.7dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="101dp"
+                android:layout_marginTop="12.3dp"
+                android:src="@drawable/text_nivell_facil"
+                android:importantForAccessibility="no" />
+
+        </FrameLayout>
+
+        <!-- Nivell 2 -->
+        <FrameLayout
+            android:id="@+id/btnNivell2"
+            android:layout_width="304.7dp"
+            android:layout_height="77dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="28.7dp"
+            android:layout_marginTop="84dp"
+            android:background="@drawable/marc_nivell_2"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/desc_nivell_2">
+
+            <ImageView
+                android:layout_width="124.3dp"
+                android:layout_height="43.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="96.6dp"
+                android:layout_marginTop="13.6dp"
+                android:src="@drawable/text_nivell_mitja"
+                android:importantForAccessibility="no" />
+
+        </FrameLayout>
+
+        <!-- Nivell 3 -->
+        <FrameLayout
+            android:id="@+id/btnNivell3"
+            android:layout_width="304.7dp"
+            android:layout_height="76dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="28.7dp"
+            android:layout_marginTop="168dp"
+            android:background="@drawable/marc_nivell_3"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/desc_nivell_3">
+
+            <ImageView
+                android:layout_width="157.7dp"
+                android:layout_height="49dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="81.6dp"
+                android:layout_marginTop="8.6dp"
+                android:src="@drawable/text_nivell_dificil"
+                android:importantForAccessibility="no" />
+
+        </FrameLayout>
+
+        <!-- Check nivell 1 completat -->
+        <ImageView
+            android:id="@+id/checkNivell1"
+            android:layout_width="52.3dp"
+            android:layout_height="48.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="16.4dp"
+            android:src="@drawable/check_verd"
+            android:contentDescription="@string/desc_completat"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/checkNivell2"
+            android:layout_width="52.3dp"
+            android:layout_height="48.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="104.7dp"
+            android:src="@drawable/check_verd"
+            android:contentDescription="@string/desc_completat"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/checkNivell3"
+            android:layout_width="52.3dp"
+            android:layout_height="48.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="188.7dp"
+            android:src="@drawable/check_verd"
+            android:contentDescription="@string/desc_completat"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

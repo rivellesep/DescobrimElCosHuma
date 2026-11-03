@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".IdiomesActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <!-- Idiomes (y=178.3dp, h=327.3dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocIdiomes"
+        style="@style/Bloc"
+        android:layout_height="327.3dp"
+        app:layout_constraintVertical_bias="0.5702">
+
+        <ImageView
+            android:id="@+id/btnCatala"
+            android:layout_width="257.3dp"
+            android:layout_height="168dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="55.3dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/idioma_catala"
+            android:contentDescription="@string/desc_catala"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/btnAngles"
+            android:layout_width="241.7dp"
+            android:layout_height="144.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="69dp"
+            android:layout_marginTop="183dp"
+            android:src="@drawable/idioma_angles"
+            android:contentDescription="@string/desc_angles"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

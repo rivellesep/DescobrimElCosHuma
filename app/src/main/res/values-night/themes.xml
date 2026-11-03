@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- El disseny només té versió clara: en mode fosc es fa servir el mateix tema. -->
+    <style name="Base.Theme.DescobrimElCosHuma" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/crema</item>
+        <item name="colorPrimary">@color/fosc</item>
+        <item name="colorAccent">@color/taronja</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">@font/comic_neue_bold_italic</item>
+        <item name="fontFamily">@font/comic_neue_bold_italic</item>
+    </style>
+</resources>

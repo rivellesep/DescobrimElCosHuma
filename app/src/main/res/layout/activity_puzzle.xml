@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".PuzzleActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere" />
+
+    <TextView
+        android:id="@+id/txtComptador"
+        style="@style/Comptador"
+        android:text="@string/comptador_inicial" />
+
+    <!-- Tauler del puzzle (y=102.3dp, h=383.7dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocTauler"
+        style="@style/Bloc"
+        android:layout_height="383.7dp"
+        app:layout_constraintVertical_bias="0.3991">
+
+        <View
+            android:id="@+id/tauler"
+            android:layout_width="290.3dp"
+            android:layout_height="383.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="36.3dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/bg_tauler" />
+
+        <ImageView
+            android:id="@+id/imgCos"
+            android:layout_width="158dp"
+            android:layout_height="347.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="104dp"
+            android:layout_marginTop="24.4dp"
+            android:src="@drawable/cos_puzzle"
+            android:importantForAccessibility="no" />
+
+        <!-- Graella 2x5 -->
+        <View
+            android:layout_width="1.7dp"
+            android:layout_height="379.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="180.8dp"
+            android:layout_marginTop="2dp"
+            android:background="@color/graella" />
+
+        <View
+            android:layout_width="286.3dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="81.9dp"
+            android:background="@color/graella" />
+
+        <View
+            android:layout_width="286.3dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="161.5dp"
+            android:background="@color/graella" />
+
+        <View
+            android:layout_width="286.3dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="240.9dp"
+            android:background="@color/graella" />
+
+        <View
+            android:layout_width="286.3dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="312.2dp"
+            android:background="@color/graella" />
+
+        <!-- Forat buit -->
+        <FrameLayout
+            android:id="@+id/forat1"
+            android:layout_width="142.3dp"
+            android:layout_height="80dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.7dp"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <!-- Forat buit -->
+        <FrameLayout
+            android:id="@+id/forat2"
+            android:layout_width="142.7dp"
+            android:layout_height="78dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="163dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!-- Safata de peces (y=497dp, h=133.7dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocSafata"
+        style="@style/Bloc"
+        android:layout_height="133.7dp"
+        app:layout_constraintVertical_bias="0.9816">
+
+        <FrameLayout
+            android:id="@+id/safata"
+            android:layout_width="321.7dp"
+            android:layout_height="133.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/bg_panell">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:paddingEnd="2.7dp"
+                android:gravity="center_horizontal"
+                android:text="@string/arrossega_peces"
+                android:textSize="13sp"
+                style="@style/TextTitol" />
+
+            <!-- Peça arrossegable -->
+            <FrameLayout
+                android:id="@+id/peca1"
+                android:layout_width="146.3dp"
+                android:layout_height="84dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="12.2dp"
+                android:layout_marginTop="25.3dp"
+                android:background="@drawable/bg_peca_puzzle"
+                android:rotation="6">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="1.7dp"
+                    android:layout_marginTop="1.7dp"
+                    android:layout_marginEnd="5.7dp"
+                    android:layout_marginBottom="5.7dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/peca_f1_c2" />
+
+            </FrameLayout>
+
+            <!-- Peça arrossegable -->
+            <FrameLayout
+                android:id="@+id/peca2"
+                android:layout_width="146.3dp"
+                android:layout_height="84dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="163.8dp"
+                android:layout_marginTop="27dp"
+                android:background="@drawable/bg_peca_puzzle"
+                android:rotation="-4">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="1.7dp"
+                    android:layout_marginTop="1.7dp"
+                    android:layout_marginEnd="5.7dp"
+                    android:layout_marginBottom="5.7dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/peca_f3_c1" />
+
+            </FrameLayout>
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!-- Estrelles de celebració (amagades fins que s'acaba el joc) (y=85dp, h=405dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocEstrelles"
+        style="@style/Bloc"
+        android:layout_height="405dp"
+        app:layout_constraintVertical_bias="0.3617"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="159.3dp"
+            android:layout_marginTop="3.8dp"
+            android:src="@drawable/estrella_verda"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="10.7dp"
+            android:src="@drawable/estrella_rosa"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="27.6dp"
+            android:layout_height="27.6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="13.5dp"
+            android:layout_marginTop="17.7dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="312.3dp"
+            android:layout_marginTop="164.8dp"
+            android:src="@drawable/estrella_verda"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="3.5dp"
+            android:layout_marginTop="191.5dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="29dp"
+            android:layout_height="29dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="301.5dp"
+            android:layout_marginTop="345.2dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="8.7dp"
+            android:layout_marginTop="370.5dp"
+            android:src="@drawable/estrella_rosa"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <!-- Targeta "MOLT BÉ!" (amagada fins que s'acaba el joc) (y=497dp, h=131.7dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocMoltBe"
+        style="@style/Bloc"
+        android:layout_height="131.7dp"
+        app:layout_constraintVertical_bias="0.9778"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/targetaMoltBe"
+            android:layout_width="321dp"
+            android:layout_height="131.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/bg_targeta">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_horizontal"
+                android:paddingEnd="2.7dp"
+                android:text="@string/molt_be"
+                android:textColor="@color/verd"
+                android:textSize="36sp"
+                style="@style/TextTitol" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="56.7dp"
+                android:gravity="center_horizontal"
+                android:paddingEnd="2.7dp"
+                android:text="@string/puzzle_completat"
+                android:textSize="15sp"
+                style="@style/TextCos" />
+
+            <TextView
+                android:id="@+id/btnTornarAJugar"
+                style="@style/BotoFosc"
+                android:layout_width="173dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="73.3dp"
+                android:layout_marginTop="89.7dp"
+                android:text="@string/tornar_a_jugar"
+                android:textSize="15sp" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".MenuActivity">
+
+    <!-- Títol "ANEM A APENDRE!" (y=38dp, h=60.3dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocTitol"
+        style="@style/Bloc"
+        android:layout_height="60.3dp"
+        app:layout_constraintVertical_bias="0.0656">
+
+        <ImageView
+            android:id="@+id/imgTitol"
+            android:layout_width="295dp"
+            android:layout_height="58dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="31.3dp"
+            android:layout_marginTop="0.3dp"
+            android:src="@drawable/titol_anem_apendre"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="292.3dp"
+            android:layout_height="3.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="37.7dp"
+            android:layout_marginTop="57dp"
+            android:src="@drawable/linia_titol_menu"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <!-- Les 5 activitats (y=128dp, h=380dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocActivitats"
+        style="@style/Bloc"
+        android:layout_height="380dp"
+        app:layout_constraintVertical_bias="0.4923">
+
+        <ImageView
+            android:id="@+id/btnPronunciacio"
+            android:layout_width="101dp"
+            android:layout_height="108.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="21.3dp"
+            android:layout_marginTop="0.7dp"
+            android:src="@drawable/btn_pronunciacio"
+            android:contentDescription="@string/desc_pronunciacio"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:layout_width="131.3dp"
+            android:layout_height="19.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="112.3dp"
+            android:src="@drawable/text_menu_pronunciacio"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/btnRelaciona"
+            android:layout_width="107dp"
+            android:layout_height="110.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="233.7dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/btn_relaciona"
+            android:contentDescription="@string/desc_relaciona"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="15dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="237dp"
+            android:layout_marginTop="116.7dp"
+            android:src="@drawable/text_menu_relaciona"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/btnDibuixa"
+            android:layout_width="101dp"
+            android:layout_height="104.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="131dp"
+            android:layout_marginTop="130.7dp"
+            android:src="@drawable/btn_dibuixa"
+            android:contentDescription="@string/desc_dibuixa"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:layout_width="68.3dp"
+            android:layout_height="15.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="147.3dp"
+            android:layout_marginTop="244dp"
+            android:src="@drawable/text_menu_dibuixa"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/btnPuzzle"
+            android:layout_width="103.3dp"
+            android:layout_height="106.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="27.3dp"
+            android:layout_marginTop="251.3dp"
+            android:src="@drawable/btn_puzzle"
+            android:contentDescription="@string/desc_puzzle"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:layout_width="66.7dp"
+            android:layout_height="14.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="45.3dp"
+            android:layout_marginTop="362dp"
+            android:src="@drawable/text_menu_puzzle"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/btnInstruccions"
+            android:layout_width="106dp"
+            android:layout_height="105.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="232.3dp"
+            android:layout_marginTop="252.7dp"
+            android:src="@drawable/btn_instruccions"
+            android:contentDescription="@string/desc_instruccions"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageView
+            android:layout_width="126dp"
+            android:layout_height="15.3dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="222.3dp"
+            android:layout_marginTop="364.7dp"
+            android:src="@drawable/text_menu_instruccions"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <!-- Icones de baix (y=544dp, h=56dp al Figma) -->
+    <FrameLayout
+        android:id="@+id/blocPeu"
+        style="@style/Bloc"
+        android:layout_height="56dp"
+        app:layout_constraintVertical_bias="0.9315">
+
+        <!-- Zona de pares (obre el popup de contrasenya) -->
+        <ImageView
+            android:id="@+id/btnFamilia"
+            android:layout_width="55dp"
+            android:layout_height="55.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="116.3dp"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/ic_familia"
+            android:contentDescription="@string/desc_familia"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Ajustos (idiomes) -->
+        <ImageView
+            android:id="@+id/btnAjustos"
+            android:layout_width="52.7dp"
+            android:layout_height="53dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="195.7dp"
+            android:layout_marginTop="0.3dp"
+            android:src="@drawable/ic_ajustes"
+            android:contentDescription="@string/desc_ajustes"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">Descobrim El Cos Huma</string>
+
+    <!-- Comú -->
+    <string name="desc_enrere">Enrere</string>
+    <string name="desc_info">Com es juga</string>
+    <string name="comptador_inicial">0 / 2</string>
+    <string name="dacord">D\'ACORD!</string>
+    <string name="com_es_juga">COM ES JUGA?</string>
+    <string name="nivells">NIVELLS</string>
+    <string name="molt_be">MOLT BÉ!</string>
+    <string name="tornar_a_jugar">TORNAR A JUGAR</string>
+    <string name="interrogant">\?</string>
+
+    <!-- Menú -->
+    <string name="desc_pronunciacio">Pronunciació</string>
+    <string name="desc_relaciona">Relaciona</string>
+    <string name="desc_dibuixa">Dibuixa</string>
+    <string name="desc_puzzle">Puzzle</string>
+    <string name="desc_instruccions">Instruccions</string>
+    <string name="desc_familia">Zona de pares</string>
+    <string name="desc_ajustes">Ajustos</string>
+
+    <!-- Idiomes -->
+    <string name="desc_catala">Català</string>
+    <string name="desc_angles">Anglès</string>
+
+    <!-- Nivells -->
+    <string name="desc_nivell_1">Nivell 1</string>
+    <string name="desc_nivell_2">Nivell 2</string>
+    <string name="desc_nivell_3">Nivell 3</string>
+    <string name="desc_completat">Completat</string>
+    <string name="desc_seguent">Següent</string>
+
+    <!-- Contrasenya -->
+    <string name="contrasenya">CONTRASENYA</string>
+    <string name="confirmar">CONFIRMAR</string>
+
+    <!-- Relaciona -->
+    <string name="arrossega_paraules">ARROSSEGA LES\nPARAULES</string>
+    <string name="paraula_ma">MÀ</string>
+    <string name="paraula_cap">CAP</string>
+    <string name="relaciona_completat">Has relacionat totes les paraules</string>
+
+    <!-- Puzzle -->
+    <string name="arrossega_peces">ARROSSEGA LES PECES AL SEU LLOC</string>
+    <string name="puzzle_completat">Has completat el cos humà</string>
+
+    <!-- Dibuixa -->
+    <string name="desc_guardar">Guardar</string>
+    <string name="desc_llapis">Llapis</string>
+    <string name="desc_pinzell">Pinzell</string>
+    <string name="desc_goma">Goma</string>
+    <string name="desc_paperera">Paperera</string>
+    <string name="desc_color_negre">Negre</string>
+    <string name="desc_color_vermell">Vermell</string>
+    <string name="desc_color_taronja">Taronja</string>
+    <string name="desc_color_groc">Groc</string>
+    <string name="desc_color_verd">Verd</string>
+    <string name="desc_color_blau">Blau</string>
+    <string name="desc_color_lila">Lila</string>
+    <string name="dibuix_guardat">DIBUIX GUARDAT!</string>
+
+    <!-- Popups "Com es juga?" -->
+    <string name="info_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta.</string>
+    <string name="info_pronunciacio_n1">CARA: les parts de la cara</string>
+    <string name="info_pronunciacio_n2">COS: les parts del cos</string>
+    <string name="info_pronunciacio_n3">TOT JUNT: cara i cos alhora</string>
+
+    <string name="info_relaciona">Uneix cada paraula amb la seva part del cos.</string>
+    <string name="info_relaciona_n1">FÀCIL: 2 paraules</string>
+    <string name="info_relaciona_n2">MITJÀ: 3 paraules</string>
+    <string name="info_relaciona_n3">DIFÍCIL: 4 paraules</string>
+
+    <string name="info_dibuixa">Surt una paraula i la dibuixes a la pissarra resseguint el dibuix del fons. Tens llapis, pinzell, goma, paperera i 6 colors.</string>
+    <string name="info_dibuixa_2">Aquí no hi ha nivells: tria una paraula i dibuixa lliurement mentre aprens!</string>
+
+    <string name="info_puzzle">Arrossega cada peça fins al seu lloc per completar el cos.</string>
+    <string name="info_puzzle_n1">CARA: 4 peces</string>
+    <string name="info_puzzle_n2">COS: 6 peces, sense el cap</string>
+    <string name="info_puzzle_n3">TOT EL COS: 10 peces</string>
+
+    <string name="info_instruccions">Una veu et dona una ordre, com \"TOCA\'T EL NAS!\". Fes-la i passa a la següent amb la fletxa.</string>
+    <string name="info_instruccions_n1">TOCA: tocar parts del cos</string>
+    <string name="info_instruccions_n2">MOU-TE: moure parts del cos</string>
+    <string name="info_instruccions_n3">DOBLE: dues ordres seguides</string>
+
+    <string name="numero_1">1</string>
+    <string name="numero_2">2</string>
+    <string name="numero_3">3</string>
+</resources>

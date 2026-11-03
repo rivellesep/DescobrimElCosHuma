@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup de contrasenya (zona de pares) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="309dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup_contrasenya"
+    android:elevation="6dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingBottom="23dp">
+
+    <TextView
+        style="@style/PopupTitol"
+        android:layout_marginTop="20dp"
+        android:letterSpacing="0.05"
+        android:text="@string/contrasenya"
+        android:textSize="22sp" />
+
+    <EditText
+        android:id="@+id/campContrasenya"
+        android:layout_width="250dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="15dp"
+        android:autofillHints="password"
+        android:background="@drawable/bg_camp_contrasenya"
+        android:fontFamily="@font/kalam_bold"
+        android:gravity="center"
+        android:hint="@null"
+        android:importantForAutofill="no"
+        android:inputType="numberPassword"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="@color/fosc"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btnConfirmar"
+        style="@style/BotoFosc"
+        android:layout_width="175dp"
+        android:layout_height="43dp"
+        android:layout_marginTop="13dp"
+        android:letterSpacing="0.05"
+        android:text="@string/confirmar"
+        android:textSize="22sp" />
+
+</LinearLayout>
