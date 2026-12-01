@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Descobrim El Cos Huma</string>
 
-    <!-- Comú -->
     <string name="desc_enrere">Enrere</string>
     <string name="desc_info">Com es juga</string>
     <string name="comptador_inicial">0 / 2</string>
@@ -12,7 +11,6 @@
     <string name="tornar_a_jugar">TORNAR A JUGAR</string>
     <string name="interrogant">\?</string>
 
-    <!-- Menú -->
     <string name="desc_pronunciacio">Pronunciació</string>
     <string name="desc_relaciona">Relaciona</string>
     <string name="desc_dibuixa">Dibuixa</string>
@@ -21,32 +19,68 @@
     <string name="desc_familia">Zona de pares</string>
     <string name="desc_ajustes">Ajustos</string>
 
-    <!-- Idiomes -->
     <string name="desc_catala">Català</string>
     <string name="desc_angles">Anglès</string>
 
-    <!-- Nivells -->
     <string name="desc_nivell_1">Nivell 1</string>
     <string name="desc_nivell_2">Nivell 2</string>
     <string name="desc_nivell_3">Nivell 3</string>
     <string name="desc_completat">Completat</string>
     <string name="desc_seguent">Següent</string>
 
-    <!-- Contrasenya -->
     <string name="contrasenya">CONTRASENYA</string>
     <string name="confirmar">CONFIRMAR</string>
 
-    <!-- Relaciona -->
     <string name="arrossega_paraules">ARROSSEGA LES\nPARAULES</string>
     <string name="paraula_ma">MÀ</string>
     <string name="paraula_cap">CAP</string>
     <string name="relaciona_completat">Has relacionat totes les paraules</string>
 
-    <!-- Puzzle -->
     <string name="arrossega_peces">ARROSSEGA LES PECES AL SEU LLOC</string>
     <string name="puzzle_completat">Has completat el cos humà</string>
 
-    <!-- Dibuixa -->
+    <string name="paraula_espatlla">ESPATLLA</string>
+    <string name="paraula_pit">PIT</string>
+    <string name="paraula_colze">COLZE</string>
+    <string name="paraula_panxa">PANXA</string>
+    <string name="paraula_cuixa">CUIXA</string>
+    <string name="paraula_turmell">TURMELL</string>
+    <string name="paraula_ull">ULL</string>
+    <string name="paraula_nas">NAS</string>
+    <string name="paraula_boca">BOCA</string>
+    <string name="paraula_orella">ORELLA</string>
+    <string name="paraula_front">FRONT</string>
+    <string name="paraula_cara">CARA</string>
+    <string name="paraula_peu">PEU</string>
+    <string name="paraula_brac">BRAÇ</string>
+    <string name="paraula_cama">CAMA</string>
+    <string name="paraula_dit">DIT</string>
+    <string name="paraula_dents">DENTS</string>
+    <string name="paraula_cabell">CABELL</string>
+    <string name="paraula_genoll">GENOLL</string>
+    <string name="paraula_llengua">LLENGUA</string>
+
+    <string name="toca_un_punt">TOCA UN PUNT</string>
+    <string name="pronunciacio_completat">Has après totes les parts</string>
+    <string name="instruccions_completat">Has fet totes les ordres</string>
+    <string name="dibuixa">DIBUIXA:</string>
+    <string name="desc_escoltar">Escoltar</string>
+
+    <string name="ordre_toca_nas">TOCA\'T EL NAS!</string>
+    <string name="ordre_toca_cap">TOCA\'T EL CAP!</string>
+    <string name="ordre_toca_panxa">TOCA\'T LA PANXA!</string>
+    <string name="ordre_toca_orella">TOCA\'T L\'ORELLA!</string>
+    <string name="ordre_toca_genoll">TOCA\'T EL GENOLL!</string>
+    <string name="ordre_toca_espatlles">TOCA\'T LES ESPATLLES!</string>
+    <string name="ordre_toca_peus">TOCA\'T ELS PEUS!</string>
+    <string name="ordre_aixeca_bracos">AIXECA ELS BRAÇOS!</string>
+    <string name="ordre_mou_cap">MOU EL CAP!</string>
+    <string name="ordre_salta">SALTA!</string>
+    <string name="ordre_pica_mans">PICA DE MANS!</string>
+    <string name="ordre_fes_volta">FES UNA VOLTA!</string>
+    <string name="ordre_pica_peus">PICA DE PEUS!</string>
+    <string name="ordre_obre_boca">OBRE LA BOCA!</string>
+
     <string name="desc_guardar">Guardar</string>
     <string name="desc_llapis">Llapis</string>
     <string name="desc_pinzell">Pinzell</string>
@@ -61,31 +95,32 @@
     <string name="desc_color_lila">Lila</string>
     <string name="dibuix_guardat">DIBUIX GUARDAT!</string>
 
-    <!-- Popups "Com es juga?" -->
-    <string name="info_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta.</string>
-    <string name="info_pronunciacio_n1">CARA: les parts de la cara</string>
-    <string name="info_pronunciacio_n2">COS: les parts del cos</string>
-    <string name="info_pronunciacio_n3">TOT JUNT: cara i cos alhora</string>
+    <string name="popup_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta.\n\nNIVELLS\n1. CARA: les parts de la cara\n2. COS: les parts del cos\n3. TOT JUNT: cara i cos alhora</string>
+    <string name="popup_relaciona">Uneix cada paraula amb la seva part del cos.\n\nNIVELLS\n1. FÀCIL: 2 paraules\n2. MITJÀ: 3 paraules\n3. DIFÍCIL: 4 paraules</string>
+    <string name="popup_dibuixa">Surt una paraula i la dibuixes a la pissarra resseguint el dibuix del fons. Tens llapis, pinzell, goma, paperera i 6 colors.\n\nAquí no hi ha nivells: tria una paraula i dibuixa lliurement mentre aprens!</string>
+    <string name="popup_puzzle">Arrossega cada peça fins al seu lloc per completar el cos.\n\nNIVELLS\n1. CARA: 4 peces\n2. COS: 6 peces, sense el cap\n3. TOT EL COS: 10 peces</string>
+    <string name="popup_instruccions">Una veu et dona una ordre, com \"TOCA\'T EL NAS!\". Fes-la i passa a la següent amb la fletxa.\n\nNIVELLS\n1. TOCA: tocar parts del cos\n2. MOU-TE: moure parts del cos\n3. DOBLE: dues ordres seguides</string>
 
-    <string name="info_relaciona">Uneix cada paraula amb la seva part del cos.</string>
-    <string name="info_relaciona_n1">FÀCIL: 2 paraules</string>
-    <string name="info_relaciona_n2">MITJÀ: 3 paraules</string>
-    <string name="info_relaciona_n3">DIFÍCIL: 4 paraules</string>
-
-    <string name="info_dibuixa">Surt una paraula i la dibuixes a la pissarra resseguint el dibuix del fons. Tens llapis, pinzell, goma, paperera i 6 colors.</string>
-    <string name="info_dibuixa_2">Aquí no hi ha nivells: tria una paraula i dibuixa lliurement mentre aprens!</string>
-
-    <string name="info_puzzle">Arrossega cada peça fins al seu lloc per completar el cos.</string>
-    <string name="info_puzzle_n1">CARA: 4 peces</string>
-    <string name="info_puzzle_n2">COS: 6 peces, sense el cap</string>
-    <string name="info_puzzle_n3">TOT EL COS: 10 peces</string>
-
-    <string name="info_instruccions">Una veu et dona una ordre, com \"TOCA\'T EL NAS!\". Fes-la i passa a la següent amb la fletxa.</string>
-    <string name="info_instruccions_n1">TOCA: tocar parts del cos</string>
-    <string name="info_instruccions_n2">MOU-TE: moure parts del cos</string>
-    <string name="info_instruccions_n3">DOBLE: dues ordres seguides</string>
-
-    <string name="numero_1">1</string>
-    <string name="numero_2">2</string>
-    <string name="numero_3">3</string>
+    <string name="control_parental">CONTROL PARENTAL</string>
+    <string name="cp_activitats_titol">Activitats per fer a casa o a classe</string>
+    <string name="cp_activitats_text">Descobreix jocs i activitats fora de la pantalla per reforçar el que aprèn.</string>
+    <string name="cp_rebre_propostes">Rebre propostes</string>
+    <string name="cp_gravacions_titol">Gravacions de pronunciació</string>
+    <string name="cp_gravacions_text">Escolta com diu les paraules i veu si millora.</string>
+    <string name="cp_veure_gravacions">Veure gravacions</string>
+    <string name="cp_galeria_titol">Galeria de dibuixos</string>
+    <string name="cp_galeria_text">Consulta els dibuixos que ha fet el nen o nena al joc Dibuixa.</string>
+    <string name="cp_veure_galeria">Veure galeria</string>
+    <string name="cp_resum_titol">Resum setmanal</string>
+    <string name="cp_resum_text">Consulta un resum del temps d\'ús i les parts que li han costat més.</string>
+    <string name="cp_veure_informe">Veure informe</string>
+    <string name="cp_classe_titol">Vista de classe</string>
+    <string name="cp_classe_text">Consulta el progrés de tots els alumnes de la classe.</string>
+    <string name="cp_veure_alumnes">Veure alumnes</string>
+    <string name="cp_config_titol">Configuració protegida</string>
+    <string name="cp_config_text">Canvia l\'idioma, el límit de temps o desbloqueja nivells amb un PIN.</string>
+    <string name="cp_introduir_pin">Introduir PIN</string>
+    <string name="cp_comparacio_titol">Comparació per idioma</string>
+    <string name="cp_comparacio_text">Compara el seu rendiment en català i en anglès.</string>
+    <string name="cp_veure_comparacio">Veure comparació</string>
 </resources>

@@ -9,16 +9,23 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/btnInfo"
-        style="@style/BotoInfo" />
+        style="@style/BotoInfo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Títol (y=84.3dp, h=88.3dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocTitol"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="88.3dp"
         app:layout_constraintVertical_bias="0.1528">
 
@@ -34,10 +41,13 @@
 
     </FrameLayout>
 
-    <!-- Graella 4x4 de paraules (les 2 primeres amb check, com al Figma) (y=206dp, h=290.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocCaselles"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="290.7dp"
         app:layout_constraintVertical_bias="0.5898">
 
@@ -50,7 +60,21 @@
             android:layout_marginTop="0dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella1"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella1"
@@ -60,7 +84,8 @@
                 android:layout_marginStart="4.7dp"
                 android:layout_marginTop="6.3dp"
                 android:src="@drawable/check_verd"
-                android:contentDescription="@string/desc_completat" />
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
 
         </FrameLayout>
 
@@ -73,7 +98,21 @@
             android:layout_marginTop="0dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella2"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella2"
@@ -83,7 +122,8 @@
                 android:layout_marginStart="4.7dp"
                 android:layout_marginTop="6.3dp"
                 android:src="@drawable/check_verd"
-                android:contentDescription="@string/desc_completat" />
+                android:contentDescription="@string/desc_completat"
+                android:visibility="gone" />
 
         </FrameLayout>
 
@@ -96,7 +136,21 @@
             android:layout_marginTop="0dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella3"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella3"
@@ -120,7 +174,21 @@
             android:layout_marginTop="0dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella4"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella4"
@@ -144,7 +212,21 @@
             android:layout_marginTop="76dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella5"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella5"
@@ -168,7 +250,21 @@
             android:layout_marginTop="76dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella6"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella6"
@@ -192,7 +288,21 @@
             android:layout_marginTop="76dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella7"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella7"
@@ -216,7 +326,21 @@
             android:layout_marginTop="76dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella8"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella8"
@@ -240,7 +364,21 @@
             android:layout_marginTop="152dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella9"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella9"
@@ -264,7 +402,21 @@
             android:layout_marginTop="152dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella10"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella10"
@@ -288,7 +440,21 @@
             android:layout_marginTop="152dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella11"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella11"
@@ -312,7 +478,21 @@
             android:layout_marginTop="152dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella12"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella12"
@@ -336,7 +516,21 @@
             android:layout_marginTop="228dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella13"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella13"
@@ -360,7 +554,21 @@
             android:layout_marginTop="228dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella14"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella14"
@@ -384,7 +592,21 @@
             android:layout_marginTop="228dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella15"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella15"
@@ -408,7 +630,21 @@
             android:layout_marginTop="228dp"
             android:background="@drawable/casella"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true">
+
+            <TextView
+                android:id="@+id/txtCasella16"
+                style="@style/TextTitol"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp"
+                android:maxLines="1"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="8sp"
+                app:autoSizeMaxTextSize="13sp" />
 
             <ImageView
                 android:id="@+id/checkCasella16"
@@ -425,10 +661,13 @@
 
     </FrameLayout>
 
-    <!-- Fletxa següent (y=528.7dp, h=60dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocSeguent"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="60dp"
         app:layout_constraintVertical_bias="0.9116">
 
@@ -442,6 +681,7 @@
             android:src="@drawable/btn_seguent"
             android:contentDescription="@string/desc_seguent"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
     </FrameLayout>

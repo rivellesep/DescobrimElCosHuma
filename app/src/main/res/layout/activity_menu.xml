@@ -7,10 +7,13 @@
     android:clipChildren="false"
     tools:context=".MenuActivity">
 
-    <!-- Títol "ANEM A APENDRE!" (y=38dp, h=60.3dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocTitol"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="60.3dp"
         app:layout_constraintVertical_bias="0.0656">
 
@@ -35,10 +38,13 @@
 
     </FrameLayout>
 
-    <!-- Les 5 activitats (y=128dp, h=380dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocActivitats"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="380dp"
         app:layout_constraintVertical_bias="0.4923">
 
@@ -52,6 +58,7 @@
             android:src="@drawable/btn_pronunciacio"
             android:contentDescription="@string/desc_pronunciacio"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -73,6 +80,7 @@
             android:src="@drawable/btn_relaciona"
             android:contentDescription="@string/desc_relaciona"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -94,6 +102,7 @@
             android:src="@drawable/btn_dibuixa"
             android:contentDescription="@string/desc_dibuixa"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -115,6 +124,7 @@
             android:src="@drawable/btn_puzzle"
             android:contentDescription="@string/desc_puzzle"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -136,6 +146,7 @@
             android:src="@drawable/btn_instruccions"
             android:contentDescription="@string/desc_instruccions"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -149,14 +160,16 @@
 
     </FrameLayout>
 
-    <!-- Icones de baix (y=544dp, h=56dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocPeu"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="56dp"
         app:layout_constraintVertical_bias="0.9315">
 
-        <!-- Zona de pares (obre el popup de contrasenya) -->
         <ImageView
             android:id="@+id/btnFamilia"
             android:layout_width="55dp"
@@ -167,9 +180,9 @@
             android:src="@drawable/ic_familia"
             android:contentDescription="@string/desc_familia"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
-        <!-- Ajustos (idiomes) -->
         <ImageView
             android:id="@+id/btnAjustos"
             android:layout_width="52.7dp"
@@ -180,6 +193,7 @@
             android:src="@drawable/ic_ajustes"
             android:contentDescription="@string/desc_ajustes"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
     </FrameLayout>

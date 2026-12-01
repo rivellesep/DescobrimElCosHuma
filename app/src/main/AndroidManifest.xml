@@ -12,7 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DescobrimElCosHuma">
 
-        <!-- Portada: pantalla d'inici -->
         <activity
             android:name=".PortadaActivity"
             android:exported="true"
@@ -29,14 +28,12 @@
         <activity android:name=".IdiomesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".ZonaParesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
 
-        <!-- Pantalles de nivells -->
         <activity android:name=".NivellsPronunciacioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".NivellsRelacionaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".DibuixaSeleccioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".NivellsPuzzleActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".NivellsInstruccionsActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
 
-        <!-- Jocs -->
         <activity android:name=".PronunciacioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".RelacionaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity android:name=".DibuixaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />

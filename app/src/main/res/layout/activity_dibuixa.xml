@@ -9,7 +9,9 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/btnGuardar"
@@ -19,16 +21,20 @@
         android:layout_marginEnd="13dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:clickable="true"
+        android:stateListAnimator="@animator/boto_pulsat"
         android:contentDescription="@string/desc_guardar"
         android:focusable="true"
         android:src="@drawable/btn_guardar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Pissarra (y=103.3dp, h=349dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocLlenc"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="349dp"
         app:layout_constraintVertical_bias="0.3550">
 
@@ -42,7 +48,6 @@
             android:src="@drawable/llenc"
             android:importantForAccessibility="no" />
 
-        <!-- "DIBUIXA: CARA" -->
         <ImageView
             android:id="@+id/imgTitolParaula"
             android:layout_width="210.3dp"
@@ -53,6 +58,18 @@
             android:src="@drawable/titol_dibuixa_cara"
             android:importantForAccessibility="no" />
 
+        <TextView
+            android:id="@+id/txtTitolParaula"
+            style="@style/TextCos"
+            android:layout_width="244.7dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="63.3dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textSize="30sp"
+            android:visibility="gone" />
+
         <View
             android:layout_width="244.7dp"
             android:layout_height="0.7dp"
@@ -61,7 +78,6 @@
             android:layout_marginTop="73dp"
             android:background="@color/gris_linia" />
 
-        <!-- Dibuix de fons per resseguir -->
         <ImageView
             android:id="@+id/imgGuia"
             android:layout_width="185.3dp"
@@ -72,9 +88,8 @@
             android:src="@drawable/guia_cara"
             android:importantForAccessibility="no" />
 
-        <!-- Zona on anirà la vista de dibuix (buida) -->
-        <FrameLayout
-            android:id="@+id/zonaDibuix"
+        <com.example.descobrimelcoshuma.PissarraView
+            android:id="@+id/pissarra"
             android:layout_width="286dp"
             android:layout_height="346dp"
             android:layout_gravity="top|start"
@@ -83,14 +98,16 @@
 
     </FrameLayout>
 
-    <!-- Eines i colors (y=481dp, h=110.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocEines"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="110.7dp"
         app:layout_constraintVertical_bias="0.9087">
 
-        <!-- Eines -->
         <ImageView
             android:id="@+id/einaLlapis"
             android:layout_width="54.3dp"
@@ -101,6 +118,7 @@
             android:src="@drawable/eina_llapis"
             android:contentDescription="@string/desc_llapis"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -113,6 +131,7 @@
             android:src="@drawable/eina_pinzell"
             android:contentDescription="@string/desc_pinzell"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -125,6 +144,7 @@
             android:src="@drawable/eina_goma"
             android:contentDescription="@string/desc_goma"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
         <ImageView
@@ -137,9 +157,9 @@
             android:src="@drawable/eina_paperera"
             android:contentDescription="@string/desc_paperera"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
 
-        <!-- Colors (el vermell és el seleccionat al Figma) -->
         <ImageView
             android:id="@+id/colorNegre"
             android:layout_width="37.3dp"
@@ -226,7 +246,6 @@
 
     </FrameLayout>
 
-    <!-- Avís "DIBUIX GUARDAT!" (amagat) -->
     <include
         android:id="@+id/avisGuardat"
         layout="@layout/toast_dibuix_guardat"

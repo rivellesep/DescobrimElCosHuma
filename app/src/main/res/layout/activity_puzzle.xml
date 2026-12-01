@@ -9,17 +9,24 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtComptador"
         style="@style/Comptador"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         android:text="@string/comptador_inicial" />
 
-    <!-- Tauler del puzzle (y=102.3dp, h=383.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocTauler"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="383.7dp"
         app:layout_constraintVertical_bias="0.3991">
 
@@ -42,7 +49,6 @@
             android:src="@drawable/cos_puzzle"
             android:importantForAccessibility="no" />
 
-        <!-- Graella 2x5 -->
         <View
             android:layout_width="1.7dp"
             android:layout_height="379.7dp"
@@ -83,11 +89,30 @@
             android:layout_marginTop="312.2dp"
             android:background="@color/graella" />
 
-        <!-- Forat buit -->
         <FrameLayout
             android:id="@+id/forat1"
-            android:layout_width="142.3dp"
-            android:layout_height="80dp"
+            android:layout_width="142.5dp"
+            android:layout_height="79.9dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat2"
+            android:layout_width="142.0dp"
+            android:layout_height="79.9dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="182.7dp"
             android:layout_marginTop="2dp"
@@ -104,11 +129,50 @@
 
         </FrameLayout>
 
-        <!-- Forat buit -->
         <FrameLayout
-            android:id="@+id/forat2"
-            android:layout_width="142.7dp"
-            android:layout_height="78dp"
+            android:id="@+id/forat3"
+            android:layout_width="142.5dp"
+            android:layout_height="77.9dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="83.6dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat4"
+            android:layout_width="142.0dp"
+            android:layout_height="77.9dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.7dp"
+            android:layout_marginTop="83.6dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat5"
+            android:layout_width="142.5dp"
+            android:layout_height="77.9dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="38.3dp"
             android:layout_marginTop="163dp"
@@ -125,12 +189,115 @@
 
         </FrameLayout>
 
+        <FrameLayout
+            android:id="@+id/forat6"
+            android:layout_width="142.0dp"
+            android:layout_height="77.9dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.7dp"
+            android:layout_marginTop="163dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat7"
+            android:layout_width="142.5dp"
+            android:layout_height="69.6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="242.6dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat8"
+            android:layout_width="142.0dp"
+            android:layout_height="69.6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.7dp"
+            android:layout_marginTop="242.6dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat9"
+            android:layout_width="142.5dp"
+            android:layout_height="67.8dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38.3dp"
+            android:layout_marginTop="313.9dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/forat10"
+            android:layout_width="142.0dp"
+            android:layout_height="67.8dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="182.7dp"
+            android:layout_marginTop="313.9dp"
+            android:background="@drawable/bg_forat_puzzle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/interrogant"
+                android:textColor="@color/forat_interrogant"
+                android:textSize="30sp"
+                style="@style/TextTitol" />
+
+        </FrameLayout>
+
     </FrameLayout>
 
-    <!-- Safata de peces (y=497dp, h=133.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocSafata"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="133.7dp"
         app:layout_constraintVertical_bias="0.9816">
 
@@ -141,6 +308,7 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="22dp"
             android:layout_marginTop="0dp"
+            android:clipChildren="false"
             android:background="@drawable/bg_panell">
 
             <TextView
@@ -153,7 +321,6 @@
                 android:textSize="13sp"
                 style="@style/TextTitol" />
 
-            <!-- Peça arrossegable -->
             <FrameLayout
                 android:id="@+id/peca1"
                 android:layout_width="146.3dp"
@@ -165,6 +332,7 @@
                 android:rotation="6">
 
                 <ImageView
+                    android:id="@+id/imgPeca1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginStart="1.7dp"
@@ -173,11 +341,10 @@
                     android:layout_marginBottom="5.7dp"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/peca_f1_c2" />
+                    android:src="@drawable/peca_f1_c1" />
 
             </FrameLayout>
 
-            <!-- Peça arrossegable -->
             <FrameLayout
                 android:id="@+id/peca2"
                 android:layout_width="146.3dp"
@@ -189,6 +356,7 @@
                 android:rotation="-4">
 
                 <ImageView
+                    android:id="@+id/imgPeca2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginStart="1.7dp"
@@ -205,10 +373,13 @@
 
     </FrameLayout>
 
-    <!-- Estrelles de celebració (amagades fins que s'acaba el joc) (y=85dp, h=405dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocEstrelles"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="405dp"
         app:layout_constraintVertical_bias="0.3617"
         android:visibility="gone">
@@ -278,10 +449,13 @@
 
     </FrameLayout>
 
-    <!-- Targeta "MOLT BÉ!" (amagada fins que s'acaba el joc) (y=497dp, h=131.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocMoltBe"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="131.7dp"
         app:layout_constraintVertical_bias="0.9778"
         android:visibility="gone">

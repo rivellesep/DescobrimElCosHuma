@@ -9,16 +9,23 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/btnInfo"
-        style="@style/BotoInfo" />
+        style="@style/BotoInfo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Títol (y=84.7dp, h=103.7dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocTitol"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="103.7dp"
         app:layout_constraintVertical_bias="0.1579">
 
@@ -34,14 +41,16 @@
 
     </FrameLayout>
 
-    <!-- Nivells (y=237.3dp, h=244dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocNivells"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="244dp"
         app:layout_constraintVertical_bias="0.5992">
 
-        <!-- Nivell 1 -->
         <FrameLayout
             android:id="@+id/btnNivell1"
             android:layout_width="304.7dp"
@@ -51,6 +60,7 @@
             android:layout_marginTop="0dp"
             android:background="@drawable/marc_nivell_1"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true"
             android:contentDescription="@string/desc_nivell_1">
 
@@ -65,7 +75,6 @@
 
         </FrameLayout>
 
-        <!-- Nivell 2 -->
         <FrameLayout
             android:id="@+id/btnNivell2"
             android:layout_width="304.7dp"
@@ -75,6 +84,7 @@
             android:layout_marginTop="84dp"
             android:background="@drawable/marc_nivell_2"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true"
             android:contentDescription="@string/desc_nivell_2">
 
@@ -89,7 +99,6 @@
 
         </FrameLayout>
 
-        <!-- Nivell 3 -->
         <FrameLayout
             android:id="@+id/btnNivell3"
             android:layout_width="304.7dp"
@@ -99,6 +108,7 @@
             android:layout_marginTop="168dp"
             android:background="@drawable/marc_nivell_3"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true"
             android:contentDescription="@string/desc_nivell_3">
 
@@ -113,7 +123,6 @@
 
         </FrameLayout>
 
-        <!-- Check nivell 1 completat -->
         <ImageView
             android:id="@+id/checkNivell1"
             android:layout_width="52.3dp"

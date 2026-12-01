@@ -9,12 +9,37 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Cos (y=171dp, h=468.3dp al Figma) -->
+    <TextView
+        android:id="@+id/txtComptador"
+        style="@style/Comptador"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="@string/comptador_inicial" />
+
+    <TextView
+        android:id="@+id/txtOrdre"
+        style="@style/Targeta"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:layout_marginTop="84dp"
+        android:textSize="24sp"
+        android:lineSpacingMultiplier="1.1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <FrameLayout
         android:id="@+id/blocCos"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="468.3dp"
         app:layout_constraintVertical_bias="0.9959">
 
@@ -28,7 +53,6 @@
             android:src="@drawable/cos_huma"
             android:importantForAccessibility="no" />
 
-        <!-- Ona de so (la veu) -->
         <ImageView
             android:id="@+id/imgOnaSo"
             android:layout_width="51dp"
@@ -37,7 +61,10 @@
             android:layout_marginStart="182.3dp"
             android:layout_marginTop="32.3dp"
             android:src="@drawable/ona_so"
-            android:importantForAccessibility="no" />
+            android:contentDescription="@string/desc_escoltar"
+            android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
+            android:focusable="true" />
 
         <ImageView
             android:id="@+id/btnSeguent"
@@ -49,7 +76,140 @@
             android:src="@drawable/btn_fletxa"
             android:contentDescription="@string/desc_seguent"
             android:clickable="true"
+            android:stateListAnimator="@animator/boto_pulsat"
             android:focusable="true" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/blocEstrelles"
+        style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="405dp"
+        app:layout_constraintVertical_bias="0.3617"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="159.3dp"
+            android:layout_marginTop="3.8dp"
+            android:src="@drawable/estrella_verda"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="10.7dp"
+            android:src="@drawable/estrella_rosa"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="27.6dp"
+            android:layout_height="27.6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="13.5dp"
+            android:layout_marginTop="17.7dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="312.3dp"
+            android:layout_marginTop="164.8dp"
+            android:src="@drawable/estrella_verda"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="3.5dp"
+            android:layout_marginTop="191.5dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="29dp"
+            android:layout_height="29dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="301.5dp"
+            android:layout_marginTop="345.2dp"
+            android:src="@drawable/estrella_groga"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="8.7dp"
+            android:layout_marginTop="370.5dp"
+            android:src="@drawable/estrella_rosa"
+            android:importantForAccessibility="no" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/blocMoltBe"
+        style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="131.7dp"
+        app:layout_constraintVertical_bias="0.9778"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/targetaMoltBe"
+            android:layout_width="321dp"
+            android:layout_height="131.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/bg_targeta">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_horizontal"
+                android:paddingEnd="2.7dp"
+                android:text="@string/molt_be"
+                android:textColor="@color/verd"
+                android:textSize="36sp"
+                style="@style/TextTitol" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="56.7dp"
+                android:gravity="center_horizontal"
+                android:paddingEnd="2.7dp"
+                android:text="@string/instruccions_completat"
+                android:textSize="15sp"
+                style="@style/TextCos" />
+
+            <TextView
+                android:id="@+id/btnTornarAJugar"
+                style="@style/BotoFosc"
+                android:layout_width="173dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="73.3dp"
+                android:layout_marginTop="89.7dp"
+                android:text="@string/tornar_a_jugar"
+                android:textSize="15sp" />
+
+        </FrameLayout>
 
     </FrameLayout>
 

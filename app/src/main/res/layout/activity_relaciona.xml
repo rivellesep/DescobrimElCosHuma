@@ -9,17 +9,24 @@
 
     <ImageView
         android:id="@+id/btnEnrere"
-        style="@style/BotoEnrere" />
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtComptador"
         style="@style/Comptador"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         android:text="@string/comptador_inicial" />
 
-    <!-- Estrelles de celebració (amagades fins que s'acaba el joc) (y=85dp, h=405dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocEstrelles"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="405dp"
         app:layout_constraintVertical_bias="0.3617"
         android:visibility="gone">
@@ -89,10 +96,13 @@
 
     </FrameLayout>
 
-    <!-- Cos amb els punts (y=98.5dp, h=482dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocCos"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="482dp"
         app:layout_constraintVertical_bias="0.6234">
 
@@ -106,7 +116,6 @@
             android:src="@drawable/cos_huma_borros"
             android:importantForAccessibility="no" />
 
-        <!-- Punts on es deixen les paraules -->
         <ImageView
             android:id="@+id/puntCap"
             style="@style/PuntCosActiu"
@@ -163,14 +172,13 @@
             android:layout_marginStart="108.7dp"
             android:layout_marginTop="429.5dp" />
 
-        <!-- Paraula CAP col·locada (amagat) -->
         <ImageView
             android:id="@+id/encertCap"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="119.7dp"
-            android:layout_marginTop="25.2dp"
+            android:layout_marginTop="25.1dp"
             android:src="@drawable/punt_encertat"
             android:importantForAccessibility="no"
             android:visibility="gone" />
@@ -181,7 +189,7 @@
             android:layout_height="1.7dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="143.7dp"
-            android:layout_marginTop="36.4dp"
+            android:layout_marginTop="36.3dp"
             android:background="@color/fosc"
             android:visibility="gone" />
 
@@ -190,29 +198,148 @@
             style="@style/Etiqueta"
             android:layout_gravity="top|start"
             android:layout_marginStart="175dp"
-            android:layout_marginTop="22.5dp"
+            android:layout_marginTop="22.4dp"
             android:text="@string/paraula_cap"
             android:visibility="gone" />
 
-        <!-- Paraula MÀ col·locada (amagat) -->
+        <ImageView
+            android:id="@+id/encertEspatlla"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="79.5dp"
+            android:layout_marginTop="98.4dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaEspatlla"
+            android:layout_width="-1.8dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="81.3dp"
+            android:layout_marginTop="109.5dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaEspatlla"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="95.7dp"
+            android:text="@string/paraula_espatlla"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/encertPit"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="119.4dp"
+            android:layout_marginTop="110.2dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaPit"
+            android:layout_width="31.6dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="143.4dp"
+            android:layout_marginTop="121.3dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaPit"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="175dp"
+            android:layout_marginTop="107.5dp"
+            android:text="@string/paraula_pit"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/encertColze"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="172.2dp"
+            android:layout_marginTop="150.5dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaColze"
+            android:layout_width="25.8dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="196.2dp"
+            android:layout_marginTop="161.6dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaColze"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="222dp"
+            android:layout_marginTop="147.8dp"
+            android:text="@string/paraula_colze"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/encertPanxa"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="119.7dp"
+            android:layout_marginTop="184.5dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaPanxa"
+            android:layout_width="31.3dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="143.7dp"
+            android:layout_marginTop="195.6dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaPanxa"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="175dp"
+            android:layout_marginTop="181.8dp"
+            android:text="@string/paraula_panxa"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/encertMa"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="198.3dp"
-            android:layout_marginTop="250.2dp"
+            android:layout_marginTop="250.1dp"
             android:src="@drawable/punt_encertat"
             android:importantForAccessibility="no"
             android:visibility="gone" />
 
         <View
             android:id="@+id/liniaMa"
-            android:layout_width="28.4dp"
+            android:layout_width="28.3dp"
             android:layout_height="1.7dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="222.3dp"
-            android:layout_marginTop="261.4dp"
+            android:layout_marginTop="261.3dp"
             android:background="@color/fosc"
             android:visibility="gone" />
 
@@ -221,16 +348,79 @@
             style="@style/Etiqueta"
             android:layout_gravity="top|start"
             android:layout_marginStart="250.7dp"
-            android:layout_marginTop="249dp"
+            android:layout_marginTop="247.4dp"
             android:text="@string/paraula_ma"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/encertCuixa"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="142.5dp"
+            android:layout_marginTop="280.4dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaCuixa"
+            android:layout_width="23.5dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="166.5dp"
+            android:layout_marginTop="291.6dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaCuixa"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="190dp"
+            android:layout_marginTop="277.8dp"
+            android:text="@string/paraula_cuixa"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/encertTurmell"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="103.4dp"
+            android:layout_marginTop="424.1dp"
+            android:src="@drawable/punt_encertat"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/liniaTurmell"
+            android:layout_width="22.1dp"
+            android:layout_height="1.7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="81.3dp"
+            android:layout_marginTop="435.3dp"
+            android:background="@color/fosc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/etiquetaTurmell"
+            style="@style/Etiqueta"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="421.4dp"
+            android:text="@string/paraula_turmell"
             android:visibility="gone" />
 
     </FrameLayout>
 
-    <!-- Panell "ARROSSEGA LES PARAULES" (y=431.7dp, h=180dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocParaules"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="180dp"
         app:layout_constraintVertical_bias="0.9385">
 
@@ -241,6 +431,7 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="197.7dp"
             android:layout_marginTop="0dp"
+            android:clipChildren="false"
             android:background="@drawable/bg_panell">
 
             <TextView
@@ -254,7 +445,6 @@
                 android:textSize="14sp"
                 style="@style/TextTitol" />
 
-            <!-- Lloc buit quan ja s'ha arrossegat la paraula (amagat) -->
             <View
                 android:id="@+id/llocParaula1"
                 android:layout_width="108.7dp"
@@ -262,19 +452,27 @@
                 android:layout_gravity="top|start"
                 android:layout_marginStart="17.3dp"
                 android:layout_marginTop="56dp"
-                android:background="@drawable/bg_paraula_buida"
-                android:visibility="gone" />
+                android:background="@drawable/bg_paraula_buida" />
+
+            <View
+                android:id="@+id/llocParaula2"
+                android:layout_width="108.7dp"
+                android:layout_height="35.3dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="17.3dp"
+                android:layout_marginTop="113.3dp"
+                android:background="@drawable/bg_paraula_buida" />
 
             <TextView
-                android:id="@+id/paraulaMa"
+                android:id="@+id/paraula1"
                 style="@style/Paraula"
                 android:layout_gravity="top|start"
                 android:layout_marginStart="17.3dp"
                 android:layout_marginTop="56dp"
-                android:text="@string/paraula_ma" />
+                android:text="@string/paraula_cap" />
 
             <TextView
-                android:id="@+id/paraulaCap"
+                android:id="@+id/paraula2"
                 style="@style/Paraula"
                 android:layout_gravity="top|start"
                 android:layout_marginStart="17.3dp"
@@ -285,10 +483,13 @@
 
     </FrameLayout>
 
-    <!-- Targeta "MOLT BÉ!" (amagada fins que s'acaba el joc) (y=492dp, h=135dp al Figma) -->
     <FrameLayout
         android:id="@+id/blocMoltBe"
         style="@style/Bloc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="135dp"
         app:layout_constraintVertical_bias="0.9743"
         android:visibility="gone">
