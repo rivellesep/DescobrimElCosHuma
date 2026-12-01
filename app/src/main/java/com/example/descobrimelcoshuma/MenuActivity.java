@@ -1,14 +1,11 @@
 package com.example.descobrimelcoshuma;
 
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +14,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MenuActivity extends AppCompatActivity implements View.OnClickListener {
+
+    private ImageView tickPronunciacio;
+    private ImageView tickRelaciona;
+    private ImageView tickDibuixa;
+    private ImageView tickPuzzle;
+    private ImageView tickInstruccions;
+    private TextView txtAlumne;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,12 @@ public class MenuActivity extends AppCompatActivity implements View.OnClickListe
         ImageView btnInstruccions = findViewById(R.id.btnInstruccions);
         ImageView btnFamilia = findViewById(R.id.btnFamilia);
         ImageView btnAjustos = findViewById(R.id.btnAjustos);
+        tickPronunciacio = findViewById(R.id.tickPronunciacio);
+        tickRelaciona = findViewById(R.id.tickRelaciona);
+        tickDibuixa = findViewById(R.id.tickDibuixa);
+        tickPuzzle = findViewById(R.id.tickPuzzle);
+        tickInstruccions = findViewById(R.id.tickInstruccions);
+        txtAlumne = findViewById(R.id.txtAlumne);
 
         btnPronunciacio.setOnClickListener(this);
         btnRelaciona.setOnClickListener(this);
@@ -46,53 +56,69 @@ public class MenuActivity extends AppCompatActivity implements View.OnClickListe
         btnAjustos.setOnClickListener(this);
 
         // Animaciones
-        findViewById(R.id.imgTitol).startAnimation(AnimationUtils.loadAnimation(this, R.anim.entrada));
+        findViewById(R.id.blocTitol).startAnimation(AnimationUtils.loadAnimation(this, R.anim.entrada));
         ImageView[] activitats = {btnPronunciacio, btnRelaciona, btnDibuixa, btnPuzzle, btnInstruccions};
         for (int i = 0; i < activitats.length; i++) {
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.aparicio);
-            a.setStartOffset(150 + i * 90);
-            activitats[i].startAnimation(a);
+            Joc.aparicio(activitats[i], 150 + i * 90);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mostrarTick(tickPronunciacio, Dades.jocCompletat(this, "pronunciacio"));
+        mostrarTick(tickRelaciona, Dades.jocCompletat(this, "relaciona"));
+        mostrarTick(tickPuzzle, Dades.jocCompletat(this, "puzzle"));
+        mostrarTick(tickInstruccions, Dades.jocCompletat(this, "instruccions"));
+        mostrarTick(tickDibuixa, Dades.dibuixosGuardats(this, Dades.alumneActiu(this)) == 16);
+        txtAlumne.setText(getString(R.string.juga) + " " + Dades.nomAlumne(this, Dades.alumneActiu(this)));
+    }
+
+    private void mostrarTick(ImageView tick, boolean completat) {
+        if (completat && tick.getVisibility() != View.VISIBLE) {
+            tick.setVisibility(View.VISIBLE);
+            Joc.aparicio(tick, 400);
+        } else if (!completat) {
+            tick.setVisibility(View.GONE);
         }
     }
 
     @Override
     public void onClick(View view) {
         if (view.getId() == R.id.btnPronunciacio) {
-            Intent i = new Intent(MenuActivity.this, NivellsPronunciacioActivity.class);
-            startActivity(i);
+            obrirNivells("pronunciacio");
         } else if (view.getId() == R.id.btnRelaciona) {
-            Intent i = new Intent(MenuActivity.this, NivellsRelacionaActivity.class);
-            startActivity(i);
-        } else if (view.getId() == R.id.btnDibuixa) {
-            Intent i = new Intent(MenuActivity.this, DibuixaSeleccioActivity.class);
-            startActivity(i);
+            obrirNivells("relaciona");
         } else if (view.getId() == R.id.btnPuzzle) {
-            Intent i = new Intent(MenuActivity.this, NivellsPuzzleActivity.class);
-            startActivity(i);
+            obrirNivells("puzzle");
         } else if (view.getId() == R.id.btnInstruccions) {
-            Intent i = new Intent(MenuActivity.this, NivellsInstruccionsActivity.class);
-            startActivity(i);
+            obrirNivells("instruccions");
+        } else if (view.getId() == R.id.btnDibuixa) {
+            if (Joc.comprovarTemps(this)) {
+                Intent i = new Intent(MenuActivity.this, DibuixaSeleccioActivity.class);
+                startActivity(i);
+            }
         } else if (view.getId() == R.id.btnFamilia) {
-            mostrarContrasenya();
+            Pin.demanar(this, new Runnable() {
+                @Override
+                public void run() {
+                    Intent i = new Intent(MenuActivity.this, ZonaParesActivity.class);
+                    startActivity(i);
+                }
+            });
         } else if (view.getId() == R.id.btnAjustos) {
             Intent i = new Intent(MenuActivity.this, IdiomesActivity.class);
             startActivity(i);
         }
     }
 
-    // Diálogo
-    private void mostrarContrasenya() {
-        AlertDialog ad;
-        ad = new AlertDialog.Builder(this).create();
-        ad.setTitle(getString(R.string.contrasenya));
-        EditText edtContrasenya = new EditText(this);
-        ad.setView(edtContrasenya);
-        ad.setButton(AlertDialog.BUTTON_POSITIVE, getString(R.string.confirmar), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int whichButton) {
-                Intent i = new Intent(MenuActivity.this, ZonaParesActivity.class);
-                startActivity(i);
-            }
-        });
-        ad.show();
+    // Navegación
+    private void obrirNivells(String joc) {
+        if (!Joc.comprovarTemps(this)) {
+            return;
+        }
+        Intent i = new Intent(MenuActivity.this, NivellsActivity.class);
+        i.putExtra("joc", joc);
+        startActivity(i);
     }
 }

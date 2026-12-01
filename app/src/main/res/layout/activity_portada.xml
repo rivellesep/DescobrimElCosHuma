@@ -6,41 +6,53 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/vermell_portada"
-    android:clipChildren="false"
+    android:clickable="true"
+    android:focusable="true"
     tools:context=".PortadaActivity">
 
     <ImageView
         android:id="@+id/imgPortada"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:contentDescription="@string/app_name"
+        android:importantForAccessibility="no"
         android:scaleType="fitXY"
         android:src="@drawable/portada"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1080:1920"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <FrameLayout
-        android:id="@+id/blocTitol"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+    <TextView
+        android:id="@+id/txtTitol"
+        style="@style/TextTitol"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:letterSpacing="0.06"
+        android:lineSpacingMultiplier="1.05"
+        android:shadowColor="@color/fosc"
+        android:shadowDx="4"
+        android:shadowDy="4"
+        android:shadowRadius="1"
+        android:text="@string/titol_joc"
+        android:textColor="@color/white"
+        android:textSize="46sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="115dp"
-        app:layout_constraintVertical_bias="0.4737">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.44" />
 
-        <ImageView
-            android:id="@+id/imgTitol"
-            android:layout_width="276dp"
-            android:layout_height="115dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="51dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/titol_joc"
-            android:contentDescription="@string/app_name" />
-
-    </FrameLayout>
+    <com.example.descobrimelcoshuma.TextCrayo
+        android:id="@+id/txtComencar"
+        style="@style/BotoCrayo.Color"
+        android:layout_marginBottom="70dp"
+        android:clickable="false"
+        android:text="@string/toca_per_comencar"
+        android:textSize="18sp"
+        app:crayoFons="@color/cera_groc"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

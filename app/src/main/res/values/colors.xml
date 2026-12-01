@@ -4,27 +4,37 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="crema">#FFF6E5</color>
+    <color name="paper">#FFFBF2</color>
     <color name="fosc">#3B2F4A</color>
-    <color name="fosc_pulsat">#241C2E</color>
-    <color name="beix">#F7E2BD</color>
+    <color name="fosc_suau">#6E6378</color>
     <color name="verd">#5FB760</color>
     <color name="taronja">#E89B2C</color>
     <color name="vermell_portada">#D91921</color>
-    <color name="gris_camp">#D9D9D9</color>
-    <color name="gris_linia">#808080</color>
     <color name="gris_vora">#B8B8B8</color>
-    <color name="ombra_suau">#BBB6C0</color>
-    <color name="verd_toast">#B2FFAE</color>
-    <color name="forat">#F3E3C4</color>
-    <color name="forat_vora">#A0928D</color>
-    <color name="forat_interrogant">#C9B48F</color>
-    <color name="forat_actiu">#FDEEB8</color>
-    <color name="graella">#000000</color>
+    <color name="gris_linia">#808080</color>
+    <color name="graella">#3B2F4A</color>
 
-    <color name="paraula_buida_vora">#BFAD9B</color>
+    <color name="cera_rosa">#F4A3AE</color>
+    <color name="cera_groc">#F6D77A</color>
+    <color name="cera_verd">#B9E29A</color>
+    <color name="cera_lila">#D3A3E6</color>
+    <color name="cera_turquesa">#97DDC6</color>
+    <color name="cera_blau">#9CC8F2</color>
+    <color name="cera_taronja">#F7B977</color>
+    <color name="cera_crema">#F8EED9</color>
+    <color name="cera_vermell">#F28B82</color>
 
-    <color name="estrella_groga">#F5C936</color>
-    <color name="estrella_rosa">#E8457A</color>
+    <color name="joc_pronunciacio">#F05A4F</color>
+    <color name="joc_relaciona">#F7D33C</color>
+    <color name="joc_dibuixa">#6CC24A</color>
+    <color name="joc_puzzle">#EE5DA8</color>
+    <color name="joc_instruccions">#4A97E3</color>
+
+    <color name="nivell_1">#5FB760</color>
+    <color name="nivell_2">#F5C936</color>
+    <color name="nivell_3">#EE5DA8</color>
+
+    <color name="lila_interruptor">#7D4FBE</color>
 
     <color name="pintura_negre">#030A27</color>
     <color name="pintura_vermell">#F02F30</color>
@@ -33,5 +43,4 @@
     <color name="pintura_verd">#38934A</color>
     <color name="pintura_blau">#2294CF</color>
     <color name="pintura_lila">#7825B2</color>
-    <color name="lila_interruptor">#7D4FBE</color>
 </resources>

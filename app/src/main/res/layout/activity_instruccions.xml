@@ -13,34 +13,43 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <com.example.descobrimelcoshuma.TextCrayo
         android:id="@+id/txtComptador"
         style="@style/Comptador"
+        android:text="@string/comptador_inicial"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:text="@string/comptador_inicial" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <com.example.descobrimelcoshuma.TextCrayo
         android:id="@+id/txtOrdre"
-        style="@style/Targeta"
+        style="@style/TextTitol"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
-        android:minHeight="64dp"
         android:layout_marginTop="84dp"
-        android:textSize="24sp"
+        android:gravity="center"
         android:lineSpacingMultiplier="1.1"
-        app:layout_constraintStart_toStartOf="parent"
+        android:minHeight="70dp"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp"
+        android:textSize="24sp"
+        app:crayoFons="@color/cera_blau"
+        app:crayoOmbra="true"
+        app:crayoRadi="18dp"
+        app:crayoRatllat="true"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/blocCos"
         style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="468.3dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.9959">
 
         <ImageView
@@ -49,9 +58,8 @@
             android:layout_height="468.3dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="19.7dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/cos_huma"
-            android:importantForAccessibility="no" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/cos_huma" />
 
         <ImageView
             android:id="@+id/imgOnaSo"
@@ -60,11 +68,11 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="182.3dp"
             android:layout_marginTop="32.3dp"
-            android:src="@drawable/ona_so"
-            android:contentDescription="@string/desc_escoltar"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_escoltar"
+            android:focusable="true"
+            android:src="@drawable/ona_so"
+            android:stateListAnimator="@animator/boto_pulsat" />
 
         <ImageView
             android:id="@+id/btnSeguent"
@@ -73,144 +81,21 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="258.3dp"
             android:layout_marginTop="65dp"
-            android:src="@drawable/btn_fletxa"
-            android:contentDescription="@string/desc_seguent"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_seguent"
+            android:focusable="true"
+            android:src="@drawable/btn_fletxa"
+            android:stateListAnimator="@animator/boto_pulsat" />
 
     </FrameLayout>
 
-    <FrameLayout
-        android:id="@+id/blocEstrelles"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+    <include
+        layout="@layout/bloc_molt_be"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="405dp"
-        app:layout_constraintVertical_bias="0.3617"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="159.3dp"
-            android:layout_marginTop="3.8dp"
-            android:src="@drawable/estrella_verda"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="292.3dp"
-            android:layout_marginTop="10.7dp"
-            android:src="@drawable/estrella_rosa"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="27.6dp"
-            android:layout_height="27.6dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="13.5dp"
-            android:layout_marginTop="17.7dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="312.3dp"
-            android:layout_marginTop="164.8dp"
-            android:src="@drawable/estrella_verda"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="21dp"
-            android:layout_height="21dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="3.5dp"
-            android:layout_marginTop="191.5dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="29dp"
-            android:layout_height="29dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="301.5dp"
-            android:layout_marginTop="345.2dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="31dp"
-            android:layout_height="31dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="8.7dp"
-            android:layout_marginTop="370.5dp"
-            android:src="@drawable/estrella_rosa"
-            android:importantForAccessibility="no" />
-
-    </FrameLayout>
-
-    <FrameLayout
-        android:id="@+id/blocMoltBe"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="131.7dp"
-        app:layout_constraintVertical_bias="0.9778"
-        android:visibility="gone">
-
-        <FrameLayout
-            android:id="@+id/targetaMoltBe"
-            android:layout_width="321dp"
-            android:layout_height="131.7dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="22dp"
-            android:layout_marginTop="0dp"
-            android:background="@drawable/bg_targeta">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_horizontal"
-                android:paddingEnd="2.7dp"
-                android:text="@string/molt_be"
-                android:textColor="@color/verd"
-                android:textSize="36sp"
-                style="@style/TextTitol" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="56.7dp"
-                android:gravity="center_horizontal"
-                android:paddingEnd="2.7dp"
-                android:text="@string/instruccions_completat"
-                android:textSize="15sp"
-                style="@style/TextCos" />
-
-            <TextView
-                android:id="@+id/btnTornarAJugar"
-                style="@style/BotoFosc"
-                android:layout_width="173dp"
-                android:layout_height="32dp"
-                android:layout_gravity="top|start"
-                android:layout_marginStart="73.3dp"
-                android:layout_marginTop="89.7dp"
-                android:text="@string/tornar_a_jugar"
-                android:textSize="15sp" />
-
-        </FrameLayout>
-
-    </FrameLayout>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

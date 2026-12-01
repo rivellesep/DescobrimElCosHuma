@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    style="@style/Pantalla"
+    android:clipChildren="false"
+    tools:context=".NivellsActivity">
+
+    <ImageView
+        android:id="@+id/btnEnrere"
+        style="@style/BotoEnrere"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnInfo"
+        style="@style/BotoInfo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.example.descobrimelcoshuma.TextCrayo
+        android:id="@+id/txtTitol"
+        style="@style/TitolPantalla"
+        android:layout_marginTop="40dp"
+        android:textSize="32sp"
+        app:layout_constraintBottom_toTopOf="@id/blocNivells"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnEnrere" />
+
+    <LinearLayout
+        android:id="@+id/blocNivells"
+        android:layout_width="310dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTitol">
+
+        <com.example.descobrimelcoshuma.TargetaCrayo
+            android:id="@+id/btnNivell1"
+            style="@style/Targeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:contentDescription="@string/desc_nivell_1"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:stateListAnimator="@animator/boto_pulsat"
+            app:crayoRadi="40dp">
+
+            <com.example.descobrimelcoshuma.TextCrayo
+                style="@style/NumeroNivell"
+                android:text="@string/numero_1"
+                app:crayoFons="@color/nivell_1" />
+
+            <TextView
+                android:id="@+id/txtNivell1"
+                style="@style/TextTitol"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:textSize="26sp" />
+
+            <ImageView
+                android:id="@+id/estatNivell1"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/check_verd"
+                android:visibility="invisible" />
+
+        </com.example.descobrimelcoshuma.TargetaCrayo>
+
+        <com.example.descobrimelcoshuma.TargetaCrayo
+            android:id="@+id/btnNivell2"
+            style="@style/Targeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:clickable="true"
+            android:contentDescription="@string/desc_nivell_2"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:stateListAnimator="@animator/boto_pulsat"
+            app:crayoRadi="40dp">
+
+            <com.example.descobrimelcoshuma.TextCrayo
+                style="@style/NumeroNivell"
+                android:text="@string/numero_2"
+                app:crayoFons="@color/nivell_2" />
+
+            <TextView
+                android:id="@+id/txtNivell2"
+                style="@style/TextTitol"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:textSize="26sp" />
+
+            <ImageView
+                android:id="@+id/estatNivell2"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/check_verd"
+                android:visibility="invisible" />
+
+        </com.example.descobrimelcoshuma.TargetaCrayo>
+
+        <com.example.descobrimelcoshuma.TargetaCrayo
+            android:id="@+id/btnNivell3"
+            style="@style/Targeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:clickable="true"
+            android:contentDescription="@string/desc_nivell_3"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:stateListAnimator="@animator/boto_pulsat"
+            app:crayoRadi="40dp">
+
+            <com.example.descobrimelcoshuma.TextCrayo
+                style="@style/NumeroNivell"
+                android:text="@string/numero_3"
+                app:crayoFons="@color/nivell_3" />
+
+            <TextView
+                android:id="@+id/txtNivell3"
+                style="@style/TextTitol"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:textSize="26sp" />
+
+            <ImageView
+                android:id="@+id/estatNivell3"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/check_verd"
+                android:visibility="invisible" />
+
+        </com.example.descobrimelcoshuma.TargetaCrayo>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/capaFinal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <FrameLayout
+        android:id="@+id/blocEstrelles"
+        style="@style/Bloc"
+        android:layout_height="405dp"
+        android:layout_gravity="center"
+        android:visibility="gone">
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="159.3dp"
+            android:layout_marginTop="3.8dp"
+            android:src="@drawable/estrella_verda" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="292.3dp"
+            android:layout_marginTop="10.7dp"
+            android:src="@drawable/estrella_rosa" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="27.6dp"
+            android:layout_height="27.6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="13.5dp"
+            android:layout_marginTop="17.7dp"
+            android:src="@drawable/estrella_groga" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="312.3dp"
+            android:layout_marginTop="164.8dp"
+            android:src="@drawable/estrella_verda" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="3.5dp"
+            android:layout_marginTop="191.5dp"
+            android:src="@drawable/estrella_groga" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="29dp"
+            android:layout_height="29dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="301.5dp"
+            android:layout_marginTop="345.2dp"
+            android:src="@drawable/estrella_groga" />
+
+        <ImageView
+            style="@style/Estrella"
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="8.7dp"
+            android:layout_marginTop="370.5dp"
+            android:src="@drawable/estrella_rosa" />
+
+    </FrameLayout>
+
+    <com.example.descobrimelcoshuma.TargetaCrayo
+        android:id="@+id/blocMoltBe"
+        style="@style/Targeta"
+        android:layout_width="326dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="6dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:crayoFons="@color/paper"
+        app:crayoPulsat="@color/paper">
+
+        <com.example.descobrimelcoshuma.TextCrayo
+            style="@style/TextTitol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="6dp"
+            android:text="@string/molt_be"
+            android:textSize="34sp"
+            app:crayoForma="subratllat"
+            app:crayoFons="@color/cera_verd" />
+
+        <TextView
+            android:id="@+id/txtMoltBeDetall"
+            style="@style/TextCos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/txtProposta"
+            style="@style/TextCos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textColor="@color/fosc_suau"
+            android:textSize="12.5sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.example.descobrimelcoshuma.TextCrayo
+                android:id="@+id/btnTornarAJugar"
+                style="@style/BotoCrayo.Color"
+                android:paddingStart="12dp"
+                android:paddingEnd="15dp"
+                android:text="@string/tornar_a_jugar"
+                android:textSize="13.5sp"
+                app:crayoFons="@color/cera_groc" />
+
+            <com.example.descobrimelcoshuma.TextCrayo
+                android:id="@+id/btnSeguentNivell"
+                style="@style/BotoCrayo.Color"
+                android:layout_marginStart="6dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="15dp"
+                android:text="@string/seguent_nivell"
+                android:textSize="13.5sp"
+                app:crayoFons="@color/cera_verd" />
+
+        </LinearLayout>
+
+    </com.example.descobrimelcoshuma.TargetaCrayo>
+
+</FrameLayout>

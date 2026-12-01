@@ -1,12 +1,14 @@
 package com.example.descobrimelcoshuma;
 
-import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AnimationUtils;
 import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,11 +17,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 public class DibuixaActivity extends AppCompatActivity implements View.OnClickListener {
 
     private PissarraView pissarra;
     private ImageView[] eines = new ImageView[3];
-    private ImageView[] colors = new ImageView[7];
+    private CaixaCrayo[] colors = new CaixaCrayo[7];
     private int[] valorsColors = {
             R.color.pintura_negre, R.color.pintura_vermell, R.color.pintura_taronja, R.color.pintura_groc,
             R.color.pintura_verd, R.color.pintura_blau, R.color.pintura_lila
@@ -44,9 +50,8 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         ImageView btnGuardar = findViewById(R.id.btnGuardar);
         ImageView einaPaperera = findViewById(R.id.einaPaperera);
-        ImageView imgTitolParaula = findViewById(R.id.imgTitolParaula);
         ImageView imgGuia = findViewById(R.id.imgGuia);
-        TextView txtTitolParaula = findViewById(R.id.txtTitolParaula);
+        TextView txtParaula = findViewById(R.id.txtParaula);
         pissarra = findViewById(R.id.pissarra);
         avisGuardat = findViewById(R.id.avisGuardat);
 
@@ -70,25 +75,41 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
         }
         for (int i = 0; i < colors.length; i++) {
             colors[i].setOnClickListener(this);
+            Joc.aparicio(colors[i], 100 + i * 50);
         }
 
         Bundle container = getIntent().getExtras();
         casella = 1;
-        String paraula = "";
         if (container != null) {
             casella = container.getInt("casella", 1);
-            paraula = container.getString("paraula", "");
+        }
+        txtParaula.setText(DibuixaSeleccioActivity.PARAULES[casella - 1]);
+        if (casella == 1) {
+            imgGuia.setVisibility(View.VISIBLE);
         }
 
-        if (casella != 1) {
-            imgTitolParaula.setVisibility(View.GONE);
-            imgGuia.setVisibility(View.GONE);
-            txtTitolParaula.setVisibility(View.VISIBLE);
-            txtTitolParaula.setText(getString(R.string.dibuixa) + " " + paraula);
+        File fitxer = Dades.fitxerDibuix(this, Dades.alumneActiu(this), casella);
+        if (fitxer.exists()) {
+            Bitmap guardat = BitmapFactory.decodeFile(fitxer.getAbsolutePath());
+            if (guardat != null) {
+                pissarra.carregar(guardat);
+            }
         }
 
         triarEina(0);
         triarColor(0);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Dades.iniciarTemps();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Dades.aturarTemps(this);
     }
 
     @Override
@@ -137,12 +158,9 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
     private void triarColor(int color) {
         colorActual = color;
         for (int i = 0; i < colors.length; i++) {
-            if (i == color) {
-                colors[i].animate().scaleX(1.3f).scaleY(1.3f).setInterpolator(new OvershootInterpolator()).setDuration(250);
-            } else {
-                colors[i].animate().scaleX(1).scaleY(1).setDuration(200);
-            }
+            colors[i].setSeleccionat(i == color);
         }
+        Joc.aparicio(colors[color], 0);
         if (einaActual == 2) {
             triarEina(0);
         } else {
@@ -165,14 +183,25 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
 
     // Guardar
     private void guardar() {
-        Intent i = new Intent();
-        i.putExtra("casella", casella);
-        setResult(RESULT_OK, i);
+        Bitmap dibuix = pissarra.getDibuix();
+        if (dibuix == null) {
+            return;
+        }
+        File fitxer = Dades.fitxerDibuix(this, Dades.alumneActiu(this), casella);
+        try {
+            FileOutputStream sortida = new FileOutputStream(fitxer);
+            dibuix.compress(Bitmap.CompressFormat.PNG, 100, sortida);
+            sortida.close();
+        } catch (IOException e) {
+            Toast.makeText(this, getString(R.string.error_guardar), Toast.LENGTH_SHORT).show();
+            return;
+        }
 
+        So.reproduir(this, R.raw.encert);
         avisGuardat.animate().cancel();
         avisGuardat.setAlpha(1);
         avisGuardat.setVisibility(View.VISIBLE);
-        avisGuardat.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(avisGuardat, 0);
         avisGuardat.animate().alpha(0).setStartDelay(1300).setDuration(300).withEndAction(new Runnable() {
             @Override
             public void run() {

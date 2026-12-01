@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="Crayo">
+        <attr name="crayoForma" format="enum">
+            <enum name="rectangle" value="0" />
+            <enum name="pastilla" value="1" />
+            <enum name="cercle" value="2" />
+            <enum name="subratllat" value="3" />
+            <enum name="bandera_cat" value="4" />
+            <enum name="bandera_uk" value="5" />
+        </attr>
+        <attr name="crayoFons" format="color" />
+        <attr name="crayoPulsat" format="color" />
+        <attr name="crayoVora" format="color" />
+        <attr name="crayoMarca" format="color" />
+        <attr name="crayoGruix" format="dimension" />
+        <attr name="crayoRadi" format="dimension" />
+        <attr name="crayoOmbra" format="boolean" />
+        <attr name="crayoRatllat" format="boolean" />
+        <attr name="crayoDiscontinu" format="boolean" />
+        <attr name="crayoMarcable" format="boolean" />
+        <attr name="crayoSeleccionat" format="boolean" />
+    </declare-styleable>
+</resources>

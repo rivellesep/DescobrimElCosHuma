@@ -14,6 +14,7 @@ import android.view.View;
 public class PissarraView extends View {
 
     private Bitmap dibuix;
+    private Bitmap pendent;
     private Canvas llenc;
     private Paint pinzell;
     private float ultimX;
@@ -37,7 +38,25 @@ public class PissarraView extends View {
         if (w > 0 && h > 0) {
             dibuix = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             llenc = new Canvas(dibuix);
+            if (pendent != null) {
+                llenc.drawBitmap(Bitmap.createScaledBitmap(pendent, w, h, true), 0, 0, null);
+                pendent = null;
+            }
         }
+    }
+
+    // Guardar
+    public void carregar(Bitmap imatge) {
+        if (llenc == null) {
+            pendent = imatge;
+        } else {
+            llenc.drawBitmap(Bitmap.createScaledBitmap(imatge, dibuix.getWidth(), dibuix.getHeight(), true), 0, 0, null);
+            invalidate();
+        }
+    }
+
+    public Bitmap getDibuix() {
+        return dibuix;
     }
 
     // Dibujo

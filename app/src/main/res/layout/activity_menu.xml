@@ -7,46 +7,46 @@
     android:clipChildren="false"
     tools:context=".MenuActivity">
 
-    <FrameLayout
+    <LinearLayout
         android:id="@+id/blocTitol"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="60.3dp"
-        app:layout_constraintVertical_bias="0.0656">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.06">
 
-        <ImageView
-            android:id="@+id/imgTitol"
-            android:layout_width="295dp"
-            android:layout_height="58dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="31.3dp"
-            android:layout_marginTop="0.3dp"
-            android:src="@drawable/titol_anem_apendre"
-            android:importantForAccessibility="no" />
+        <TextView
+            android:id="@+id/txtTitol"
+            style="@style/TextTitol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.03"
+            android:text="@string/anem_a_aprendre"
+            android:textColor="@color/taronja"
+            android:textSize="36sp" />
 
-        <ImageView
-            android:layout_width="292.3dp"
-            android:layout_height="3.3dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="37.7dp"
-            android:layout_marginTop="57dp"
-            android:src="@drawable/linia_titol_menu"
-            android:importantForAccessibility="no" />
+        <com.example.descobrimelcoshuma.CaixaCrayo
+            android:layout_width="match_parent"
+            android:layout_height="9dp"
+            android:layout_marginTop="2dp"
+            app:crayoFons="@color/taronja"
+            app:crayoForma="subratllat" />
 
-    </FrameLayout>
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/blocActivitats"
         style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_height="390dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="380dp"
-        app:layout_constraintVertical_bias="0.4923">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.46">
 
         <ImageView
             android:id="@+id/btnPronunciacio"
@@ -55,20 +55,33 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="21.3dp"
             android:layout_marginTop="0.7dp"
-            android:src="@drawable/btn_pronunciacio"
-            android:contentDescription="@string/desc_pronunciacio"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_pronunciacio"
+            android:focusable="true"
+            android:src="@drawable/btn_pronunciacio"
+            android:stateListAnimator="@animator/boto_pulsat" />
+
+        <TextView
+            style="@style/TextTitol"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="-3.2dp"
+            android:layout_marginTop="113dp"
+            android:gravity="center"
+            android:text="@string/titol_pronunciacio"
+            android:textSize="17sp" />
 
         <ImageView
-            android:layout_width="131.3dp"
-            android:layout_height="19.7dp"
+            android:id="@+id/tickPronunciacio"
+            android:layout_width="38dp"
+            android:layout_height="35dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="6dp"
-            android:layout_marginTop="112.3dp"
-            android:src="@drawable/text_menu_pronunciacio"
-            android:importantForAccessibility="no" />
+            android:layout_marginStart="96dp"
+            android:layout_marginTop="-8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/check_verd"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/btnRelaciona"
@@ -77,20 +90,33 @@
             android:layout_gravity="top|start"
             android:layout_marginStart="233.7dp"
             android:layout_marginTop="0dp"
-            android:src="@drawable/btn_relaciona"
-            android:contentDescription="@string/desc_relaciona"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_relaciona"
+            android:focusable="true"
+            android:src="@drawable/btn_relaciona"
+            android:stateListAnimator="@animator/boto_pulsat" />
+
+        <TextView
+            style="@style/TextTitol"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="212.2dp"
+            android:layout_marginTop="114dp"
+            android:gravity="center"
+            android:text="@string/titol_relaciona"
+            android:textSize="17sp" />
 
         <ImageView
-            android:layout_width="100dp"
-            android:layout_height="15dp"
+            android:id="@+id/tickRelaciona"
+            android:layout_width="38dp"
+            android:layout_height="35dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="237dp"
-            android:layout_marginTop="116.7dp"
-            android:src="@drawable/text_menu_relaciona"
-            android:importantForAccessibility="no" />
+            android:layout_marginStart="314dp"
+            android:layout_marginTop="-8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/check_verd"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/btnDibuixa"
@@ -98,21 +124,34 @@
             android:layout_height="104.3dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="131dp"
-            android:layout_marginTop="130.7dp"
-            android:src="@drawable/btn_dibuixa"
-            android:contentDescription="@string/desc_dibuixa"
+            android:layout_marginTop="133dp"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_dibuixa"
+            android:focusable="true"
+            android:src="@drawable/btn_dibuixa"
+            android:stateListAnimator="@animator/boto_pulsat" />
+
+        <TextView
+            style="@style/TextTitol"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="106.5dp"
+            android:layout_marginTop="241dp"
+            android:gravity="center"
+            android:text="@string/titol_dibuixa"
+            android:textSize="17sp" />
 
         <ImageView
-            android:layout_width="68.3dp"
-            android:layout_height="15.3dp"
+            android:id="@+id/tickDibuixa"
+            android:layout_width="38dp"
+            android:layout_height="35dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="147.3dp"
-            android:layout_marginTop="244dp"
-            android:src="@drawable/text_menu_dibuixa"
-            android:importantForAccessibility="no" />
+            android:layout_marginStart="206dp"
+            android:layout_marginTop="125dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/check_verd"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/btnPuzzle"
@@ -120,21 +159,34 @@
             android:layout_height="106.7dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="27.3dp"
-            android:layout_marginTop="251.3dp"
-            android:src="@drawable/btn_puzzle"
-            android:contentDescription="@string/desc_puzzle"
+            android:layout_marginTop="256dp"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_puzzle"
+            android:focusable="true"
+            android:src="@drawable/btn_puzzle"
+            android:stateListAnimator="@animator/boto_pulsat" />
+
+        <TextView
+            style="@style/TextTitol"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="366dp"
+            android:gravity="center"
+            android:text="@string/titol_puzzle"
+            android:textSize="17sp" />
 
         <ImageView
-            android:layout_width="66.7dp"
-            android:layout_height="14.7dp"
+            android:id="@+id/tickPuzzle"
+            android:layout_width="38dp"
+            android:layout_height="35dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="45.3dp"
-            android:layout_marginTop="362dp"
-            android:src="@drawable/text_menu_puzzle"
-            android:importantForAccessibility="no" />
+            android:layout_marginStart="104dp"
+            android:layout_marginTop="248dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/check_verd"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/btnInstruccions"
@@ -142,60 +194,87 @@
             android:layout_height="105.3dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="232.3dp"
-            android:layout_marginTop="252.7dp"
-            android:src="@drawable/btn_instruccions"
-            android:contentDescription="@string/desc_instruccions"
+            android:layout_marginTop="257dp"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_instruccions"
+            android:focusable="true"
+            android:src="@drawable/btn_instruccions"
+            android:stateListAnimator="@animator/boto_pulsat" />
+
+        <TextView
+            style="@style/TextTitol"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="205.3dp"
+            android:layout_marginTop="366dp"
+            android:gravity="center"
+            android:text="@string/titol_instruccions"
+            android:textSize="17sp" />
 
         <ImageView
-            android:layout_width="126dp"
-            android:layout_height="15.3dp"
+            android:id="@+id/tickInstruccions"
+            android:layout_width="38dp"
+            android:layout_height="35dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="222.3dp"
-            android:layout_marginTop="364.7dp"
-            android:src="@drawable/text_menu_instruccions"
-            android:importantForAccessibility="no" />
+            android:layout_marginStart="313dp"
+            android:layout_marginTop="249dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/check_verd"
+            android:visibility="gone" />
 
     </FrameLayout>
 
-    <FrameLayout
-        android:id="@+id/blocPeu"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
+    <com.example.descobrimelcoshuma.TextCrayo
+        android:id="@+id/txtAlumne"
+        style="@style/TextCos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="14dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:textSize="14sp"
+        app:crayoFons="@color/cera_blau"
+        app:crayoForma="pastilla"
+        app:crayoGruix="1.5dp"
+        app:crayoRatllat="true"
+        app:layout_constraintBottom_toTopOf="@id/blocPeu"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/blocPeu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="56dp"
-        app:layout_constraintVertical_bias="0.9315">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
             android:id="@+id/btnFamilia"
             android:layout_width="55dp"
             android:layout_height="55.7dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="116.3dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/ic_familia"
-            android:contentDescription="@string/desc_familia"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_familia"
+            android:focusable="true"
+            android:src="@drawable/ic_familia"
+            android:stateListAnimator="@animator/boto_pulsat" />
 
         <ImageView
             android:id="@+id/btnAjustos"
             android:layout_width="52.7dp"
             android:layout_height="53dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="195.7dp"
-            android:layout_marginTop="0.3dp"
-            android:src="@drawable/ic_ajustes"
-            android:contentDescription="@string/desc_ajustes"
+            android:layout_marginStart="26dp"
             android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:contentDescription="@string/desc_ajustes"
+            android:focusable="true"
+            android:src="@drawable/ic_ajustes"
+            android:stateListAnimator="@animator/boto_pulsat" />
 
-    </FrameLayout>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

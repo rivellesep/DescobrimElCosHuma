@@ -6,11 +6,16 @@ import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class IdiomesActivity extends AppCompatActivity implements View.OnClickListener {
+
+    private TextCrayo btnCatala;
+    private TextCrayo btnAngles;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,18 +29,41 @@ public class IdiomesActivity extends AppCompatActivity implements View.OnClickLi
         });
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
-        ImageView btnCatala = findViewById(R.id.btnCatala);
-        ImageView btnAngles = findViewById(R.id.btnAngles);
+        btnCatala = findViewById(R.id.btnCatala);
+        btnAngles = findViewById(R.id.btnAngles);
 
         btnEnrere.setOnClickListener(this);
         btnCatala.setOnClickListener(this);
         btnAngles.setOnClickListener(this);
+
+        marcarIdioma(Dades.idioma(this));
+
+        // Animaciones
+        Joc.aparicio(btnCatala, 100);
+        Joc.aparicio(btnAngles, 250);
     }
 
     @Override
     public void onClick(View view) {
-        if (view.getId() == R.id.btnEnrere || view.getId() == R.id.btnCatala || view.getId() == R.id.btnAngles) {
+        if (view.getId() == R.id.btnEnrere) {
             finish();
+        } else if (view.getId() == R.id.btnCatala) {
+            canviarIdioma("ca");
+        } else if (view.getId() == R.id.btnAngles) {
+            canviarIdioma("en");
+        }
+    }
+
+    // Idioma
+    private void marcarIdioma(String idioma) {
+        btnCatala.setSeleccionat(idioma.equals("ca"));
+        btnAngles.setSeleccionat(idioma.equals("en"));
+    }
+
+    private void canviarIdioma(String idioma) {
+        marcarIdioma(idioma);
+        if (!idioma.equals(Dades.idioma(this))) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma));
         }
     }
 }

@@ -1,11 +1,8 @@
 package com.example.descobrimelcoshuma;
 
-import android.content.Intent;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
@@ -14,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -30,26 +28,27 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
             R.drawable.peca_f4_c1, R.drawable.peca_f4_c2,
             R.drawable.peca_f5_c1, R.drawable.peca_f5_c2
     };
+    private String[] partsFiles = {"cap", "pit", "panxa", "cuixa", "turmell"};
     private float[] rotacions = {6, -4};
 
-    private FrameLayout[] forats = new FrameLayout[10];
+    private CaixaCrayo[] forats = new CaixaCrayo[10];
     private boolean[] omplerts = new boolean[10];
-    private FrameLayout[] peces = new FrameLayout[2];
+    private CaixaCrayo[] peces = new CaixaCrayo[2];
     private ImageView[] imatgesSafata = new ImageView[2];
     private int[] pecaDeSafata = {-1, -1};
     private ArrayList<Integer> pendents = new ArrayList<>();
 
     private TextView txtComptador;
     private FrameLayout blocSafata;
-    private FrameLayout blocMoltBe;
-    private FrameLayout blocEstrelles;
 
-    private MediaPlayer mp;
     private int nivell;
     private int total;
     private int encerts;
+    private int errors;
     private float iniciX;
     private float iniciY;
+    private int colorForat;
+    private int colorForatActiu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,10 +63,10 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         TextView btnTornarAJugar = findViewById(R.id.btnTornarAJugar);
+        TextView btnSeguentNivell = findViewById(R.id.btnSeguentNivell);
+        TextView txtMoltBeDetall = findViewById(R.id.txtMoltBeDetall);
         txtComptador = findViewById(R.id.txtComptador);
         blocSafata = findViewById(R.id.blocSafata);
-        blocMoltBe = findViewById(R.id.blocMoltBe);
-        blocEstrelles = findViewById(R.id.blocEstrelles);
 
         forats[0] = findViewById(R.id.forat1);
         forats[1] = findViewById(R.id.forat2);
@@ -87,8 +86,13 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
         btnEnrere.setOnClickListener(this);
         btnTornarAJugar.setOnClickListener(this);
+        btnSeguentNivell.setOnClickListener(this);
         peces[0].setOnTouchListener(this);
         peces[1].setOnTouchListener(this);
+
+        txtMoltBeDetall.setText(R.string.puzzle_completat);
+        colorForat = ContextCompat.getColor(this, R.color.cera_crema);
+        colorForatActiu = ContextCompat.getColor(this, R.color.cera_groc);
 
         Bundle container = getIntent().getExtras();
         nivell = 1;
@@ -104,17 +108,23 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         if (view.getId() == R.id.btnEnrere) {
             finish();
         } else if (view.getId() == R.id.btnTornarAJugar) {
-            Intent i = new Intent(PuzzleActivity.this, PuzzleActivity.class);
-            i.putExtra("nivell", nivell);
-            startActivity(i);
-            finish();
+            Joc.tornarAJugar(this, "puzzle", nivell);
+        } else if (view.getId() == R.id.btnSeguentNivell) {
+            Joc.seguentNivell(this, "puzzle", nivell);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Dades.iniciarTemps();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        aturarSo();
+        Dades.aturarTemps(this);
+        So.aturar();
     }
 
     // Nivel
@@ -130,9 +140,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         for (int i = 0; i < forats.length; i++) {
             if (i >= primera && i <= ultima) {
                 pendents.add(i);
-                Animation a = AnimationUtils.loadAnimation(this, R.anim.aparicio);
-                a.setStartOffset((i - primera) * 60);
-                forats[i].startAnimation(a);
+                Joc.aparicio(forats[i], (i - primera) * 60);
             } else {
                 forats[i].setVisibility(View.GONE);
             }
@@ -141,6 +149,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         Collections.shuffle(pendents);
         total = pendents.size();
         encerts = 0;
+        errors = 0;
         actualitzarComptador();
 
         omplirSafata(0);
@@ -148,7 +157,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private void omplirSafata(int lloc) {
-        FrameLayout peca = peces[lloc];
+        CaixaCrayo peca = peces[lloc];
         peca.animate().cancel();
         peca.setTranslationX(0);
         peca.setTranslationY(0);
@@ -166,7 +175,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         pecaDeSafata[lloc] = index;
         imatgesSafata[lloc].setImageResource(imatgesPeces[index]);
         peca.setVisibility(View.VISIBLE);
-        peca.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(peca, 0);
     }
 
     private void actualitzarComptador() {
@@ -203,9 +212,9 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         for (int i = 0; i < forats.length; i++) {
             if (forats[i].getVisibility() == View.VISIBLE && !omplerts[i]) {
                 if (estaDins(forats[i], x, y)) {
-                    forats[i].setBackgroundResource(R.drawable.bg_forat_puzzle_actiu);
+                    forats[i].setColorFons(colorForatActiu);
                 } else {
-                    forats[i].setBackgroundResource(R.drawable.bg_forat_puzzle);
+                    forats[i].setColorFons(colorForat);
                 }
             }
         }
@@ -223,7 +232,9 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         for (int i = 0; i < forats.length; i++) {
             if (forats[i].getVisibility() == View.VISIBLE && !omplerts[i] && estaDins(forats[i], x, y)) {
                 forats[i].startAnimation(AnimationUtils.loadAnimation(this, R.anim.tremolor));
-                reproduir(R.raw.error);
+                So.reproduir(this, R.raw.error);
+                errors++;
+                Dades.sumarErrorPart(this, partsFiles[index / 2]);
             }
         }
         tornarASafata(lloc);
@@ -241,8 +252,8 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private void encaixar(final int lloc, final int index) {
-        final FrameLayout peca = peces[lloc];
-        final FrameLayout forat = forats[index];
+        final CaixaCrayo peca = peces[lloc];
+        final CaixaCrayo forat = forats[index];
         pecaDeSafata[lloc] = -1;
 
         int[] posSafata = new int[2];
@@ -274,12 +285,12 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
                         omplerts[index] = true;
                         encerts++;
                         actualitzarComptador();
-                        txtComptador.startAnimation(AnimationUtils.loadAnimation(PuzzleActivity.this, R.anim.aparicio));
+                        Joc.aparicio(txtComptador, 0);
                         omplirSafata(lloc);
                         if (encerts == total) {
                             acabar();
                         } else {
-                            reproduir(R.raw.encert);
+                            So.reproduir(PuzzleActivity.this, R.raw.encert);
                         }
                     }
                 });
@@ -293,39 +304,13 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
     // Final
     private void acabar() {
-        reproduir(R.raw.molt_be);
-        txtComptador.setBackgroundResource(R.drawable.bg_comptador_complet);
-
+        ((TextCrayo) txtComptador).setColorFons(ContextCompat.getColor(this, R.color.verd));
         blocSafata.animate().alpha(0).translationY(80).setDuration(250).withEndAction(new Runnable() {
             @Override
             public void run() {
                 blocSafata.setVisibility(View.GONE);
-                blocMoltBe.setVisibility(View.VISIBLE);
-                blocMoltBe.startAnimation(AnimationUtils.loadAnimation(PuzzleActivity.this, R.anim.pujar));
+                Joc.acabar(PuzzleActivity.this, "puzzle", nivell, total, errors);
             }
         });
-
-        blocEstrelles.setVisibility(View.VISIBLE);
-        for (int i = 0; i < blocEstrelles.getChildCount(); i++) {
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.estrella);
-            a.setStartOffset(i * 90);
-            blocEstrelles.getChildAt(i).startAnimation(a);
-        }
-    }
-
-    // Sonido
-    private void reproduir(int audio) {
-        aturarSo();
-        mp = MediaPlayer.create(this, audio);
-        if (mp != null) {
-            mp.start();
-        }
-    }
-
-    private void aturarSo() {
-        if (mp != null) {
-            mp.release();
-            mp = null;
-        }
     }
 }

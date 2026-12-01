@@ -13,42 +13,47 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <FrameLayout
-        android:id="@+id/blocIdiomes"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
+    <com.example.descobrimelcoshuma.TextCrayo
+        android:id="@+id/txtTitol"
+        style="@style/TitolPantalla"
+        android:layout_marginTop="90dp"
+        android:text="@string/titol_idioma"
+        app:crayoFons="@color/cera_blau"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="327.3dp"
-        app:layout_constraintVertical_bias="0.5702">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTitol">
 
-        <ImageView
+        <com.example.descobrimelcoshuma.TextCrayo
             android:id="@+id/btnCatala"
-            android:layout_width="257.3dp"
-            android:layout_height="168dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="55.3dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/idioma_catala"
+            style="@style/Bandera"
+            android:layout_width="280dp"
+            android:layout_height="140dp"
             android:contentDescription="@string/desc_catala"
-            android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:text="@string/nom_catala"
+            android:textSize="36sp"
+            app:crayoForma="bandera_cat" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.TextCrayo
             android:id="@+id/btnAngles"
-            android:layout_width="241.7dp"
-            android:layout_height="144.3dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="69dp"
-            android:layout_marginTop="183dp"
-            android:src="@drawable/idioma_angles"
+            style="@style/Bandera"
+            android:layout_width="280dp"
+            android:layout_height="140dp"
+            android:layout_marginTop="24dp"
             android:contentDescription="@string/desc_angles"
-            android:clickable="true"
-            android:stateListAnimator="@animator/boto_pulsat"
-            android:focusable="true" />
+            android:text="@string/nom_angles"
+            android:textSize="36sp"
+            app:crayoForma="bandera_uk" />
 
-    </FrameLayout>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

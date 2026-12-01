@@ -17,7 +17,7 @@
         style="@style/TextTitol"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="66dp"
+        android:layout_marginTop="62dp"
         android:letterSpacing="0.05"
         android:text="@string/control_parental"
         android:textSize="32sp"
@@ -25,16 +25,35 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <com.example.descobrimelcoshuma.TextCrayo
+        android:id="@+id/txtAlumneActiu"
+        style="@style/TextCos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:paddingStart="14dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="5dp"
+        android:textSize="13sp"
+        app:crayoFons="@color/cera_blau"
+        app:crayoForma="pastilla"
+        app:crayoGruix="1.4dp"
+        app:crayoRatllat="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTitol" />
+
     <ScrollView
         android:id="@+id/scrollPares"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtTitol">
+        app:layout_constraintTop_toBottomOf="@id/txtAlumneActiu">
 
         <LinearLayout
             android:id="@+id/llistaTargetes"
@@ -47,17 +66,17 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginEnd="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_rosa"
-                    android:text="@string/cp_activitats_titol" />
+                    android:text="@string/cp_activitats_titol"
+                    app:crayoFons="@color/cera_rosa" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -92,7 +111,6 @@
                         android:id="@+id/swPropostes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="true"
                         app:thumbTint="@color/white"
                         app:trackTint="@color/interruptor_pista" />
 
@@ -105,20 +123,29 @@
                         android:text="@string/cp_rebre_propostes"
                         android:textSize="12sp" />
 
-                    <ImageView style="@style/FletxaCrayo" />
+                    <ImageView
+                        android:id="@+id/btnPropostes"
+                        style="@style/FletxaCrayo"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:padding="4dp"
+                        android:clickable="true"
+                        android:contentDescription="@string/desc_propostes"
+                        android:focusable="true"
+                        android:stateListAnimator="@animator/boto_pulsat" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginStart="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_groc"
-                    android:text="@string/cp_gravacions_titol" />
+                    android:text="@string/cp_gravacions_titol"
+                    app:crayoFons="@color/cera_groc" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -149,16 +176,16 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.example.descobrimelcoshuma.TextCrayo
                         android:id="@+id/btnGravacions"
-                        style="@style/BotoCrayo"
+                        style="@style/BotoTargeta"
                         android:text="@string/cp_veure_gravacions" />
 
                     <ImageView style="@style/FletxaCrayo" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
         </LinearLayout>
 
@@ -168,14 +195,14 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginEnd="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_verd"
-                    android:text="@string/cp_galeria_titol" />
+                    android:text="@string/cp_galeria_titol"
+                    app:crayoFons="@color/cera_verd" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -206,25 +233,25 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.example.descobrimelcoshuma.TextCrayo
                         android:id="@+id/btnGaleria"
-                        style="@style/BotoCrayo"
+                        style="@style/BotoTargeta"
                         android:text="@string/cp_veure_galeria" />
 
                     <ImageView style="@style/FletxaCrayo" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginStart="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_lila"
-                    android:text="@string/cp_resum_titol" />
+                    android:text="@string/cp_resum_titol"
+                    app:crayoFons="@color/cera_lila" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -255,16 +282,16 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.example.descobrimelcoshuma.TextCrayo
                         android:id="@+id/btnInforme"
-                        style="@style/BotoCrayo"
+                        style="@style/BotoTargeta"
                         android:text="@string/cp_veure_informe" />
 
                     <ImageView style="@style/FletxaCrayo" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
         </LinearLayout>
 
@@ -274,14 +301,14 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginEnd="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_turquesa"
-                    android:text="@string/cp_classe_titol" />
+                    android:text="@string/cp_classe_titol"
+                    app:crayoFons="@color/cera_turquesa" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -312,25 +339,25 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.example.descobrimelcoshuma.TextCrayo
                         android:id="@+id/btnAlumnes"
-                        style="@style/BotoCrayo"
+                        style="@style/BotoTargeta"
                         android:text="@string/cp_veure_alumnes" />
 
                     <ImageView style="@style/FletxaCrayo" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
-            <LinearLayout
-                style="@style/TargetaCrayo"
+            <com.example.descobrimelcoshuma.TargetaCrayo
+                style="@style/TargetaPares"
                 android:layout_marginStart="5dp">
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     style="@style/TitolTargeta"
-                    android:background="@drawable/subratllat_verd_fosc"
-                    android:text="@string/cp_config_titol" />
+                    android:text="@string/cp_config_titol"
+                    app:crayoFons="@color/cera_verd" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -361,35 +388,35 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.example.descobrimelcoshuma.TextCrayo
                         android:id="@+id/btnPin"
-                        style="@style/BotoCrayo"
+                        style="@style/BotoTargeta"
                         android:text="@string/cp_introduir_pin" />
 
                     <ImageView style="@style/FletxaCrayo" />
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </com.example.descobrimelcoshuma.TargetaCrayo>
 
         </LinearLayout>
 
-        <LinearLayout
+        <com.example.descobrimelcoshuma.TargetaCrayo
+            style="@style/Targeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/targeta_crayo"
             android:orientation="vertical">
 
-            <TextView
+            <com.example.descobrimelcoshuma.TextCrayo
                 style="@style/TitolTargeta"
                 android:layout_width="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:paddingStart="24dp"
                 android:paddingEnd="24dp"
-                android:background="@drawable/subratllat_groc"
-                android:text="@string/cp_comparacio_titol" />
+                android:text="@string/cp_comparacio_titol"
+                app:crayoFons="@color/cera_groc" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -401,26 +428,26 @@
                 <ImageView
                     android:layout_width="90dp"
                     android:layout_height="36dp"
-                    android:src="@drawable/ic_crayo_banderes"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_crayo_banderes" />
 
                 <TextView
                     style="@style/TextTargeta"
                     android:text="@string/cp_comparacio_text" />
 
-                <TextView
+                <com.example.descobrimelcoshuma.TextCrayo
                     android:id="@+id/btnComparacio"
                     style="@style/BotoCrayo"
-                    android:layout_width="wrap_content"
-                    android:layout_weight="0"
                     android:layout_marginStart="4dp"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:text="@string/cp_veure_comparacio" />
+                    android:minHeight="34dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="@string/cp_veure_comparacio"
+                    android:textSize="13sp" />
 
             </LinearLayout>
 
-        </LinearLayout>
+        </com.example.descobrimelcoshuma.TargetaCrayo>
 
         </LinearLayout>
 

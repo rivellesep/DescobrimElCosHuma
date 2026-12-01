@@ -1,11 +1,8 @@
 package com.example.descobrimelcoshuma;
 
-import android.content.Intent;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
@@ -14,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -31,26 +29,25 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
             R.raw.cap, R.raw.espatlla, R.raw.pit, R.raw.colze,
             R.raw.panxa, R.raw.ma, R.raw.cuixa, R.raw.turmell
     };
+    private String[] clausParts = {"cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell"};
 
-    private ImageView[] punts = new ImageView[8];
+    private CaixaCrayo[] punts = new CaixaCrayo[8];
     private ImageView[] encertsPunts = new ImageView[8];
     private View[] linies = new View[8];
     private TextView[] etiquetes = new TextView[8];
     private boolean[] relacionats = new boolean[8];
 
-    private TextView[] paraules = new TextView[2];
+    private TextCrayo[] paraules = new TextCrayo[2];
     private int[] partDeParaula = {-1, -1};
     private ArrayList<Integer> pendents = new ArrayList<>();
 
-    private TextView txtComptador;
+    private TextCrayo txtComptador;
     private FrameLayout blocParaules;
-    private FrameLayout blocMoltBe;
-    private FrameLayout blocEstrelles;
 
-    private MediaPlayer mp;
     private int nivell;
     private int total;
     private int encerts;
+    private int errors;
     private float iniciX;
     private float iniciY;
 
@@ -67,10 +64,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         TextView btnTornarAJugar = findViewById(R.id.btnTornarAJugar);
+        TextView btnSeguentNivell = findViewById(R.id.btnSeguentNivell);
+        TextView txtMoltBeDetall = findViewById(R.id.txtMoltBeDetall);
         txtComptador = findViewById(R.id.txtComptador);
         blocParaules = findViewById(R.id.blocParaules);
-        blocMoltBe = findViewById(R.id.blocMoltBe);
-        blocEstrelles = findViewById(R.id.blocEstrelles);
 
         punts[0] = findViewById(R.id.puntCap);
         punts[1] = findViewById(R.id.puntEspatlla);
@@ -113,8 +110,11 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
 
         btnEnrere.setOnClickListener(this);
         btnTornarAJugar.setOnClickListener(this);
+        btnSeguentNivell.setOnClickListener(this);
         paraules[0].setOnTouchListener(this);
         paraules[1].setOnTouchListener(this);
+
+        txtMoltBeDetall.setText(R.string.relaciona_completat);
 
         Bundle container = getIntent().getExtras();
         nivell = 1;
@@ -130,26 +130,30 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         if (view.getId() == R.id.btnEnrere) {
             finish();
         } else if (view.getId() == R.id.btnTornarAJugar) {
-            Intent i = new Intent(RelacionaActivity.this, RelacionaActivity.class);
-            i.putExtra("nivell", nivell);
-            startActivity(i);
-            finish();
+            Joc.tornarAJugar(this, "relaciona", nivell);
+        } else if (view.getId() == R.id.btnSeguentNivell) {
+            Joc.seguentNivell(this, "relaciona", nivell);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Dades.iniciarTemps();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        aturarSo();
+        Dades.aturarTemps(this);
+        So.aturar();
     }
 
     // Nivel
     private void prepararNivell() {
         for (int i = 0; i < punts.length; i++) {
             pendents.add(i);
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.aparicio);
-            a.setStartOffset(i * 70);
-            punts[i].startAnimation(a);
+            Joc.aparicio(punts[i], i * 70);
         }
         Collections.shuffle(pendents);
 
@@ -158,6 +162,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
             pendents.remove(pendents.size() - 1);
         }
         encerts = 0;
+        errors = 0;
         actualitzarComptador();
 
         omplirLloc(0);
@@ -165,12 +170,13 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
     }
 
     private void omplirLloc(int lloc) {
-        TextView paraula = paraules[lloc];
+        TextCrayo paraula = paraules[lloc];
         paraula.animate().cancel();
         paraula.setTranslationX(0);
         paraula.setTranslationY(0);
         paraula.setScaleX(1);
         paraula.setScaleY(1);
+        paraula.setRotation(0);
         paraula.setAlpha(1);
 
         if (pendents.isEmpty()) {
@@ -183,7 +189,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         partDeParaula[lloc] = part;
         paraula.setText(nomsParts[part]);
         paraula.setVisibility(View.VISIBLE);
-        paraula.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(paraula, 0);
     }
 
     private void actualitzarComptador() {
@@ -220,7 +226,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         for (int i = 0; i < punts.length; i++) {
             if (!relacionats[i]) {
                 if (estaAProp(punts[i], x, y)) {
-                    punts[i].animate().scaleX(1.8f).scaleY(1.8f).setDuration(120);
+                    punts[i].animate().scaleX(1.7f).scaleY(1.7f).setDuration(120);
                 } else {
                     punts[i].animate().scaleX(1).scaleY(1).setDuration(120);
                 }
@@ -240,7 +246,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         for (int i = 0; i < punts.length; i++) {
             if (!relacionats[i] && estaAProp(punts[i], x, y)) {
                 paraules[lloc].startAnimation(AnimationUtils.loadAnimation(this, R.anim.tremolor));
-                reproduir(R.raw.error);
+                So.reproduir(this, R.raw.error);
+                errors++;
+                Dades.sumarErrorPart(this, clausParts[part]);
+                break;
             }
         }
         paraules[lloc].animate()
@@ -254,7 +263,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
     }
 
     private void relacionar(final int lloc, final int part) {
-        final TextView paraula = paraules[lloc];
+        final TextCrayo paraula = paraules[lloc];
         partDeParaula[lloc] = -1;
         relacionats[part] = true;
 
@@ -283,12 +292,12 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
                         mostrarEncert(part);
                         encerts++;
                         actualitzarComptador();
-                        txtComptador.startAnimation(AnimationUtils.loadAnimation(RelacionaActivity.this, R.anim.aparicio));
+                        Joc.aparicio(txtComptador, 0);
                         omplirLloc(lloc);
                         if (encerts == total) {
                             acabar();
                         } else {
-                            reproduir(audiosParts[part]);
+                            So.reproduir(RelacionaActivity.this, audiosParts[part]);
                         }
                     }
                 });
@@ -298,7 +307,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         punts[part].setVisibility(View.INVISIBLE);
 
         encertsPunts[part].setVisibility(View.VISIBLE);
-        encertsPunts[part].startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(encertsPunts[part], 0);
 
         View linia = linies[part];
         linia.setVisibility(View.VISIBLE);
@@ -311,9 +320,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         linia.animate().scaleX(1).setStartDelay(150).setDuration(250);
 
         etiquetes[part].setVisibility(View.VISIBLE);
-        Animation a = AnimationUtils.loadAnimation(this, R.anim.aparicio);
-        a.setStartOffset(300);
-        etiquetes[part].startAnimation(a);
+        Joc.aparicio(etiquetes[part], 300);
     }
 
     private boolean estaAProp(View punt, float x, float y) {
@@ -329,39 +336,13 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
 
     // Final
     private void acabar() {
-        reproduir(R.raw.molt_be);
-        txtComptador.setBackgroundResource(R.drawable.bg_comptador_complet);
-
+        txtComptador.setColorFons(ContextCompat.getColor(this, R.color.verd));
         blocParaules.animate().alpha(0).translationY(80).setDuration(250).withEndAction(new Runnable() {
             @Override
             public void run() {
                 blocParaules.setVisibility(View.GONE);
-                blocMoltBe.setVisibility(View.VISIBLE);
-                blocMoltBe.startAnimation(AnimationUtils.loadAnimation(RelacionaActivity.this, R.anim.pujar));
+                Joc.acabar(RelacionaActivity.this, "relaciona", nivell, total, errors);
             }
         });
-
-        blocEstrelles.setVisibility(View.VISIBLE);
-        for (int i = 0; i < blocEstrelles.getChildCount(); i++) {
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.estrella);
-            a.setStartOffset(i * 90);
-            blocEstrelles.getChildAt(i).startAnimation(a);
-        }
-    }
-
-    // Sonido
-    private void reproduir(int audio) {
-        aturarSo();
-        mp = MediaPlayer.create(this, audio);
-        if (mp != null) {
-            mp.start();
-        }
-    }
-
-    private void aturarSo() {
-        if (mp != null) {
-            mp.release();
-            mp = null;
-        }
     }
 }

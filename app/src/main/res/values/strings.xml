@@ -1,48 +1,105 @@
 <resources>
-    <string name="app_name">Descobrim El Cos Huma</string>
+    <string name="app_name">Descobrim El Cos Humà</string>
+    <string name="codi_idioma" translatable="false">ca</string>
+    <string name="nom_catala" translatable="false">CATALÀ</string>
+    <string name="nom_angles" translatable="false">ENGLISH</string>
+    <string name="numero_1" translatable="false">1</string>
+    <string name="numero_2" translatable="false">2</string>
+    <string name="numero_3" translatable="false">3</string>
+    <string name="interrogant" translatable="false">\?</string>
+    <string name="comptador_inicial" translatable="false">0 / 0</string>
+
+    <string name="titol_joc">DESCOBRIM\nEL COS\nHUMÀ</string>
+    <string name="toca_per_comencar">TOCA PER COMENÇAR</string>
+    <string name="anem_a_aprendre">ANEM A APRENDRE!</string>
+    <string name="juga">Juga:</string>
+
+    <string name="titol_pronunciacio">PRONUNCIACIÓ</string>
+    <string name="titol_relaciona">RELACIONA</string>
+    <string name="titol_dibuixa">DIBUIXA</string>
+    <string name="titol_puzzle">PUZZLE</string>
+    <string name="titol_instruccions">INSTRUCCIONS</string>
+    <string name="titol_idioma">IDIOMA</string>
 
     <string name="desc_enrere">Enrere</string>
     <string name="desc_info">Com es juga</string>
-    <string name="comptador_inicial">0 / 2</string>
-    <string name="dacord">D\'ACORD!</string>
-    <string name="com_es_juga">COM ES JUGA?</string>
-    <string name="nivells">NIVELLS</string>
-    <string name="molt_be">MOLT BÉ!</string>
-    <string name="tornar_a_jugar">TORNAR A JUGAR</string>
-    <string name="interrogant">\?</string>
-
     <string name="desc_pronunciacio">Pronunciació</string>
     <string name="desc_relaciona">Relaciona</string>
     <string name="desc_dibuixa">Dibuixa</string>
     <string name="desc_puzzle">Puzzle</string>
     <string name="desc_instruccions">Instruccions</string>
     <string name="desc_familia">Zona de pares</string>
-    <string name="desc_ajustes">Ajustos</string>
-
+    <string name="desc_ajustes">Idioma</string>
     <string name="desc_catala">Català</string>
     <string name="desc_angles">Anglès</string>
-
     <string name="desc_nivell_1">Nivell 1</string>
     <string name="desc_nivell_2">Nivell 2</string>
     <string name="desc_nivell_3">Nivell 3</string>
     <string name="desc_completat">Completat</string>
     <string name="desc_seguent">Següent</string>
+    <string name="desc_escoltar">Escoltar</string>
+    <string name="desc_gravar">Gravar</string>
+    <string name="desc_guardar">Guardar</string>
+    <string name="desc_llapis">Llapis</string>
+    <string name="desc_pinzell">Pinzell</string>
+    <string name="desc_goma">Goma</string>
+    <string name="desc_paperera">Paperera</string>
+    <string name="desc_color_negre">Negre</string>
+    <string name="desc_color_vermell">Vermell</string>
+    <string name="desc_color_taronja">Taronja</string>
+    <string name="desc_color_groc">Groc</string>
+    <string name="desc_color_verd">Verd</string>
+    <string name="desc_color_blau">Blau</string>
+    <string name="desc_color_lila">Lila</string>
+    <string name="desc_propostes">Veure propostes</string>
 
-    <string name="contrasenya">CONTRASENYA</string>
+    <string name="dacord">D\'ACORD!</string>
     <string name="confirmar">CONFIRMAR</string>
+    <string name="cancelar">CANCEL·LAR</string>
+    <string name="com_es_juga">COM ES JUGA?</string>
+    <string name="molt_be">MOLT BÉ!</string>
+    <string name="tornar_a_jugar">TORNAR A JUGAR</string>
+    <string name="seguent_nivell">SEGÜENT NIVELL</string>
+    <string name="proposta_per_casa">Per fer a casa:</string>
+
+    <string name="nivell_cara">CARA</string>
+    <string name="nivell_cos">COS</string>
+    <string name="nivell_tot_junt">TOT JUNT</string>
+    <string name="nivell_facil">FÀCIL</string>
+    <string name="nivell_mitja">MITJÀ</string>
+    <string name="nivell_dificil">DIFÍCIL</string>
+    <string name="nivell_tot_el_cos">TOT EL COS</string>
+    <string name="nivell_toca">TOCA</string>
+    <string name="nivell_moute">MOU-TE</string>
+    <string name="nivell_doble">DOBLE</string>
+    <string name="nivell_bloquejat_titol">NIVELL TANCAT</string>
+    <string name="nivell_bloquejat_text">Primer has de superar el nivell anterior. Si vols obrir-los tots, demana-ho a un adult.</string>
+
+    <string name="temps_esgotat_titol">PROU PER AVUI!</string>
+    <string name="temps_esgotat_text">Ja has jugat tot el temps d\'avui. Demà més!</string>
 
     <string name="arrossega_paraules">ARROSSEGA LES\nPARAULES</string>
-    <string name="paraula_ma">MÀ</string>
-    <string name="paraula_cap">CAP</string>
     <string name="relaciona_completat">Has relacionat totes les paraules</string>
-
     <string name="arrossega_peces">ARROSSEGA LES PECES AL SEU LLOC</string>
     <string name="puzzle_completat">Has completat el cos humà</string>
+    <string name="toca_un_punt">TOCA UN PUNT</string>
+    <string name="repeteix">REPETEIX-HO!</string>
+    <string name="gravant">ET GRAVO…</string>
+    <string name="gravacio_guardada">Gravació guardada!</string>
+    <string name="error_gravar">No s\'ha pogut gravar</string>
+    <string name="sense_permis_micro">Sense permís de micròfon no es pot gravar</string>
+    <string name="pronunciacio_completat">Has après totes les parts</string>
+    <string name="instruccions_completat">Has fet totes les ordres</string>
+    <string name="dibuixa">DIBUIXA:</string>
+    <string name="dibuix_guardat">DIBUIX GUARDAT!</string>
+    <string name="error_guardar">No s\'ha pogut guardar el dibuix</string>
 
+    <string name="paraula_cap">CAP</string>
     <string name="paraula_espatlla">ESPATLLA</string>
     <string name="paraula_pit">PIT</string>
     <string name="paraula_colze">COLZE</string>
     <string name="paraula_panxa">PANXA</string>
+    <string name="paraula_ma">MÀ</string>
     <string name="paraula_cuixa">CUIXA</string>
     <string name="paraula_turmell">TURMELL</string>
     <string name="paraula_ull">ULL</string>
@@ -60,12 +117,6 @@
     <string name="paraula_genoll">GENOLL</string>
     <string name="paraula_llengua">LLENGUA</string>
 
-    <string name="toca_un_punt">TOCA UN PUNT</string>
-    <string name="pronunciacio_completat">Has après totes les parts</string>
-    <string name="instruccions_completat">Has fet totes les ordres</string>
-    <string name="dibuixa">DIBUIXA:</string>
-    <string name="desc_escoltar">Escoltar</string>
-
     <string name="ordre_toca_nas">TOCA\'T EL NAS!</string>
     <string name="ordre_toca_cap">TOCA\'T EL CAP!</string>
     <string name="ordre_toca_panxa">TOCA\'T LA PANXA!</string>
@@ -81,27 +132,23 @@
     <string name="ordre_pica_peus">PICA DE PEUS!</string>
     <string name="ordre_obre_boca">OBRE LA BOCA!</string>
 
-    <string name="desc_guardar">Guardar</string>
-    <string name="desc_llapis">Llapis</string>
-    <string name="desc_pinzell">Pinzell</string>
-    <string name="desc_goma">Goma</string>
-    <string name="desc_paperera">Paperera</string>
-    <string name="desc_color_negre">Negre</string>
-    <string name="desc_color_vermell">Vermell</string>
-    <string name="desc_color_taronja">Taronja</string>
-    <string name="desc_color_groc">Groc</string>
-    <string name="desc_color_verd">Verd</string>
-    <string name="desc_color_blau">Blau</string>
-    <string name="desc_color_lila">Lila</string>
-    <string name="dibuix_guardat">DIBUIX GUARDAT!</string>
-
-    <string name="popup_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta.\n\nNIVELLS\n1. CARA: les parts de la cara\n2. COS: les parts del cos\n3. TOT JUNT: cara i cos alhora</string>
-    <string name="popup_relaciona">Uneix cada paraula amb la seva part del cos.\n\nNIVELLS\n1. FÀCIL: 2 paraules\n2. MITJÀ: 3 paraules\n3. DIFÍCIL: 4 paraules</string>
-    <string name="popup_dibuixa">Surt una paraula i la dibuixes a la pissarra resseguint el dibuix del fons. Tens llapis, pinzell, goma, paperera i 6 colors.\n\nAquí no hi ha nivells: tria una paraula i dibuixa lliurement mentre aprens!</string>
+    <string name="popup_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta. Amb el micròfon et pots gravar!\n\nNIVELLS\n1. CARA: les parts de la cara\n2. COS: les parts del cos\n3. TOT JUNT: cara i cos</string>
+    <string name="popup_relaciona">Arrossega cada paraula fins a la seva part del cos.\n\nNIVELLS\n1. FÀCIL: 2 paraules\n2. MITJÀ: 3 paraules\n3. DIFÍCIL: 4 paraules</string>
+    <string name="popup_dibuixa">Tria una paraula i dibuixa-la a la pissarra. Tens llapis, pinzell, goma, paperera i 7 colors. Quan acabis, guarda el dibuix!</string>
     <string name="popup_puzzle">Arrossega cada peça fins al seu lloc per completar el cos.\n\nNIVELLS\n1. CARA: 4 peces\n2. COS: 6 peces, sense el cap\n3. TOT EL COS: 10 peces</string>
     <string name="popup_instruccions">Una veu et dona una ordre, com \"TOCA\'T EL NAS!\". Fes-la i passa a la següent amb la fletxa.\n\nNIVELLS\n1. TOCA: tocar parts del cos\n2. MOU-TE: moure parts del cos\n3. DOBLE: dues ordres seguides</string>
 
+    <string name="pin_crear_titol">CREA UN PIN</string>
+    <string name="pin_crear_text">Escriu un PIN de 4 xifres per protegir la zona de pares.</string>
+    <string name="pin_titol">ZONA DE PARES</string>
+    <string name="pin_text">Introdueix el PIN de 4 xifres.</string>
+    <string name="pin_incorrecte">PIN incorrecte</string>
+    <string name="pin_quatre_xifres">El PIN ha de tenir 4 xifres</string>
+    <string name="pin_canviat">PIN canviat</string>
+
     <string name="control_parental">CONTROL PARENTAL</string>
+    <string name="alumne_actiu">Alumne:</string>
+    <string name="alumne_per_defecte">Alumne 1</string>
     <string name="cp_activitats_titol">Activitats per fer a casa o a classe</string>
     <string name="cp_activitats_text">Descobreix jocs i activitats fora de la pantalla per reforçar el que aprèn.</string>
     <string name="cp_rebre_propostes">Rebre propostes</string>
@@ -109,13 +156,13 @@
     <string name="cp_gravacions_text">Escolta com diu les paraules i veu si millora.</string>
     <string name="cp_veure_gravacions">Veure gravacions</string>
     <string name="cp_galeria_titol">Galeria de dibuixos</string>
-    <string name="cp_galeria_text">Consulta els dibuixos que ha fet el nen o nena al joc Dibuixa.</string>
+    <string name="cp_galeria_text">Consulta els dibuixos que ha fet al joc Dibuixa.</string>
     <string name="cp_veure_galeria">Veure galeria</string>
     <string name="cp_resum_titol">Resum setmanal</string>
-    <string name="cp_resum_text">Consulta un resum del temps d\'ús i les parts que li han costat més.</string>
+    <string name="cp_resum_text">Consulta el temps d\'ús i les parts que li han costat més.</string>
     <string name="cp_veure_informe">Veure informe</string>
     <string name="cp_classe_titol">Vista de classe</string>
-    <string name="cp_classe_text">Consulta el progrés de tots els alumnes de la classe.</string>
+    <string name="cp_classe_text">Consulta el progrés de tots els alumnes i tria qui juga.</string>
     <string name="cp_veure_alumnes">Veure alumnes</string>
     <string name="cp_config_titol">Configuració protegida</string>
     <string name="cp_config_text">Canvia l\'idioma, el límit de temps o desbloqueja nivells amb un PIN.</string>
@@ -123,4 +170,99 @@
     <string name="cp_comparacio_titol">Comparació per idioma</string>
     <string name="cp_comparacio_text">Compara el seu rendiment en català i en anglès.</string>
     <string name="cp_veure_comparacio">Veure comparació</string>
+
+    <string name="titol_propostes">PROPOSTES PER A CASA</string>
+    <string name="propostes_intro">Idees sense pantalla per continuar aprenent el cos humà.</string>
+
+    <string name="titol_gravacions">GRAVACIONS</string>
+    <string name="gravacions_intro">Escolta el model i la gravació del nen o nena.</string>
+    <string name="gravacions_buit">Encara no hi ha gravacions. Al joc Pronunciació, toca un punt i prem el micròfon.</string>
+    <string name="escolta_model">MODEL</string>
+    <string name="escolta_nen">GRAVACIÓ</string>
+
+    <string name="titol_galeria">GALERIA DE DIBUIXOS</string>
+    <string name="galeria_buit">Encara no hi ha dibuixos guardats.</string>
+
+    <string name="titol_informe">RESUM SETMANAL</string>
+    <string name="informe_temps">Temps de joc (minuts)</string>
+    <string name="informe_total_minuts">Total d\'aquesta setmana:</string>
+    <string name="minuts">min</string>
+    <string name="informe_partides">Partides d\'aquesta setmana</string>
+    <string name="informe_jugades">jugades</string>
+    <string name="informe_encerts">encerts</string>
+    <string name="informe_errors">errors</string>
+    <string name="informe_errors_curt">errors</string>
+    <string name="informe_parts">Parts que li han costat més</string>
+    <string name="informe_sense_errors">Encara no hi ha errors registrats. Molt bé!</string>
+
+    <string name="titol_alumnes">VISTA DE CLASSE</string>
+    <string name="alumnes_intro">L\'alumne actiu és qui juga ara. El progrés es guarda per a cada alumne.</string>
+    <string name="afegir_alumne">+ AFEGIR ALUMNE</string>
+    <string name="afegir">AFEGIR</string>
+    <string name="nom_alumne">Nom de l\'alumne</string>
+    <string name="actiu">ACTIU</string>
+    <string name="fer_actiu">JUGA ARA</string>
+    <string name="esborrar">ESBORRAR</string>
+    <string name="esborrar_alumne_titol">ESBORRAR ALUMNE</string>
+    <string name="esborrar_alumne_text">Segur que vols esborrar tot el progrés de</string>
+    <string name="alumne_nivells_ca">Nivells CA:</string>
+    <string name="alumne_nivells_en">Nivells EN:</string>
+    <string name="alumne_dibuixos">Dibuixos:</string>
+    <string name="alumne_temps">Setmana:</string>
+
+    <string name="titol_configuracio">CONFIGURACIÓ</string>
+    <string name="config_idioma">Idioma de l\'aplicació</string>
+    <string name="config_limit">Límit de temps diari</string>
+    <string name="temps_avui">Avui ha jugat</string>
+    <string name="sense_limit">SENSE LÍMIT</string>
+    <string name="limit_15">15 MIN</string>
+    <string name="limit_30">30 MIN</string>
+    <string name="limit_45">45 MIN</string>
+    <string name="limit_60">60 MIN</string>
+    <string name="config_nivells">Tots els nivells oberts</string>
+    <string name="config_nivells_text">Si està apagat, cada nivell s\'obre en superar l\'anterior.</string>
+    <string name="canviar_pin">CANVIAR PIN</string>
+    <string name="esborrar_progres">ESBORRAR PROGRÉS DE</string>
+    <string name="esborrar_progres_titol">ESBORRAR PROGRÉS</string>
+    <string name="esborrar_progres_text">S\'esborraran nivells, estadístiques, dibuixos i gravacions de</string>
+    <string name="progres_esborrat">Progrés esborrat</string>
+
+    <string name="titol_comparacio">COMPARACIÓ PER IDIOMA</string>
+    <string name="comparacio_resum_ca">Català:</string>
+    <string name="comparacio_resum_en">Anglès:</string>
+    <string name="comparacio_nivells">Nivells superats</string>
+    <string name="comparacio_encerts">Percentatge d\'encerts</string>
+    <string name="comparacio_partides">Partides jugades</string>
+
+    <string-array name="dies_curts">
+        <item>Dg</item>
+        <item>Dl</item>
+        <item>Dt</item>
+        <item>Dc</item>
+        <item>Dj</item>
+        <item>Dv</item>
+        <item>Ds</item>
+    </string-array>
+
+    <string-array name="propostes_titol">
+        <item>Simon diu</item>
+        <item>Dibuixa la silueta</item>
+        <item>Mirall, mirallet</item>
+        <item>La capsa misteriosa</item>
+        <item>Cançó del cos</item>
+        <item>Pinta amb les mans</item>
+        <item>Etiquetes enganxoses</item>
+        <item>Mesurem el cos</item>
+    </string-array>
+
+    <string-array name="propostes_text">
+        <item>Juga a \"Simon diu\": toca\'t el nas, aixeca un peu… només si diu \"Simon diu\"!</item>
+        <item>Estira\'t sobre un paper gran, ressegueix la silueta i escriu-hi el nom de cada part.</item>
+        <item>Davant del mirall, assenyala i digues en veu alta cada part de la cara.</item>
+        <item>Amaga objectes en una capsa: endevina\'ls només amb el tacte de les mans.</item>
+        <item>Canta \"Cap, espatlles, genolls i peus\" tocant cada part mentre la dius.</item>
+        <item>Fes empremtes amb les mans i els peus i compara\'n la mida amb la família.</item>
+        <item>Enganxa papers amb el nom de cada part del cos sobre un peluix o un familiar.</item>
+        <item>Amb una corda, mesura braços, cames i peus i descobreix quin és el més llarg.</item>
+    </string-array>
 </resources>

@@ -5,14 +5,12 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -20,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class DibuixaSeleccioActivity extends AppCompatActivity implements View.OnClickListener {
 
-    private int[] paraules = {
+    public static final int[] PARAULES = {
             R.string.paraula_cara, R.string.paraula_ma, R.string.paraula_peu, R.string.paraula_ull,
             R.string.paraula_nas, R.string.paraula_boca, R.string.paraula_orella, R.string.paraula_cap,
             R.string.paraula_brac, R.string.paraula_cama, R.string.paraula_dit, R.string.paraula_panxa,
@@ -99,11 +97,25 @@ public class DibuixaSeleccioActivity extends AppCompatActivity implements View.O
         btnEnrere.setOnClickListener(this);
         btnInfo.setOnClickListener(this);
         for (int i = 0; i < caselles.length; i++) {
-            textos[i].setText(paraules[i]);
+            textos[i].setText(PARAULES[i]);
             caselles[i].setOnClickListener(this);
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.aparicio);
-            a.setStartOffset(i * 40);
-            caselles[i].startAnimation(a);
+            Joc.aparicio(caselles[i], i * 40);
+        }
+        findViewById(R.id.txtTitol).startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        int alumne = Dades.alumneActiu(this);
+        for (int i = 0; i < caselles.length; i++) {
+            boolean guardat = Dades.fitxerDibuix(this, alumne, i + 1).exists();
+            if (guardat && checks[i].getVisibility() != View.VISIBLE) {
+                checks[i].setVisibility(View.VISIBLE);
+                checks[i].startAnimation(AnimationUtils.loadAnimation(this, R.anim.estrella));
+            } else if (!guardat) {
+                checks[i].setVisibility(View.GONE);
+            }
         }
     }
 
@@ -124,26 +136,12 @@ public class DibuixaSeleccioActivity extends AppCompatActivity implements View.O
 
     // Navegación
     private void obrirDibuix(int casella) {
+        if (!Joc.comprovarTemps(this)) {
+            return;
+        }
         Intent i = new Intent(DibuixaSeleccioActivity.this, DibuixaActivity.class);
         i.putExtra("casella", casella);
-        i.putExtra("paraula", getString(paraules[casella - 1]));
-        startActivityForResult(i, 123);
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        switch (requestCode) {
-            case 123:
-                if (resultCode == RESULT_OK && data != null) {
-                    int casella = data.getIntExtra("casella", 0);
-                    if (casella > 0) {
-                        checks[casella - 1].setVisibility(View.VISIBLE);
-                        checks[casella - 1].startAnimation(AnimationUtils.loadAnimation(this, R.anim.estrella));
-                    }
-                }
-                break;
-        }
+        startActivity(i);
     }
 
     // Diálogo
@@ -157,5 +155,6 @@ public class DibuixaSeleccioActivity extends AppCompatActivity implements View.O
             }
         });
         ad.show();
+        CrayoDrawable.estilitzar(ad);
     }
 }

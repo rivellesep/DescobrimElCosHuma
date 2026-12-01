@@ -13,37 +13,44 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <com.example.descobrimelcoshuma.TextCrayo
         android:id="@+id/txtComptador"
         style="@style/Comptador"
+        android:text="@string/comptador_inicial"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:text="@string/comptador_inicial" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <com.example.descobrimelcoshuma.TextCrayo
         android:id="@+id/txtParaula"
-        style="@style/Targeta"
-        android:layout_width="150dp"
-        android:layout_height="52dp"
+        style="@style/TextTitol"
+        android:layout_width="156dp"
+        android:layout_height="56dp"
         android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="4dp"
         android:text="@string/toca_un_punt"
         android:textSize="20sp"
-        app:autoSizeTextType="uniform"
+        app:autoSizeMaxTextSize="26sp"
         app:autoSizeMinTextSize="12sp"
-        app:autoSizeMaxTextSize="24sp"
-        android:maxLines="1"
-        app:layout_constraintStart_toStartOf="parent"
+        app:autoSizeTextType="uniform"
+        app:crayoFons="@color/paper"
+        app:crayoForma="pastilla"
+        app:crayoOmbra="true"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/blocCos"
         style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="515.3dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.8364">
 
         <ImageView
@@ -52,78 +59,77 @@
             android:layout_height="515.3dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="62dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/cos_huma_gran"
-            android:importantForAccessibility="no" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/cos_huma_gran" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntCap"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="161.7dp"
-            android:layout_marginTop="17.4dp" />
+            android:layout_marginStart="160dp"
+            android:layout_marginTop="15.8dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntEspatlla"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="117.7dp"
-            android:layout_marginTop="98dp" />
+            android:layout_marginStart="116dp"
+            android:layout_marginTop="96.3dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntPit"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="161.7dp"
-            android:layout_marginTop="110.7dp" />
+            android:layout_marginStart="160dp"
+            android:layout_marginTop="109dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntColze"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="219.7dp"
-            android:layout_marginTop="154dp" />
+            android:layout_marginStart="218dp"
+            android:layout_marginTop="152.3dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntPanxa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="161.7dp"
-            android:layout_marginTop="191.4dp" />
+            android:layout_marginStart="160dp"
+            android:layout_marginTop="189.8dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntMa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="247.7dp"
-            android:layout_marginTop="263.7dp" />
+            android:layout_marginStart="246dp"
+            android:layout_marginTop="262.1dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntCuixa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="186.3dp"
-            android:layout_marginTop="297.4dp" />
+            android:layout_marginStart="184.7dp"
+            android:layout_marginTop="295.8dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntTurmell"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="144.3dp"
-            android:layout_marginTop="453.7dp" />
+            android:layout_marginStart="142.7dp"
+            android:layout_marginTop="452.1dp" />
 
     </FrameLayout>
 
     <FrameLayout
         android:id="@+id/blocCara"
         style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_height="291.4dp"
-        app:layout_constraintVertical_bias="0.45"
-        android:visibility="gone">
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.45">
 
         <ImageView
             android:id="@+id/imgCara"
@@ -131,177 +137,98 @@
             android:layout_height="291.4dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="30dp"
-            android:layout_marginTop="0dp"
-            android:src="@drawable/guia_cara"
-            android:importantForAccessibility="no" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/guia_cara" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntFront"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="163.6dp"
-            android:layout_marginTop="35dp" />
+            android:layout_marginStart="161.9dp"
+            android:layout_marginTop="33.4dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntUll"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="120.5dp"
-            android:layout_marginTop="98dp" />
+            android:layout_marginStart="118.8dp"
+            android:layout_marginTop="96.3dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntNas"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="158.3dp"
-            android:layout_marginTop="140.1dp" />
+            android:layout_marginStart="156.7dp"
+            android:layout_marginTop="138.4dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntBoca"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="163.6dp"
-            android:layout_marginTop="207.6dp" />
+            android:layout_marginStart="161.9dp"
+            android:layout_marginTop="205.9dp" />
 
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntOrella"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="295.3dp"
-            android:layout_marginTop="125dp" />
+            android:layout_marginStart="293.7dp"
+            android:layout_marginTop="123.3dp" />
 
     </FrameLayout>
 
-    <FrameLayout
-        android:id="@+id/blocEstrelles"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+    <LinearLayout
+        android:id="@+id/blocMicro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="18dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="405dp"
-        app:layout_constraintVertical_bias="0.3617"
-        android:visibility="gone">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="159.3dp"
-            android:layout_marginTop="3.8dp"
-            android:src="@drawable/estrella_verda"
-            android:importantForAccessibility="no" />
+        <com.example.descobrimelcoshuma.CaixaCrayo
+            android:id="@+id/btnMicro"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:clickable="true"
+            android:contentDescription="@string/desc_gravar"
+            android:focusable="true"
+            android:padding="14dp"
+            android:stateListAnimator="@animator/boto_pulsat"
+            app:crayoFons="@color/cera_groc"
+            app:crayoForma="cercle"
+            app:crayoOmbra="true"
+            app:crayoRatllat="true">
 
-        <ImageView
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="292.3dp"
-            android:layout_marginTop="10.7dp"
-            android:src="@drawable/estrella_rosa"
-            android:importantForAccessibility="no" />
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_crayo_microfon" />
 
-        <ImageView
-            android:layout_width="27.6dp"
-            android:layout_height="27.6dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="13.5dp"
-            android:layout_marginTop="17.7dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
+        </com.example.descobrimelcoshuma.CaixaCrayo>
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="312.3dp"
-            android:layout_marginTop="164.8dp"
-            android:src="@drawable/estrella_verda"
-            android:importantForAccessibility="no" />
+        <TextView
+            android:id="@+id/txtMicro"
+            style="@style/TextTitol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/repeteix"
+            android:textSize="14sp" />
 
-        <ImageView
-            android:layout_width="21dp"
-            android:layout_height="21dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="3.5dp"
-            android:layout_marginTop="191.5dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
+    </LinearLayout>
 
-        <ImageView
-            android:layout_width="29dp"
-            android:layout_height="29dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="301.5dp"
-            android:layout_marginTop="345.2dp"
-            android:src="@drawable/estrella_groga"
-            android:importantForAccessibility="no" />
-
-        <ImageView
-            android:layout_width="31dp"
-            android:layout_height="31dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="8.7dp"
-            android:layout_marginTop="370.5dp"
-            android:src="@drawable/estrella_rosa"
-            android:importantForAccessibility="no" />
-
-    </FrameLayout>
-
-    <FrameLayout
-        android:id="@+id/blocMoltBe"
-        style="@style/Bloc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+    <include
+        layout="@layout/bloc_molt_be"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_height="131.7dp"
-        app:layout_constraintVertical_bias="0.9778"
-        android:visibility="gone">
-
-        <FrameLayout
-            android:id="@+id/targetaMoltBe"
-            android:layout_width="321dp"
-            android:layout_height="131.7dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="22dp"
-            android:layout_marginTop="0dp"
-            android:background="@drawable/bg_targeta">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_horizontal"
-                android:paddingEnd="2.7dp"
-                android:text="@string/molt_be"
-                android:textColor="@color/verd"
-                android:textSize="36sp"
-                style="@style/TextTitol" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="56.7dp"
-                android:gravity="center_horizontal"
-                android:paddingEnd="2.7dp"
-                android:text="@string/pronunciacio_completat"
-                android:textSize="15sp"
-                style="@style/TextCos" />
-
-            <TextView
-                android:id="@+id/btnTornarAJugar"
-                style="@style/BotoFosc"
-                android:layout_width="173dp"
-                android:layout_height="32dp"
-                android:layout_gravity="top|start"
-                android:layout_marginStart="73.3dp"
-                android:layout_marginTop="89.7dp"
-                android:text="@string/tornar_a_jugar"
-                android:textSize="15sp" />
-
-        </FrameLayout>
-
-    </FrameLayout>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

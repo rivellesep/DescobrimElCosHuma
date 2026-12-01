@@ -1,0 +1,261 @@
+<resources>
+    <string name="app_name">Discover the Human Body</string>
+    <string name="codi_idioma" translatable="false">en</string>
+
+    <string name="titol_joc">DISCOVER\nTHE HUMAN\nBODY</string>
+    <string name="toca_per_comencar">TAP TO START</string>
+    <string name="anem_a_aprendre">LET\'S LEARN!</string>
+    <string name="juga">Playing:</string>
+
+    <string name="titol_pronunciacio">SAY IT</string>
+    <string name="titol_relaciona">MATCH IT</string>
+    <string name="titol_dibuixa">DRAW</string>
+    <string name="titol_puzzle">PUZZLE</string>
+    <string name="titol_instruccions">SIMON SAYS</string>
+    <string name="titol_idioma">LANGUAGE</string>
+
+    <string name="desc_enrere">Back</string>
+    <string name="desc_info">How to play</string>
+    <string name="desc_pronunciacio">Say it</string>
+    <string name="desc_relaciona">Match it</string>
+    <string name="desc_dibuixa">Draw</string>
+    <string name="desc_puzzle">Puzzle</string>
+    <string name="desc_instruccions">Simon says</string>
+    <string name="desc_familia">Parents area</string>
+    <string name="desc_ajustes">Language</string>
+    <string name="desc_catala">Catalan</string>
+    <string name="desc_angles">English</string>
+    <string name="desc_nivell_1">Level 1</string>
+    <string name="desc_nivell_2">Level 2</string>
+    <string name="desc_nivell_3">Level 3</string>
+    <string name="desc_completat">Completed</string>
+    <string name="desc_seguent">Next</string>
+    <string name="desc_escoltar">Listen</string>
+    <string name="desc_gravar">Record</string>
+    <string name="desc_guardar">Save</string>
+    <string name="desc_llapis">Pencil</string>
+    <string name="desc_pinzell">Brush</string>
+    <string name="desc_goma">Eraser</string>
+    <string name="desc_paperera">Bin</string>
+    <string name="desc_color_negre">Black</string>
+    <string name="desc_color_vermell">Red</string>
+    <string name="desc_color_taronja">Orange</string>
+    <string name="desc_color_groc">Yellow</string>
+    <string name="desc_color_verd">Green</string>
+    <string name="desc_color_blau">Blue</string>
+    <string name="desc_color_lila">Purple</string>
+    <string name="desc_propostes">See ideas</string>
+
+    <string name="dacord">OK!</string>
+    <string name="confirmar">CONFIRM</string>
+    <string name="cancelar">CANCEL</string>
+    <string name="com_es_juga">HOW TO PLAY</string>
+    <string name="molt_be">WELL DONE!</string>
+    <string name="tornar_a_jugar">PLAY AGAIN</string>
+    <string name="seguent_nivell">NEXT LEVEL</string>
+    <string name="proposta_per_casa">Try at home:</string>
+
+    <string name="nivell_cara">FACE</string>
+    <string name="nivell_cos">BODY</string>
+    <string name="nivell_tot_junt">ALL TOGETHER</string>
+    <string name="nivell_facil">EASY</string>
+    <string name="nivell_mitja">MEDIUM</string>
+    <string name="nivell_dificil">HARD</string>
+    <string name="nivell_tot_el_cos">WHOLE BODY</string>
+    <string name="nivell_toca">TOUCH</string>
+    <string name="nivell_moute">MOVE</string>
+    <string name="nivell_doble">DOUBLE</string>
+    <string name="nivell_bloquejat_titol">LEVEL LOCKED</string>
+    <string name="nivell_bloquejat_text">First you need to pass the previous level. To open them all, ask a grown-up.</string>
+
+    <string name="temps_esgotat_titol">THAT\'S ALL FOR TODAY!</string>
+    <string name="temps_esgotat_text">You have used all of today\'s play time. See you tomorrow!</string>
+
+    <string name="arrossega_paraules">DRAG THE\nWORDS</string>
+    <string name="relaciona_completat">You matched all the words</string>
+    <string name="arrossega_peces">DRAG THE PIECES INTO PLACE</string>
+    <string name="puzzle_completat">You built the human body</string>
+    <string name="toca_un_punt">TAP A DOT</string>
+    <string name="repeteix">SAY IT!</string>
+    <string name="gravant">RECORDING…</string>
+    <string name="gravacio_guardada">Recording saved!</string>
+    <string name="error_gravar">Could not record</string>
+    <string name="sense_permis_micro">Recording needs microphone permission</string>
+    <string name="pronunciacio_completat">You learnt all the parts</string>
+    <string name="instruccions_completat">You did all the actions</string>
+    <string name="dibuixa">DRAW:</string>
+    <string name="dibuix_guardat">DRAWING SAVED!</string>
+    <string name="error_guardar">Could not save the drawing</string>
+
+    <string name="paraula_cap">HEAD</string>
+    <string name="paraula_espatlla">SHOULDER</string>
+    <string name="paraula_pit">CHEST</string>
+    <string name="paraula_colze">ELBOW</string>
+    <string name="paraula_panxa">TUMMY</string>
+    <string name="paraula_ma">HAND</string>
+    <string name="paraula_cuixa">THIGH</string>
+    <string name="paraula_turmell">ANKLE</string>
+    <string name="paraula_ull">EYE</string>
+    <string name="paraula_nas">NOSE</string>
+    <string name="paraula_boca">MOUTH</string>
+    <string name="paraula_orella">EAR</string>
+    <string name="paraula_front">FOREHEAD</string>
+    <string name="paraula_cara">FACE</string>
+    <string name="paraula_peu">FOOT</string>
+    <string name="paraula_brac">ARM</string>
+    <string name="paraula_cama">LEG</string>
+    <string name="paraula_dit">FINGER</string>
+    <string name="paraula_dents">TEETH</string>
+    <string name="paraula_cabell">HAIR</string>
+    <string name="paraula_genoll">KNEE</string>
+    <string name="paraula_llengua">TONGUE</string>
+
+    <string name="ordre_toca_nas">TOUCH YOUR NOSE!</string>
+    <string name="ordre_toca_cap">TOUCH YOUR HEAD!</string>
+    <string name="ordre_toca_panxa">TOUCH YOUR TUMMY!</string>
+    <string name="ordre_toca_orella">TOUCH YOUR EAR!</string>
+    <string name="ordre_toca_genoll">TOUCH YOUR KNEE!</string>
+    <string name="ordre_toca_espatlles">TOUCH YOUR SHOULDERS!</string>
+    <string name="ordre_toca_peus">TOUCH YOUR FEET!</string>
+    <string name="ordre_aixeca_bracos">RAISE YOUR ARMS!</string>
+    <string name="ordre_mou_cap">SHAKE YOUR HEAD!</string>
+    <string name="ordre_salta">JUMP!</string>
+    <string name="ordre_pica_mans">CLAP YOUR HANDS!</string>
+    <string name="ordre_fes_volta">TURN AROUND!</string>
+    <string name="ordre_pica_peus">STAMP YOUR FEET!</string>
+    <string name="ordre_obre_boca">OPEN YOUR MOUTH!</string>
+
+    <string name="popup_pronunciacio">Tap a dot on the body, listen to its name and say it out loud. Use the microphone to record yourself!\n\nLEVELS\n1. FACE: parts of the face\n2. BODY: parts of the body\n3. ALL TOGETHER: face and body</string>
+    <string name="popup_relaciona">Drag each word to its body part.\n\nLEVELS\n1. EASY: 2 words\n2. MEDIUM: 3 words\n3. HARD: 4 words</string>
+    <string name="popup_dibuixa">Pick a word and draw it on the board. You have a pencil, a brush, an eraser, a bin and 7 colours. When you finish, save your drawing!</string>
+    <string name="popup_puzzle">Drag each piece into place to build the body.\n\nLEVELS\n1. FACE: 4 pieces\n2. BODY: 6 pieces, no head\n3. WHOLE BODY: 10 pieces</string>
+    <string name="popup_instruccions">A voice gives you an action, like \"TOUCH YOUR NOSE!\". Do it and go to the next one with the arrow.\n\nLEVELS\n1. TOUCH: touch body parts\n2. MOVE: move body parts\n3. DOUBLE: two actions in a row</string>
+
+    <string name="pin_crear_titol">CREATE A PIN</string>
+    <string name="pin_crear_text">Type a 4-digit PIN to protect the parents area.</string>
+    <string name="pin_titol">PARENTS AREA</string>
+    <string name="pin_text">Enter the 4-digit PIN.</string>
+    <string name="pin_incorrecte">Wrong PIN</string>
+    <string name="pin_quatre_xifres">The PIN must have 4 digits</string>
+    <string name="pin_canviat">PIN changed</string>
+
+    <string name="control_parental">PARENTAL CONTROL</string>
+    <string name="alumne_actiu">Pupil:</string>
+    <string name="alumne_per_defecte">Pupil 1</string>
+    <string name="cp_activitats_titol">Activities for home or school</string>
+    <string name="cp_activitats_text">Discover games and activities away from the screen to reinforce learning.</string>
+    <string name="cp_rebre_propostes">Get ideas</string>
+    <string name="cp_gravacions_titol">Pronunciation recordings</string>
+    <string name="cp_gravacions_text">Listen to how they say the words and check their progress.</string>
+    <string name="cp_veure_gravacions">See recordings</string>
+    <string name="cp_galeria_titol">Drawing gallery</string>
+    <string name="cp_galeria_text">See the drawings made in the Draw game.</string>
+    <string name="cp_veure_galeria">See gallery</string>
+    <string name="cp_resum_titol">Weekly summary</string>
+    <string name="cp_resum_text">Check play time and the parts they found hardest.</string>
+    <string name="cp_veure_informe">See report</string>
+    <string name="cp_classe_titol">Class view</string>
+    <string name="cp_classe_text">Check every pupil\'s progress and choose who plays.</string>
+    <string name="cp_veure_alumnes">See pupils</string>
+    <string name="cp_config_titol">Protected settings</string>
+    <string name="cp_config_text">Change the language, the time limit or unlock levels with a PIN.</string>
+    <string name="cp_introduir_pin">Enter PIN</string>
+    <string name="cp_comparacio_titol">Language comparison</string>
+    <string name="cp_comparacio_text">Compare their results in Catalan and English.</string>
+    <string name="cp_veure_comparacio">See comparison</string>
+
+    <string name="titol_propostes">IDEAS FOR HOME</string>
+    <string name="propostes_intro">Screen-free ideas to keep learning about the human body.</string>
+
+    <string name="titol_gravacions">RECORDINGS</string>
+    <string name="gravacions_intro">Listen to the model and the child\'s recording.</string>
+    <string name="gravacions_buit">No recordings yet. In the Say it game, tap a dot and press the microphone.</string>
+    <string name="escolta_model">MODEL</string>
+    <string name="escolta_nen">RECORDING</string>
+
+    <string name="titol_galeria">DRAWING GALLERY</string>
+    <string name="galeria_buit">No drawings saved yet.</string>
+
+    <string name="titol_informe">WEEKLY SUMMARY</string>
+    <string name="informe_temps">Play time (minutes)</string>
+    <string name="informe_total_minuts">Total this week:</string>
+    <string name="minuts">min</string>
+    <string name="informe_partides">Games this week</string>
+    <string name="informe_jugades">played</string>
+    <string name="informe_encerts">right</string>
+    <string name="informe_errors">mistakes</string>
+    <string name="informe_errors_curt">mistakes</string>
+    <string name="informe_parts">Hardest body parts</string>
+    <string name="informe_sense_errors">No mistakes recorded yet. Great job!</string>
+
+    <string name="titol_alumnes">CLASS VIEW</string>
+    <string name="alumnes_intro">The active pupil is the one playing now. Progress is saved for each pupil.</string>
+    <string name="afegir_alumne">+ ADD PUPIL</string>
+    <string name="afegir">ADD</string>
+    <string name="nom_alumne">Pupil\'s name</string>
+    <string name="actiu">ACTIVE</string>
+    <string name="fer_actiu">PLAY NOW</string>
+    <string name="esborrar">DELETE</string>
+    <string name="esborrar_alumne_titol">DELETE PUPIL</string>
+    <string name="esborrar_alumne_text">Do you really want to delete all the progress of</string>
+    <string name="alumne_nivells_ca">Levels CA:</string>
+    <string name="alumne_nivells_en">Levels EN:</string>
+    <string name="alumne_dibuixos">Drawings:</string>
+    <string name="alumne_temps">Week:</string>
+
+    <string name="titol_configuracio">SETTINGS</string>
+    <string name="config_idioma">App language</string>
+    <string name="config_limit">Daily time limit</string>
+    <string name="temps_avui">Played today:</string>
+    <string name="sense_limit">NO LIMIT</string>
+    <string name="limit_15">15 MIN</string>
+    <string name="limit_30">30 MIN</string>
+    <string name="limit_45">45 MIN</string>
+    <string name="limit_60">60 MIN</string>
+    <string name="config_nivells">All levels open</string>
+    <string name="config_nivells_text">When off, each level opens after passing the previous one.</string>
+    <string name="canviar_pin">CHANGE PIN</string>
+    <string name="esborrar_progres">DELETE PROGRESS OF</string>
+    <string name="esborrar_progres_titol">DELETE PROGRESS</string>
+    <string name="esborrar_progres_text">Levels, stats, drawings and recordings will be deleted for</string>
+    <string name="progres_esborrat">Progress deleted</string>
+
+    <string name="titol_comparacio">LANGUAGE COMPARISON</string>
+    <string name="comparacio_resum_ca">Catalan:</string>
+    <string name="comparacio_resum_en">English:</string>
+    <string name="comparacio_nivells">Levels passed</string>
+    <string name="comparacio_encerts">Right answers</string>
+    <string name="comparacio_partides">Games played</string>
+
+    <string-array name="dies_curts">
+        <item>Su</item>
+        <item>Mo</item>
+        <item>Tu</item>
+        <item>We</item>
+        <item>Th</item>
+        <item>Fr</item>
+        <item>Sa</item>
+    </string-array>
+
+    <string-array name="propostes_titol">
+        <item>Simon says</item>
+        <item>Draw the outline</item>
+        <item>Mirror, mirror</item>
+        <item>Mystery box</item>
+        <item>Body song</item>
+        <item>Hand painting</item>
+        <item>Sticky labels</item>
+        <item>Measure the body</item>
+    </string-array>
+
+    <string-array name="propostes_text">
+        <item>Play \"Simon says\": touch your nose, lift a foot… only when Simon says!</item>
+        <item>Lie on a big sheet of paper, trace the outline and write the name of each part.</item>
+        <item>In front of a mirror, point at each part of your face and say its name.</item>
+        <item>Hide objects in a box and guess them using only your hands.</item>
+        <item>Sing \"Head, shoulders, knees and toes\" touching each part as you sing.</item>
+        <item>Make hand and footprints and compare their size with your family.</item>
+        <item>Stick paper labels with body part names on a teddy or a family member.</item>
+        <item>Use a string to measure arms, legs and feet and find the longest one.</item>
+    </string-array>
+</resources>

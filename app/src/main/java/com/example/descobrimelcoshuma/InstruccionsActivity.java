@@ -1,17 +1,15 @@
 package com.example.descobrimelcoshuma;
 
-import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -42,14 +40,11 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
     private ArrayList<Integer> ordresToca = new ArrayList<>();
     private ArrayList<Integer> ordresMou = new ArrayList<>();
 
-    private TextView txtComptador;
+    private TextCrayo txtComptador;
     private TextView txtOrdre;
     private ImageView imgOnaSo;
     private ImageView btnSeguent;
-    private FrameLayout blocMoltBe;
-    private FrameLayout blocEstrelles;
 
-    private MediaPlayer mp;
     private int nivell;
     private int ordreActual;
     private int primerAudio;
@@ -68,17 +63,20 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         TextView btnTornarAJugar = findViewById(R.id.btnTornarAJugar);
+        TextView btnSeguentNivell = findViewById(R.id.btnSeguentNivell);
+        TextView txtMoltBeDetall = findViewById(R.id.txtMoltBeDetall);
         txtComptador = findViewById(R.id.txtComptador);
         txtOrdre = findViewById(R.id.txtOrdre);
         imgOnaSo = findViewById(R.id.imgOnaSo);
         btnSeguent = findViewById(R.id.btnSeguent);
-        blocMoltBe = findViewById(R.id.blocMoltBe);
-        blocEstrelles = findViewById(R.id.blocEstrelles);
 
         btnEnrere.setOnClickListener(this);
         btnTornarAJugar.setOnClickListener(this);
+        btnSeguentNivell.setOnClickListener(this);
         imgOnaSo.setOnClickListener(this);
         btnSeguent.setOnClickListener(this);
+
+        txtMoltBeDetall.setText(R.string.instruccions_completat);
 
         Bundle container = getIntent().getExtras();
         nivell = 1;
@@ -105,10 +103,9 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
         if (view.getId() == R.id.btnEnrere) {
             finish();
         } else if (view.getId() == R.id.btnTornarAJugar) {
-            Intent i = new Intent(InstruccionsActivity.this, InstruccionsActivity.class);
-            i.putExtra("nivell", nivell);
-            startActivity(i);
-            finish();
+            Joc.tornarAJugar(this, "instruccions", nivell);
+        } else if (view.getId() == R.id.btnSeguentNivell) {
+            Joc.seguentNivell(this, "instruccions", nivell);
         } else if (view.getId() == R.id.imgOnaSo) {
             escoltarOrdre();
         } else if (view.getId() == R.id.btnSeguent) {
@@ -122,9 +119,17 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Dades.iniciarTemps();
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
-        aturarSo();
+        Dades.aturarTemps(this);
+        So.aturar();
+        imgOnaSo.clearAnimation();
     }
 
     // Juego
@@ -147,13 +152,13 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
         }
 
         txtComptador.setText((ordreActual + 1) + " / " + TOTAL_ORDRES);
-        txtComptador.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(txtComptador, 0);
         txtOrdre.startAnimation(AnimationUtils.loadAnimation(this, R.anim.entrada));
         escoltarOrdre();
     }
 
     private void escoltarOrdre() {
-        reproduir(primerAudio);
+        MediaPlayer mp = So.reproduir(this, primerAudio);
         if (mp == null) {
             return;
         }
@@ -161,60 +166,32 @@ public class InstruccionsActivity extends AppCompatActivity implements View.OnCl
         mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override
             public void onCompletion(MediaPlayer player) {
-                if (segonAudio != 0) {
-                    reproduir(segonAudio);
-                    if (mp != null) {
-                        imgOnaSo.startAnimation(AnimationUtils.loadAnimation(InstruccionsActivity.this, R.anim.pols));
-                        mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                            @Override
-                            public void onCompletion(MediaPlayer segonPlayer) {
-                                imgOnaSo.clearAnimation();
-                            }
-                        });
-                    }
-                } else {
+                if (segonAudio == 0) {
                     imgOnaSo.clearAnimation();
+                    return;
                 }
+                MediaPlayer segon = So.reproduir(InstruccionsActivity.this, segonAudio);
+                if (segon == null) {
+                    imgOnaSo.clearAnimation();
+                    return;
+                }
+                segon.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                    @Override
+                    public void onCompletion(MediaPlayer segonPlayer) {
+                        imgOnaSo.clearAnimation();
+                    }
+                });
             }
         });
     }
 
     // Final
     private void acabar() {
-        reproduir(R.raw.molt_be);
         imgOnaSo.clearAnimation();
         btnSeguent.clearAnimation();
         btnSeguent.setVisibility(View.INVISIBLE);
         imgOnaSo.setEnabled(false);
-        txtComptador.setBackgroundResource(R.drawable.bg_comptador_complet);
-
-        blocMoltBe.setVisibility(View.VISIBLE);
-        blocMoltBe.startAnimation(AnimationUtils.loadAnimation(this, R.anim.pujar));
-
-        blocEstrelles.setVisibility(View.VISIBLE);
-        for (int i = 0; i < blocEstrelles.getChildCount(); i++) {
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.estrella);
-            a.setStartOffset(i * 90);
-            blocEstrelles.getChildAt(i).startAnimation(a);
-        }
-    }
-
-    // Sonido
-    private void reproduir(int audio) {
-        aturarSo();
-        mp = MediaPlayer.create(this, audio);
-        if (mp != null) {
-            mp.start();
-        }
-    }
-
-    private void aturarSo() {
-        if (mp != null) {
-            mp.release();
-            mp = null;
-        }
-        if (imgOnaSo != null) {
-            imgOnaSo.clearAnimation();
-        }
+        txtComptador.setColorFons(ContextCompat.getColor(this, R.color.verd));
+        Joc.acabar(this, "instruccions", nivell, TOTAL_ORDRES, 0);
     }
 }

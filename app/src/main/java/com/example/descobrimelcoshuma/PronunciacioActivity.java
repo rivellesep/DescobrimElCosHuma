@@ -1,20 +1,29 @@
 package com.example.descobrimelcoshuma;
 
-import android.content.Intent;
-import android.media.MediaPlayer;
+import android.view.animation.Animation;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.media.MediaRecorder;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.io.File;
+import java.io.IOException;
 
 public class PronunciacioActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -28,22 +37,38 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
             R.raw.cap, R.raw.espatlla, R.raw.pit, R.raw.colze,
             R.raw.panxa, R.raw.ma, R.raw.cuixa, R.raw.turmell
     };
+    public static final String[] CLAUS = {
+            "front", "ull", "nas", "boca", "orella",
+            "cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell"
+    };
     private static final int PUNTS_CARA = 5;
+    private static final int PERMIS_MICRO = 7;
 
-    private ImageView[] punts = new ImageView[13];
+    private CaixaCrayo[] punts = new CaixaCrayo[13];
     private boolean[] tocats = new boolean[13];
 
-    private TextView txtComptador;
+    private TextCrayo txtComptador;
     private TextView txtParaula;
+    private TextView txtMicro;
     private FrameLayout blocCara;
     private FrameLayout blocCos;
-    private FrameLayout blocMoltBe;
-    private FrameLayout blocEstrelles;
+    private LinearLayout blocMicro;
+    private CaixaCrayo btnMicro;
 
-    private MediaPlayer mp;
+    private MediaRecorder gravadora;
+    private File fitxerActual;
     private int nivell;
     private int total;
     private int encerts;
+    private int paraulaActual = -1;
+    private boolean acabat = false;
+
+    private Runnable aturarAutomatic = new Runnable() {
+        @Override
+        public void run() {
+            aturarGravacio();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,12 +83,15 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         TextView btnTornarAJugar = findViewById(R.id.btnTornarAJugar);
+        TextView btnSeguentNivell = findViewById(R.id.btnSeguentNivell);
+        TextView txtMoltBeDetall = findViewById(R.id.txtMoltBeDetall);
         txtComptador = findViewById(R.id.txtComptador);
         txtParaula = findViewById(R.id.txtParaula);
+        txtMicro = findViewById(R.id.txtMicro);
         blocCara = findViewById(R.id.blocCara);
         blocCos = findViewById(R.id.blocCos);
-        blocMoltBe = findViewById(R.id.blocMoltBe);
-        blocEstrelles = findViewById(R.id.blocEstrelles);
+        blocMicro = findViewById(R.id.blocMicro);
+        btnMicro = findViewById(R.id.btnMicro);
 
         punts[0] = findViewById(R.id.puntFront);
         punts[1] = findViewById(R.id.puntUll);
@@ -81,9 +109,13 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
 
         btnEnrere.setOnClickListener(this);
         btnTornarAJugar.setOnClickListener(this);
+        btnSeguentNivell.setOnClickListener(this);
+        btnMicro.setOnClickListener(this);
         for (int i = 0; i < punts.length; i++) {
             punts[i].setOnClickListener(this);
         }
+
+        txtMoltBeDetall.setText(R.string.pronunciacio_completat);
 
         Bundle container = getIntent().getExtras();
         nivell = 1;
@@ -99,10 +131,11 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
         if (view.getId() == R.id.btnEnrere) {
             finish();
         } else if (view.getId() == R.id.btnTornarAJugar) {
-            Intent i = new Intent(PronunciacioActivity.this, PronunciacioActivity.class);
-            i.putExtra("nivell", nivell);
-            startActivity(i);
-            finish();
+            Joc.tornarAJugar(this, "pronunciacio", nivell);
+        } else if (view.getId() == R.id.btnSeguentNivell) {
+            Joc.seguentNivell(this, "pronunciacio", nivell);
+        } else if (view.getId() == R.id.btnMicro) {
+            pitjarMicro();
         } else {
             for (int i = 0; i < punts.length; i++) {
                 if (view.getId() == punts[i].getId()) {
@@ -113,24 +146,32 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Dades.iniciarTemps();
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
-        aturarSo();
+        aturarGravacio();
+        Dades.aturarTemps(this);
+        So.aturar();
     }
 
     // Nivel
     private void prepararNivell() {
         if (nivell == 1) {
             total = PUNTS_CARA;
-            mostrarBloc(blocCara, 0, PUNTS_CARA);
             blocCos.setVisibility(View.GONE);
+            mostrarBloc(blocCara, 0, PUNTS_CARA);
         } else if (nivell == 2) {
             total = punts.length - PUNTS_CARA;
             mostrarBloc(blocCos, PUNTS_CARA, punts.length);
         } else {
             total = punts.length;
-            mostrarBloc(blocCara, 0, PUNTS_CARA);
             blocCos.setVisibility(View.GONE);
+            mostrarBloc(blocCara, 0, PUNTS_CARA);
         }
         encerts = 0;
         actualitzarComptador();
@@ -153,20 +194,30 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
 
     // Juego
     private void tocarPunt(int index) {
-        reproduir(audios[index]);
+        aturarGravacio();
+        paraulaActual = index;
+        So.reproduir(this, audios[index]);
         txtParaula.setText(noms[index]);
-        txtParaula.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(txtParaula, 0);
+
+        for (int i = 0; i < punts.length; i++) {
+            punts[i].setSeleccionat(i == index);
+        }
+        if (blocMicro.getVisibility() != View.VISIBLE && !acabat) {
+            blocMicro.setVisibility(View.VISIBLE);
+            Joc.aparicio(blocMicro, 200);
+        }
 
         if (tocats[index]) {
             return;
         }
         tocats[index] = true;
         punts[index].clearAnimation();
-        punts[index].setImageResource(R.drawable.punt_encertat);
-        punts[index].startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        punts[index].setColorFons(ContextCompat.getColor(this, R.color.verd));
+        Joc.aparicio(punts[index], 0);
         encerts++;
         actualitzarComptador();
-        txtComptador.startAnimation(AnimationUtils.loadAnimation(this, R.anim.aparicio));
+        Joc.aparicio(txtComptador, 0);
 
         if (encerts == total) {
             txtParaula.postDelayed(new Runnable() {
@@ -174,14 +225,14 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
                 public void run() {
                     acabar();
                 }
-            }, 1200);
+            }, 1400);
         } else if (nivell == 3 && encerts == PUNTS_CARA) {
             txtParaula.postDelayed(new Runnable() {
                 @Override
                 public void run() {
                     canviarACos();
                 }
-            }, 1200);
+            }, 1400);
         }
     }
 
@@ -196,38 +247,88 @@ public class PronunciacioActivity extends AppCompatActivity implements View.OnCl
         });
     }
 
+    // Grabación
+    private void pitjarMicro() {
+        if (paraulaActual == -1) {
+            return;
+        }
+        if (gravadora != null) {
+            aturarGravacio();
+        } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            iniciarGravacio();
+        } else {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, PERMIS_MICRO);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMIS_MICRO) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                iniciarGravacio();
+            } else {
+                Toast.makeText(this, getString(R.string.sense_permis_micro), Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    private void iniciarGravacio() {
+        So.aturar();
+        fitxerActual = Dades.fitxerGravacio(this, Dades.alumneActiu(this), Dades.idioma(this), CLAUS[paraulaActual]);
+        gravadora = new MediaRecorder();
+        try {
+            gravadora.setAudioSource(MediaRecorder.AudioSource.MIC);
+            gravadora.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+            gravadora.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+            gravadora.setOutputFile(fitxerActual.getAbsolutePath());
+            gravadora.prepare();
+            gravadora.start();
+        } catch (IOException | RuntimeException e) {
+            gravadora.release();
+            gravadora = null;
+            Toast.makeText(this, getString(R.string.error_gravar), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        btnMicro.setColorFons(ContextCompat.getColor(this, R.color.cera_vermell));
+        btnMicro.startAnimation(AnimationUtils.loadAnimation(this, R.anim.pols));
+        txtMicro.setText(R.string.gravant);
+        btnMicro.postDelayed(aturarAutomatic, 4000);
+    }
+
+    private void aturarGravacio() {
+        if (gravadora == null) {
+            return;
+        }
+        btnMicro.removeCallbacks(aturarAutomatic);
+        boolean correcte = true;
+        try {
+            gravadora.stop();
+        } catch (RuntimeException e) {
+            correcte = false;
+        }
+        gravadora.release();
+        gravadora = null;
+        btnMicro.clearAnimation();
+        btnMicro.setColorFons(ContextCompat.getColor(this, R.color.cera_groc));
+        txtMicro.setText(R.string.repeteix);
+        if (correcte) {
+            Toast.makeText(this, getString(R.string.gravacio_guardada), Toast.LENGTH_SHORT).show();
+            So.reproduirFitxer(fitxerActual);
+        } else {
+            fitxerActual.delete();
+        }
+    }
+
     // Final
     private void acabar() {
         if (isFinishing()) {
             return;
         }
-        reproduir(R.raw.molt_be);
-        txtComptador.setBackgroundResource(R.drawable.bg_comptador_complet);
-
-        blocMoltBe.setVisibility(View.VISIBLE);
-        blocMoltBe.startAnimation(AnimationUtils.loadAnimation(this, R.anim.pujar));
-
-        blocEstrelles.setVisibility(View.VISIBLE);
-        for (int i = 0; i < blocEstrelles.getChildCount(); i++) {
-            Animation a = AnimationUtils.loadAnimation(this, R.anim.estrella);
-            a.setStartOffset(i * 90);
-            blocEstrelles.getChildAt(i).startAnimation(a);
-        }
-    }
-
-    // Sonido
-    private void reproduir(int audio) {
-        aturarSo();
-        mp = MediaPlayer.create(this, audio);
-        if (mp != null) {
-            mp.start();
-        }
-    }
-
-    private void aturarSo() {
-        if (mp != null) {
-            mp.release();
-            mp = null;
-        }
+        acabat = true;
+        aturarGravacio();
+        blocMicro.setVisibility(View.GONE);
+        txtComptador.setColorFons(ContextCompat.getColor(this, R.color.verd));
+        Joc.acabar(this, "pronunciacio", nivell, total, 0);
     }
 }
