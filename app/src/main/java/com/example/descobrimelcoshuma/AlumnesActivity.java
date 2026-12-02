@@ -3,10 +3,9 @@ package com.example.descobrimelcoshuma;
 import android.view.Gravity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -26,6 +25,7 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
     private ArrayList<Integer> ids = new ArrayList<>();
     private ArrayList<TextCrayo> botonsJugar = new ArrayList<>();
     private ArrayList<TextCrayo> botonsEsborrar = new ArrayList<>();
+    private ArrayList<TextCrayo> botonsEditar = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +43,11 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
         llista = findViewById(R.id.llista);
         btnEnrere.setOnClickListener(this);
         txtSubtitol.setText(R.string.alumnes_intro);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         mostrarAlumnes();
     }
 
@@ -53,6 +57,7 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
         ids.clear();
         botonsJugar.clear();
         botonsEsborrar.clear();
+        botonsEditar.clear();
 
         btnAfegir = Elements.boto(this, getString(R.string.afegir_alumne), R.color.cera_verd);
         LinearLayout.LayoutParams lp = Elements.ajustat(this, 0, 12);
@@ -71,8 +76,11 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
             t.setGravity(Gravity.START);
 
             LinearLayout capcalera = Elements.fila(this);
+            capcalera.addView(Elements.marcFoto(this, Perfils.imatge(this, id), 56));
             TextView nom = Elements.text(this, Dades.nomAlumne(this, id), 22, true);
-            nom.setLayoutParams(Elements.pes(1));
+            LinearLayout.LayoutParams lpNom = Elements.pes(1);
+            lpNom.leftMargin = Elements.dp(this, 10);
+            nom.setLayoutParams(lpNom);
             capcalera.addView(nom);
             if (id == actiu) {
                 capcalera.addView(Elements.subratllat(this, getString(R.string.actiu), R.color.cera_verd));
@@ -95,9 +103,18 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
                 jugar.setAlpha(0.4f);
                 jugar.setClickable(false);
             }
+            jugar.setLayoutParams(Elements.pes(1));
             botons.addView(jugar);
+            TextCrayo editar = Elements.boto(this, getString(R.string.editar), R.color.cera_blau);
+            LinearLayout.LayoutParams lpEditar = Elements.pes(1);
+            lpEditar.leftMargin = Elements.dp(this, 6);
+            editar.setLayoutParams(lpEditar);
+            editar.setOnClickListener(this);
+            botons.addView(editar);
             TextCrayo esborrar = Elements.boto(this, getString(R.string.esborrar), R.color.cera_rosa);
-            esborrar.setLayoutParams(Elements.ajustat(this, 8, 0));
+            LinearLayout.LayoutParams lpEsborrar = Elements.pes(1);
+            lpEsborrar.leftMargin = Elements.dp(this, 6);
+            esborrar.setLayoutParams(lpEsborrar);
             esborrar.setOnClickListener(this);
             if (alumnes.size() == 1) {
                 esborrar.setAlpha(0.4f);
@@ -108,6 +125,7 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
 
             botonsJugar.add(jugar);
             botonsEsborrar.add(esborrar);
+            botonsEditar.add(editar);
             llista.addView(t);
             Joc.aparicio(t, 80 * i);
         }
@@ -120,46 +138,29 @@ public class AlumnesActivity extends AppCompatActivity implements View.OnClickLi
             return;
         }
         if (view == btnAfegir) {
-            demanarNom();
+            obrirPerfil(-1);
             return;
         }
         for (int i = 0; i < ids.size(); i++) {
             if (view == botonsJugar.get(i)) {
                 Dades.setAlumneActiu(this, ids.get(i));
                 mostrarAlumnes();
+            } else if (view == botonsEditar.get(i)) {
+                obrirPerfil(ids.get(i));
             } else if (view == botonsEsborrar.get(i)) {
                 confirmarEsborrar(ids.get(i));
             }
         }
     }
 
-    // Diálogo
-    private void demanarNom() {
-        final EditText edtNom = new EditText(this);
-        edtNom.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-        edtNom.setHint(R.string.nom_alumne);
-
-        AlertDialog ad;
-        ad = new AlertDialog.Builder(this).create();
-        ad.setTitle(getString(R.string.afegir_alumne));
-        ad.setView(edtNom);
-        ad.setButton(AlertDialog.BUTTON_POSITIVE, getString(R.string.afegir), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int whichButton) {
-                String nom = edtNom.getText().toString().trim();
-                if (!nom.isEmpty()) {
-                    Dades.afegirAlumne(AlumnesActivity.this, nom);
-                    mostrarAlumnes();
-                }
-            }
-        });
-        ad.setButton(AlertDialog.BUTTON_NEGATIVE, getString(R.string.cancelar), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int whichButton) {
-            }
-        });
-        ad.show();
-        CrayoDrawable.estilitzar(ad);
+    // Navegación
+    private void obrirPerfil(int id) {
+        Intent i = new Intent(AlumnesActivity.this, PerfilActivity.class);
+        i.putExtra("alumne", id);
+        startActivity(i);
     }
 
+    // Diálogo
     private void confirmarEsborrar(final int id) {
         AlertDialog ad;
         ad = new AlertDialog.Builder(this).create();

@@ -227,6 +227,19 @@
     <string name="comparacio_encerts">Right answers</string>
     <string name="comparacio_partides">Games played</string>
 
+    <string name="qui_juga">WHO\'S PLAYING?</string>
+    <string name="gestionar_perfils">Manage profiles (grown-ups)</string>
+    <string name="nou_perfil">NEW PROFILE</string>
+    <string name="editar_perfil">EDIT PROFILE</string>
+    <string name="benvinguda_perfil">Welcome! Create the first profile to start playing.</string>
+    <string name="tria_foto">CHOOSE A PHOTO</string>
+    <string name="tria_dibuix">Or choose a drawing:</string>
+    <string name="nom_perfil">Name:</string>
+    <string name="desar">SAVE</string>
+    <string name="editar">EDIT</string>
+    <string name="perfil_sense_nom">Type a name</string>
+    <string name="error_foto">Could not load the photo</string>
+
     <string-array name="dies_curts">
         <item>Su</item>
         <item>Mo</item>

@@ -54,6 +54,7 @@ public class MenuActivity extends AppCompatActivity implements View.OnClickListe
         btnInstruccions.setOnClickListener(this);
         btnFamilia.setOnClickListener(this);
         btnAjustos.setOnClickListener(this);
+        txtAlumne.setOnClickListener(this);
 
         // Animaciones
         findViewById(R.id.blocTitol).startAnimation(AnimationUtils.loadAnimation(this, R.anim.entrada));
@@ -106,6 +107,8 @@ public class MenuActivity extends AppCompatActivity implements View.OnClickListe
                     startActivity(i);
                 }
             });
+        } else if (view.getId() == R.id.txtAlumne) {
+            finish();
         } else if (view.getId() == R.id.btnAjustos) {
             Intent i = new Intent(MenuActivity.this, IdiomesActivity.class);
             startActivity(i);

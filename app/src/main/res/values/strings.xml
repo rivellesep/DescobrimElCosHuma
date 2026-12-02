@@ -234,6 +234,19 @@
     <string name="comparacio_encerts">Percentatge d\'encerts</string>
     <string name="comparacio_partides">Partides jugades</string>
 
+    <string name="qui_juga">QUI JUGA?</string>
+    <string name="gestionar_perfils">Gestionar perfils (adults)</string>
+    <string name="nou_perfil">NOU PERFIL</string>
+    <string name="editar_perfil">EDITA EL PERFIL</string>
+    <string name="benvinguda_perfil">Benvinguts! Creeu el primer perfil per començar a jugar.</string>
+    <string name="tria_foto">TRIA UNA FOTO</string>
+    <string name="tria_dibuix">O tria un dibuix:</string>
+    <string name="nom_perfil">Nom:</string>
+    <string name="desar">DESAR</string>
+    <string name="editar">EDITAR</string>
+    <string name="perfil_sense_nom">Escriu un nom</string>
+    <string name="error_foto">No s\'ha pogut carregar la foto</string>
+
     <string-array name="dies_curts">
         <item>Dg</item>
         <item>Dl</item>

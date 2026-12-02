@@ -61,6 +61,28 @@ public class Dades {
         return ids;
     }
 
+    public static boolean hiHaAlumnes(Context c) {
+        return !llegirIds(c).isEmpty();
+    }
+
+    public static int afegirAlumne(Context c, String nom, int avatar) {
+        int id = afegirAlumne(c, nom);
+        setAvatar(c, id, avatar);
+        return id;
+    }
+
+    public static void setNomAlumne(Context c, int alumne, String nom) {
+        prefs(c).edit().putString("nom_" + alumne, nom).apply();
+    }
+
+    public static int avatar(Context c, int alumne) {
+        return prefs(c).getInt("avatar_" + alumne, (alumne - 1) % 8);
+    }
+
+    public static void setAvatar(Context c, int alumne, int avatar) {
+        prefs(c).edit().putInt("avatar_" + alumne, avatar).apply();
+    }
+
     public static int afegirAlumne(Context c, String nom) {
         SharedPreferences p = prefs(c);
         int id = p.getInt("seguent_id", 1);
@@ -93,7 +115,8 @@ public class Dades {
         ids.remove(Integer.valueOf(alumne));
         desarIds(c, ids);
         esborrarProgres(c, alumne);
-        prefs(c).edit().remove("nom_" + alumne).apply();
+        fitxerFoto(c, alumne).delete();
+        prefs(c).edit().remove("nom_" + alumne).remove("avatar_" + alumne).apply();
     }
 
     public static void esborrarProgres(Context c, int alumne) {
@@ -306,6 +329,10 @@ public class Dades {
     }
 
     // Archivos
+    public static File fitxerFoto(Context c, int alumne) {
+        return new File(c.getFilesDir(), "foto_" + alumne + ".png");
+    }
+
     public static File fitxerDibuix(Context c, int alumne, int casella) {
         return new File(c.getFilesDir(), "dibuix_" + alumne + "_" + casella + ".png");
     }

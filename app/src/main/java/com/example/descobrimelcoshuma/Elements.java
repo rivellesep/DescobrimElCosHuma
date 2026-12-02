@@ -2,8 +2,10 @@ package com.example.descobrimelcoshuma;
 
 import android.animation.AnimatorInflater;
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -66,7 +68,7 @@ public class Elements {
         b.setGravity(Gravity.CENTER);
         b.setMaxLines(1);
         b.setMinHeight(dp(c, 38));
-        b.setPadding(dp(c, 14), dp(c, 6), dp(c, 17), dp(c, 10));
+        b.setPadding(dp(c, 10), dp(c, 6), dp(c, 13), dp(c, 10));
         int fons = ContextCompat.getColor(c, color);
         b.getFons().setForma(CrayoDrawable.PASTILLA);
         b.getFons().setColorFons(fons);
@@ -78,6 +80,24 @@ public class Elements {
         b.setFocusable(true);
         b.setStateListAnimator(AnimatorInflater.loadStateListAnimator(c, R.animator.boto_pulsat));
         return b;
+    }
+
+    // Fotos
+    public static CaixaCrayo marcFoto(Context c, Drawable imatge, int mida) {
+        CaixaCrayo marc = new CaixaCrayo(c);
+        marc.getFons().setForma(CrayoDrawable.CERCLE);
+        marc.getFons().setGruix(dp(c, 2.2f));
+        marc.setColorFons(0xFFFFFFFF);
+        int m = dp(c, mida);
+        marc.setLayoutParams(new LinearLayout.LayoutParams(m, m));
+        int p = dp(c, 6);
+        marc.setPadding(p, p, p, p);
+
+        ImageView img = new ImageView(c);
+        img.setImageDrawable(imatge);
+        img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        marc.addView(img, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        return marc;
     }
 
     public static LinearLayout fila(Context c) {

@@ -228,6 +228,9 @@
     <com.example.descobrimelcoshuma.TextCrayo
         android:id="@+id/txtAlumne"
         style="@style/TextCos"
+        android:clickable="true"
+        android:focusable="true"
+        android:stateListAnimator="@animator/boto_pulsat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
