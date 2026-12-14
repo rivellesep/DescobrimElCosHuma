@@ -346,10 +346,10 @@ public class CrayoDrawable extends Drawable {
         if (seleccionat) {
             pVora.setPathEffect(null);
             pVora.setColor(colorMarca);
-            pVora.setStrokeWidth(dp(2.6f));
+            pVora.setStrokeWidth(dp(3.4f));
             canvas.drawPath(camiMarca1, pVora);
             pVora.setAlpha(140);
-            pVora.setStrokeWidth(dp(1.6f));
+            pVora.setStrokeWidth(dp(2.2f));
             canvas.drawPath(camiMarca2, pVora);
         }
 

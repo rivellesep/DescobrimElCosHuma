@@ -17,10 +17,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class InformeActivity extends AppCompatActivity implements View.OnClickListener {
 
-    private String[] claus = {"cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell"};
+    private String[] claus = {"cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell", "coll", "brac", "genoll", "peu"};
     private int[] noms = {
             R.string.paraula_cap, R.string.paraula_espatlla, R.string.paraula_pit, R.string.paraula_colze,
-            R.string.paraula_panxa, R.string.paraula_ma, R.string.paraula_cuixa, R.string.paraula_turmell
+            R.string.paraula_panxa, R.string.paraula_ma, R.string.paraula_cuixa, R.string.paraula_turmell,
+            R.string.paraula_coll, R.string.paraula_brac, R.string.paraula_genoll, R.string.paraula_peu
     };
     private int[] colorsBarres = {R.color.cera_rosa, R.color.cera_taronja, R.color.cera_groc, R.color.cera_verd, R.color.cera_turquesa, R.color.cera_blau, R.color.cera_lila};
 

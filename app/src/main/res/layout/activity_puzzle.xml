@@ -20,283 +20,39 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <FrameLayout
-        android:id="@+id/blocTauler"
-        style="@style/Bloc"
+    <com.example.descobrimelcoshuma.CaixaCrayo
+        android:id="@+id/tauler"
+        android:layout_width="294dp"
         android:layout_height="388dp"
+        android:clipChildren="false"
+        android:paddingStart="5dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="8.5dp"
+        android:paddingBottom="8.5dp"
+        app:crayoFons="@color/white"
+        app:crayoGruix="2.2dp"
+        app:crayoOmbra="true"
+        app:crayoRadi="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.40">
 
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/tauler"
-            android:layout_width="294dp"
-            android:layout_height="388dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="34.3dp"
-            app:crayoFons="@color/white"
-            app:crayoGruix="2.2dp"
-            app:crayoOmbra="true"
-            app:crayoRadi="8dp" />
-
         <ImageView
-            android:id="@+id/imgCos"
-            android:layout_width="158dp"
-            android:layout_height="347.7dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="104dp"
-            android:layout_marginTop="24.4dp"
+            android:id="@+id/imgPuzzle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:src="@drawable/cos_puzzle" />
+            android:scaleType="fitXY" />
 
-        <View
-            android:layout_width="1.5dp"
-            android:layout_height="376dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="180.8dp"
-            android:layout_marginTop="4dp"
-            android:alpha="0.5"
-            android:background="@color/graella" />
+        <FrameLayout
+            android:id="@+id/capaForats"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false" />
 
-        <View
-            android:layout_width="282dp"
-            android:layout_height="1.5dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="81.9dp"
-            android:alpha="0.5"
-            android:background="@color/graella" />
-
-        <View
-            android:layout_width="282dp"
-            android:layout_height="1.5dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="161.5dp"
-            android:alpha="0.5"
-            android:background="@color/graella" />
-
-        <View
-            android:layout_width="282dp"
-            android:layout_height="1.5dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="240.9dp"
-            android:alpha="0.5"
-            android:background="@color/graella" />
-
-        <View
-            android:layout_width="282dp"
-            android:layout_height="1.5dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="312.2dp"
-            android:alpha="0.5"
-            android:background="@color/graella" />
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat1"
-            style="@style/Forat"
-            android:layout_width="142.5dp"
-            android:layout_height="79.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="38.3dp"
-            android:layout_marginTop="2dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat2"
-            style="@style/Forat"
-            android:layout_width="142.0dp"
-            android:layout_height="79.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="182.7dp"
-            android:layout_marginTop="2dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat3"
-            style="@style/Forat"
-            android:layout_width="142.5dp"
-            android:layout_height="77.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="38.3dp"
-            android:layout_marginTop="83.6dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat4"
-            style="@style/Forat"
-            android:layout_width="142.0dp"
-            android:layout_height="77.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="182.7dp"
-            android:layout_marginTop="83.6dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat5"
-            style="@style/Forat"
-            android:layout_width="142.5dp"
-            android:layout_height="77.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="38.3dp"
-            android:layout_marginTop="163dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat6"
-            style="@style/Forat"
-            android:layout_width="142.0dp"
-            android:layout_height="77.9dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="182.7dp"
-            android:layout_marginTop="163dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat7"
-            style="@style/Forat"
-            android:layout_width="142.5dp"
-            android:layout_height="69.6dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="38.3dp"
-            android:layout_marginTop="242.6dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat8"
-            style="@style/Forat"
-            android:layout_width="142.0dp"
-            android:layout_height="69.6dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="182.7dp"
-            android:layout_marginTop="242.6dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat9"
-            style="@style/Forat"
-            android:layout_width="142.5dp"
-            android:layout_height="67.8dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="38.3dp"
-            android:layout_marginTop="313.9dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-        <com.example.descobrimelcoshuma.CaixaCrayo
-            android:id="@+id/forat10"
-            style="@style/Forat"
-            android:layout_width="142.0dp"
-            android:layout_height="67.8dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="182.7dp"
-            android:layout_marginTop="313.9dp">
-
-            <TextView
-                style="@style/TextTitol"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/interrogant"
-                android:textColor="@color/fosc_suau"
-                android:textSize="28sp" />
-
-        </com.example.descobrimelcoshuma.CaixaCrayo>
-
-    </FrameLayout>
+    </com.example.descobrimelcoshuma.CaixaCrayo>
 
     <FrameLayout
         android:id="@+id/blocSafata"
@@ -328,43 +84,59 @@
                 android:text="@string/arrossega_peces"
                 android:textSize="13sp" />
 
-            <com.example.descobrimelcoshuma.CaixaCrayo
-                android:id="@+id/peca1"
-                style="@style/Peca"
-                android:layout_width="146.3dp"
-                android:layout_height="84dp"
+            <FrameLayout
+                android:layout_width="152dp"
+                android:layout_height="102dp"
                 android:layout_gravity="top|start"
-                android:layout_marginStart="12.2dp"
-                android:layout_marginTop="30dp"
-                android:rotation="6">
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="28dp"
+                android:clipChildren="false">
 
-                <ImageView
-                    android:id="@+id/imgPeca1"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY" />
+                <com.example.descobrimelcoshuma.CaixaCrayo
+                    android:id="@+id/peca1"
+                    style="@style/Peca"
+                    android:layout_width="146dp"
+                    android:layout_height="84dp"
+                    android:layout_gravity="center"
+                    android:rotation="6">
 
-            </com.example.descobrimelcoshuma.CaixaCrayo>
+                    <ImageView
+                        android:id="@+id/imgPeca1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY" />
 
-            <com.example.descobrimelcoshuma.CaixaCrayo
-                android:id="@+id/peca2"
-                style="@style/Peca"
-                android:layout_width="146.3dp"
-                android:layout_height="84dp"
+                </com.example.descobrimelcoshuma.CaixaCrayo>
+
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="152dp"
+                android:layout_height="102dp"
                 android:layout_gravity="top|start"
-                android:layout_marginStart="164dp"
-                android:layout_marginTop="32dp"
-                android:rotation="-4">
+                android:layout_marginStart="162dp"
+                android:layout_marginTop="28dp"
+                android:clipChildren="false">
 
-                <ImageView
-                    android:id="@+id/imgPeca2"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY" />
+                <com.example.descobrimelcoshuma.CaixaCrayo
+                    android:id="@+id/peca2"
+                    style="@style/Peca"
+                    android:layout_width="146dp"
+                    android:layout_height="84dp"
+                    android:layout_gravity="center"
+                    android:rotation="-4">
 
-            </com.example.descobrimelcoshuma.CaixaCrayo>
+                    <ImageView
+                        android:id="@+id/imgPeca2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY" />
+
+                </com.example.descobrimelcoshuma.CaixaCrayo>
+
+            </FrameLayout>
 
         </com.example.descobrimelcoshuma.CaixaCrayo>
 

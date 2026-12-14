@@ -2,6 +2,8 @@ package com.example.descobrimelcoshuma;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CompoundButton;
@@ -11,11 +13,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.Insets;
-import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -36,6 +37,7 @@ public class ConfiguracioActivity extends AppCompatActivity implements View.OnCl
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        Idioma.entrar(this);
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         TextView txtTempsAvui = findViewById(R.id.txtTempsAvui);
@@ -109,9 +111,7 @@ public class ConfiguracioActivity extends AppCompatActivity implements View.OnCl
     private void canviarIdioma(String idioma) {
         btnCatala.setSeleccionat(idioma.equals("ca"));
         btnAngles.setSeleccionat(idioma.equals("en"));
-        if (!idioma.equals(Dades.idioma(this))) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma));
-        }
+        Idioma.canviar(this, idioma, new Intent[]{new Intent(this, PerfilsActivity.class), new Intent(this, MenuActivity.class), new Intent(this, ZonaParesActivity.class), new Intent(this, ConfiguracioActivity.class)});
     }
 
     // Diálogos
@@ -159,5 +159,11 @@ public class ConfiguracioActivity extends AppCompatActivity implements View.OnCl
         });
         ad.show();
         CrayoDrawable.estilitzar(ad);
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration novaConfiguracio) {
+        super.onConfigurationChanged(novaConfiguracio);
+        Idioma.configuracioCanviada(this);
     }
 }

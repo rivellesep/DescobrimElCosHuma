@@ -74,6 +74,8 @@
     <string name="arrossega_paraules">DRAG THE\nWORDS</string>
     <string name="relaciona_completat">You matched all the words</string>
     <string name="arrossega_peces">DRAG THE PIECES INTO PLACE</string>
+    <string name="puzzle_completat_cara">You built the face</string>
+    <string name="puzzle_completat_cos">You built the body</string>
     <string name="puzzle_completat">You built the human body</string>
     <string name="toca_un_punt">TAP A DOT</string>
     <string name="repeteix">SAY IT!</string>
@@ -95,6 +97,7 @@
     <string name="paraula_ma">HAND</string>
     <string name="paraula_cuixa">THIGH</string>
     <string name="paraula_turmell">ANKLE</string>
+    <string name="paraula_coll">NECK</string>
     <string name="paraula_ull">EYE</string>
     <string name="paraula_nas">NOSE</string>
     <string name="paraula_boca">MOUTH</string>
@@ -126,8 +129,8 @@
     <string name="ordre_obre_boca">OPEN YOUR MOUTH!</string>
 
     <string name="popup_pronunciacio">Tap a dot on the body, listen to its name and say it out loud. Use the microphone to record yourself!\n\nLEVELS\n1. FACE: parts of the face\n2. BODY: parts of the body\n3. ALL TOGETHER: face and body</string>
-    <string name="popup_relaciona">Drag each word to its body part.\n\nLEVELS\n1. EASY: 2 words\n2. MEDIUM: 3 words\n3. HARD: 4 words</string>
-    <string name="popup_dibuixa">Pick a word and draw it on the board. You have a pencil, a brush, an eraser, a bin and 7 colours. When you finish, save your drawing!</string>
+    <string name="popup_relaciona">Drag each word to its body part.\n\nLEVELS\n1. EASY: 4 words\n2. MEDIUM: 7 words\n3. HARD: 12 words</string>
+    <string name="popup_dibuixa">Pick a word and draw it on the board. You have a brush, an eraser, a bin and 7 colours. When you finish, save your drawing!</string>
     <string name="popup_puzzle">Drag each piece into place to build the body.\n\nLEVELS\n1. FACE: 4 pieces\n2. BODY: 6 pieces, no head\n3. WHOLE BODY: 10 pieces</string>
     <string name="popup_instruccions">A voice gives you an action, like \"TOUCH YOUR NOSE!\". Do it and go to the next one with the arrow.\n\nLEVELS\n1. TOUCH: touch body parts\n2. MOVE: move body parts\n3. DOUBLE: two actions in a row</string>
 

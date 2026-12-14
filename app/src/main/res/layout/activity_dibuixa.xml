@@ -74,16 +74,6 @@
             app:crayoFons="@color/gris_vora"
             app:crayoForma="subratllat" />
 
-        <ImageView
-            android:id="@+id/imgGuia"
-            android:layout_width="190dp"
-            android:layout_height="185dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="34dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/guia_cara"
-            android:visibility="gone" />
-
         <com.example.descobrimelcoshuma.PissarraView
             android:id="@+id/pissarra"
             android:layout_width="match_parent"
@@ -99,50 +89,91 @@
         android:id="@+id/blocEines"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/llenc">
 
-        <ImageView
-            android:id="@+id/einaLlapis"
-            android:layout_width="54.3dp"
-            android:layout_height="58dp"
-            android:clickable="true"
-            android:contentDescription="@string/desc_llapis"
-            android:focusable="true"
-            android:src="@drawable/eina_llapis" />
-
-        <ImageView
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/einaPinzell"
-            android:layout_width="54.3dp"
-            android:layout_height="57.3dp"
-            android:layout_marginStart="12dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
             android:clickable="true"
             android:contentDescription="@string/desc_pinzell"
             android:focusable="true"
-            android:src="@drawable/eina_pinzell" />
+            android:paddingStart="13dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="13dp"
+            android:paddingBottom="13dp"
+            app:crayoFons="@android:color/transparent"
+            app:crayoForma="cercle"
+            app:crayoMarca="@color/joc_dibuixa"
+            app:crayoMarcable="true"
+            app:crayoPulsat="@android:color/transparent"
+            app:crayoVora="@android:color/transparent">
 
-        <ImageView
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/eina_pinzell" />
+
+        </com.example.descobrimelcoshuma.CaixaCrayo>
+
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/einaGoma"
-            android:layout_width="54.7dp"
-            android:layout_height="57.3dp"
-            android:layout_marginStart="12dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginStart="10dp"
             android:clickable="true"
             android:contentDescription="@string/desc_goma"
             android:focusable="true"
-            android:src="@drawable/eina_goma" />
+            android:paddingStart="13dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="13dp"
+            android:paddingBottom="13dp"
+            app:crayoFons="@android:color/transparent"
+            app:crayoForma="cercle"
+            app:crayoMarca="@color/joc_dibuixa"
+            app:crayoMarcable="true"
+            app:crayoPulsat="@android:color/transparent"
+            app:crayoVora="@android:color/transparent">
 
-        <ImageView
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/eina_goma" />
+
+        </com.example.descobrimelcoshuma.CaixaCrayo>
+
+        <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/einaPaperera"
-            android:layout_width="55dp"
-            android:layout_height="57dp"
-            android:layout_marginStart="12dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginStart="10dp"
             android:clickable="true"
             android:contentDescription="@string/desc_paperera"
             android:focusable="true"
-            android:src="@drawable/eina_paperera" />
+            android:paddingStart="13dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="13dp"
+            android:paddingBottom="13dp"
+            app:crayoFons="@android:color/transparent"
+            app:crayoForma="cercle"
+            app:crayoMarca="@color/joc_dibuixa"
+            app:crayoMarcable="false"
+            app:crayoPulsat="@android:color/transparent"
+            app:crayoVora="@android:color/transparent">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/eina_paperera" />
+
+        </com.example.descobrimelcoshuma.CaixaCrayo>
 
     </LinearLayout>
 

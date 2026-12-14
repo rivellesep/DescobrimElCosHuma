@@ -66,64 +66,64 @@
             android:id="@+id/puntCap"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="160dp"
-            android:layout_marginTop="15.8dp" />
+            android:layout_marginStart="161.2dp"
+            android:layout_marginTop="5.4dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntEspatlla"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="116dp"
-            android:layout_marginTop="96.3dp" />
+            android:layout_marginStart="114.3dp"
+            android:layout_marginTop="122.6dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntPit"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="160dp"
-            android:layout_marginTop="109dp" />
+            android:layout_marginStart="161.2dp"
+            android:layout_marginTop="160.1dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntColze"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="218dp"
-            android:layout_marginTop="152.3dp" />
+            android:layout_marginStart="233.8dp"
+            android:layout_marginTop="204.6dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntPanxa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="160dp"
-            android:layout_marginTop="189.8dp" />
+            android:layout_marginStart="161.2dp"
+            android:layout_marginTop="228dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntMa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="246dp"
-            android:layout_marginTop="262.1dp" />
+            android:layout_marginStart="240.8dp"
+            android:layout_marginTop="288.9dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntCuixa"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="184.7dp"
-            android:layout_marginTop="295.8dp" />
+            android:layout_marginStart="184.6dp"
+            android:layout_marginTop="321.7dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntTurmell"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="142.7dp"
-            android:layout_marginTop="452.1dp" />
+            android:layout_marginStart="135.4dp"
+            android:layout_marginTop="427.2dp" />
 
     </FrameLayout>
 
     <FrameLayout
         android:id="@+id/blocCara"
         style="@style/Bloc"
-        android:layout_height="291.4dp"
+        android:layout_height="287dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -134,46 +134,46 @@
         <ImageView
             android:id="@+id/imgCara"
             android:layout_width="300dp"
-            android:layout_height="291.4dp"
+            android:layout_height="287dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="30dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/guia_cara" />
+            android:src="@drawable/cara_pronunciacio" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntFront"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="161.9dp"
-            android:layout_marginTop="33.4dp" />
+            android:layout_marginStart="162dp"
+            android:layout_marginTop="76.3dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntUll"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="118.8dp"
-            android:layout_marginTop="96.3dp" />
+            android:layout_marginStart="119.1dp"
+            android:layout_marginTop="125.6dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntNas"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="156.7dp"
-            android:layout_marginTop="138.4dp" />
+            android:layout_marginStart="162dp"
+            android:layout_marginTop="162dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntBoca"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="161.9dp"
-            android:layout_marginTop="205.9dp" />
+            android:layout_marginStart="162dp"
+            android:layout_marginTop="213.4dp" />
 
         <com.example.descobrimelcoshuma.CaixaCrayo
             android:id="@+id/puntOrella"
             style="@style/PuntCos"
             android:layout_gravity="top|start"
-            android:layout_marginStart="293.7dp"
-            android:layout_marginTop="123.3dp" />
+            android:layout_marginStart="277.7dp"
+            android:layout_marginTop="136.3dp" />
 
     </FrameLayout>
 

@@ -81,6 +81,8 @@
     <string name="arrossega_paraules">ARROSSEGA LES\nPARAULES</string>
     <string name="relaciona_completat">Has relacionat totes les paraules</string>
     <string name="arrossega_peces">ARROSSEGA LES PECES AL SEU LLOC</string>
+    <string name="puzzle_completat_cara">Has completat la cara</string>
+    <string name="puzzle_completat_cos">Has completat el cos</string>
     <string name="puzzle_completat">Has completat el cos humà</string>
     <string name="toca_un_punt">TOCA UN PUNT</string>
     <string name="repeteix">REPETEIX-HO!</string>
@@ -102,6 +104,7 @@
     <string name="paraula_ma">MÀ</string>
     <string name="paraula_cuixa">CUIXA</string>
     <string name="paraula_turmell">TURMELL</string>
+    <string name="paraula_coll">COLL</string>
     <string name="paraula_ull">ULL</string>
     <string name="paraula_nas">NAS</string>
     <string name="paraula_boca">BOCA</string>
@@ -133,8 +136,8 @@
     <string name="ordre_obre_boca">OBRE LA BOCA!</string>
 
     <string name="popup_pronunciacio">Toca un punt del cos, escolta com es diu i repeteix el nom en veu alta. Amb el micròfon et pots gravar!\n\nNIVELLS\n1. CARA: les parts de la cara\n2. COS: les parts del cos\n3. TOT JUNT: cara i cos</string>
-    <string name="popup_relaciona">Arrossega cada paraula fins a la seva part del cos.\n\nNIVELLS\n1. FÀCIL: 2 paraules\n2. MITJÀ: 3 paraules\n3. DIFÍCIL: 4 paraules</string>
-    <string name="popup_dibuixa">Tria una paraula i dibuixa-la a la pissarra. Tens llapis, pinzell, goma, paperera i 7 colors. Quan acabis, guarda el dibuix!</string>
+    <string name="popup_relaciona">Arrossega cada paraula fins a la seva part del cos.\n\nNIVELLS\n1. FÀCIL: 4 paraules\n2. MITJÀ: 7 paraules\n3. DIFÍCIL: 12 paraules</string>
+    <string name="popup_dibuixa">Tria una paraula i dibuixa-la a la pissarra. Tens pinzell, goma, paperera i 7 colors. Quan acabis, guarda el dibuix!</string>
     <string name="popup_puzzle">Arrossega cada peça fins al seu lloc per completar el cos.\n\nNIVELLS\n1. CARA: 4 peces\n2. COS: 6 peces, sense el cap\n3. TOT EL COS: 10 peces</string>
     <string name="popup_instruccions">Una veu et dona una ordre, com \"TOCA\'T EL NAS!\". Fes-la i passa a la següent amb la fletxa.\n\nNIVELLS\n1. TOCA: tocar parts del cos\n2. MOU-TE: moure parts del cos\n3. DOBLE: dues ordres seguides</string>
 

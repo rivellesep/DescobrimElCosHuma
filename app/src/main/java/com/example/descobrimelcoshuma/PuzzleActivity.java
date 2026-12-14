@@ -1,8 +1,13 @@
 package com.example.descobrimelcoshuma;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
@@ -21,18 +26,19 @@ import java.util.Collections;
 
 public class PuzzleActivity extends AppCompatActivity implements View.OnClickListener, View.OnTouchListener {
 
-    private int[] imatgesPeces = {
-            R.drawable.peca_f1_c1, R.drawable.peca_f1_c2,
-            R.drawable.peca_f2_c1, R.drawable.peca_f2_c2,
-            R.drawable.peca_f3_c1, R.drawable.peca_f3_c2,
-            R.drawable.peca_f4_c1, R.drawable.peca_f4_c2,
-            R.drawable.peca_f5_c1, R.drawable.peca_f5_c2
+    private int[] imatges = {R.drawable.puzzle_cara, R.drawable.puzzle_cos, R.drawable.puzzle_tot};
+    private int[] files = {2, 3, 5};
+    private static final int COLUMNES = 2;
+    private String[][] partsFiles = {
+            {"cap", "cap"},
+            {"pit", "panxa", "cuixa"},
+            {"cap", "pit", "panxa", "cuixa", "turmell"}
     };
-    private String[] partsFiles = {"cap", "pit", "panxa", "cuixa", "turmell"};
     private float[] rotacions = {6, -4};
 
-    private CaixaCrayo[] forats = new CaixaCrayo[10];
-    private boolean[] omplerts = new boolean[10];
+    private CaixaCrayo[] forats;
+    private Bitmap[] trossos;
+    private boolean[] omplerts;
     private CaixaCrayo[] peces = new CaixaCrayo[2];
     private ImageView[] imatgesSafata = new ImageView[2];
     private int[] pecaDeSafata = {-1, -1};
@@ -40,6 +46,8 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
     private TextView txtComptador;
     private FrameLayout blocSafata;
+    private FrameLayout capaForats;
+    private ImageView imgPuzzle;
 
     private int nivell;
     private int total;
@@ -67,17 +75,8 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         TextView txtMoltBeDetall = findViewById(R.id.txtMoltBeDetall);
         txtComptador = findViewById(R.id.txtComptador);
         blocSafata = findViewById(R.id.blocSafata);
-
-        forats[0] = findViewById(R.id.forat1);
-        forats[1] = findViewById(R.id.forat2);
-        forats[2] = findViewById(R.id.forat3);
-        forats[3] = findViewById(R.id.forat4);
-        forats[4] = findViewById(R.id.forat5);
-        forats[5] = findViewById(R.id.forat6);
-        forats[6] = findViewById(R.id.forat7);
-        forats[7] = findViewById(R.id.forat8);
-        forats[8] = findViewById(R.id.forat9);
-        forats[9] = findViewById(R.id.forat10);
+        capaForats = findViewById(R.id.capaForats);
+        imgPuzzle = findViewById(R.id.imgPuzzle);
 
         peces[0] = findViewById(R.id.peca1);
         peces[1] = findViewById(R.id.peca2);
@@ -90,7 +89,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         peces[0].setOnTouchListener(this);
         peces[1].setOnTouchListener(this);
 
-        txtMoltBeDetall.setText(R.string.puzzle_completat);
+        int[] detalls = {R.string.puzzle_completat_cara, R.string.puzzle_completat_cos, R.string.puzzle_completat};
         colorForat = ContextCompat.getColor(this, R.color.cera_crema);
         colorForatActiu = ContextCompat.getColor(this, R.color.cera_groc);
 
@@ -99,8 +98,18 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         if (container != null) {
             nivell = container.getInt("nivell", 1);
         }
+        imgPuzzle.setImageResource(imatges[nivell - 1]);
+        imgPuzzle.setVisibility(View.INVISIBLE);
+        txtMoltBeDetall.setText(detalls[nivell - 1]);
+        peces[0].setVisibility(View.INVISIBLE);
+        peces[1].setVisibility(View.INVISIBLE);
 
-        prepararNivell();
+        capaForats.post(new Runnable() {
+            @Override
+            public void run() {
+                prepararNivell();
+            }
+        });
     }
 
     @Override
@@ -129,25 +138,47 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
     // Nivel
     private void prepararNivell() {
-        int primera = 0;
-        int ultima = 9;
-        if (nivell == 1) {
-            ultima = 3;
-        } else if (nivell == 2) {
-            primera = 4;
-        }
+        int numFiles = files[nivell - 1];
+        total = numFiles * COLUMNES;
+        forats = new CaixaCrayo[total];
+        trossos = new Bitmap[total];
+        omplerts = new boolean[total];
 
-        for (int i = 0; i < forats.length; i++) {
-            if (i >= primera && i <= ultima) {
-                pendents.add(i);
-                Joc.aparicio(forats[i], (i - primera) * 60);
-            } else {
-                forats[i].setVisibility(View.GONE);
-            }
+        int ample = capaForats.getWidth();
+        int alt = capaForats.getHeight();
+        int ampleCel = ample / COLUMNES;
+        int altCel = alt / numFiles;
+        Bitmap original = BitmapFactory.decodeResource(getResources(), imatges[nivell - 1]);
+        Bitmap imatge = Bitmap.createScaledBitmap(original, ampleCel * COLUMNES, altCel * numFiles, true);
+
+        for (int i = 0; i < total; i++) {
+            int fila = i / COLUMNES;
+            int col = i % COLUMNES;
+            trossos[i] = Bitmap.createBitmap(imatge, col * ampleCel, fila * altCel, ampleCel, altCel);
+
+            CaixaCrayo forat = new CaixaCrayo(this);
+            forat.getFons().setRadi(Elements.dp(this, 4));
+            forat.getFons().setGruix(Elements.dp(this, 1.6f));
+            forat.getFons().setDiscontinu(true);
+            forat.getFons().setColorVora(ContextCompat.getColor(this, R.color.fosc_suau));
+            forat.setColorFons(colorForat);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ampleCel, altCel);
+            lp.leftMargin = col * ampleCel;
+            lp.topMargin = fila * altCel;
+            forat.setLayoutParams(lp);
+
+            TextView interrogant = Elements.text(this, getString(R.string.interrogant), 28, true);
+            interrogant.setTextColor(ContextCompat.getColor(this, R.color.fosc_suau));
+            interrogant.setGravity(Gravity.CENTER);
+            forat.addView(interrogant, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+            capaForats.addView(forat);
+            forats[i] = forat;
+            pendents.add(i);
+            Joc.aparicio(forat, i * 60);
         }
 
         Collections.shuffle(pendents);
-        total = pendents.size();
         encerts = 0;
         errors = 0;
         actualitzarComptador();
@@ -173,7 +204,22 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
         int index = pendents.remove(0);
         pecaDeSafata[lloc] = index;
-        imatgesSafata[lloc].setImageResource(imatgesPeces[index]);
+        imatgesSafata[lloc].setImageBitmap(trossos[index]);
+
+        float maxAmple = Elements.dp(this, 146);
+        float maxAlt = Elements.dp(this, 96);
+        float proporcio = (float) trossos[index].getWidth() / trossos[index].getHeight();
+        int ample = (int) maxAmple;
+        int alt = (int) (ample / proporcio);
+        if (alt > maxAlt) {
+            alt = (int) maxAlt;
+            ample = (int) (alt * proporcio);
+        }
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) peca.getLayoutParams();
+        lp.width = ample + peca.getPaddingLeft() + peca.getPaddingRight();
+        lp.height = alt + peca.getPaddingTop() + peca.getPaddingBottom();
+        peca.setLayoutParams(lp);
+
         peca.setVisibility(View.VISIBLE);
         Joc.aparicio(peca, 0);
     }
@@ -210,7 +256,7 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
 
     private void marcarForats(float x, float y) {
         for (int i = 0; i < forats.length; i++) {
-            if (forats[i].getVisibility() == View.VISIBLE && !omplerts[i]) {
+            if (!omplerts[i]) {
                 if (estaDins(forats[i], x, y)) {
                     forats[i].setColorFons(colorForatActiu);
                 } else {
@@ -230,11 +276,11 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         }
 
         for (int i = 0; i < forats.length; i++) {
-            if (forats[i].getVisibility() == View.VISIBLE && !omplerts[i] && estaDins(forats[i], x, y)) {
+            if (!omplerts[i] && estaDins(forats[i], x, y)) {
                 forats[i].startAnimation(AnimationUtils.loadAnimation(this, R.anim.tremolor));
                 So.reproduir(this, R.raw.error);
                 errors++;
-                Dades.sumarErrorPart(this, partsFiles[index / 2]);
+                Dades.sumarErrorPart(this, partsFiles[nivell - 1][index / COLUMNES]);
             }
         }
         tornarASafata(lloc);
@@ -256,13 +302,13 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
         final CaixaCrayo forat = forats[index];
         pecaDeSafata[lloc] = -1;
 
-        int[] posSafata = new int[2];
+        int[] posPare = new int[2];
         int[] posForat = new int[2];
-        ((View) peca.getParent()).getLocationOnScreen(posSafata);
+        ((View) peca.getParent()).getLocationOnScreen(posPare);
         forat.getLocationOnScreen(posForat);
 
-        float centrePecaX = posSafata[0] + peca.getLeft() + peca.getTranslationX() + peca.getWidth() / 2f;
-        float centrePecaY = posSafata[1] + peca.getTop() + peca.getTranslationY() + peca.getHeight() / 2f;
+        float centrePecaX = posPare[0] + peca.getLeft() + peca.getTranslationX() + peca.getWidth() / 2f;
+        float centrePecaY = posPare[1] + peca.getTop() + peca.getTranslationY() + peca.getHeight() / 2f;
         float centreForatX = posForat[0] + forat.getWidth() / 2f;
         float centreForatY = posForat[1] + forat.getHeight() / 2f;
 
@@ -278,9 +324,9 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
                     @Override
                     public void run() {
                         forat.removeAllViews();
-                        forat.setBackgroundResource(imatgesPeces[index]);
-                        forat.setScaleX(1.12f);
-                        forat.setScaleY(1.12f);
+                        forat.setBackground(new BitmapDrawable(getResources(), trossos[index]));
+                        forat.setScaleX(1.08f);
+                        forat.setScaleY(1.08f);
                         forat.animate().scaleX(1).scaleY(1).setInterpolator(new OvershootInterpolator()).setDuration(300);
                         omplerts[index] = true;
                         encerts++;
@@ -305,6 +351,10 @@ public class PuzzleActivity extends AppCompatActivity implements View.OnClickLis
     // Final
     private void acabar() {
         ((TextCrayo) txtComptador).setColorFons(ContextCompat.getColor(this, R.color.verd));
+        imgPuzzle.setAlpha(0f);
+        imgPuzzle.setVisibility(View.VISIBLE);
+        imgPuzzle.animate().alpha(1).setDuration(400);
+        capaForats.animate().alpha(0).setDuration(400);
         blocSafata.animate().alpha(0).translationY(80).setDuration(250).withEndAction(new Runnable() {
             @Override
             public void run() {

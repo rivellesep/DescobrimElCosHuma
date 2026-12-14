@@ -24,7 +24,7 @@ import java.io.IOException;
 public class DibuixaActivity extends AppCompatActivity implements View.OnClickListener {
 
     private PissarraView pissarra;
-    private ImageView[] eines = new ImageView[3];
+    private CaixaCrayo[] eines = new CaixaCrayo[2];
     private CaixaCrayo[] colors = new CaixaCrayo[7];
     private int[] valorsColors = {
             R.color.pintura_negre, R.color.pintura_vermell, R.color.pintura_taronja, R.color.pintura_groc,
@@ -49,15 +49,13 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         ImageView btnGuardar = findViewById(R.id.btnGuardar);
-        ImageView einaPaperera = findViewById(R.id.einaPaperera);
-        ImageView imgGuia = findViewById(R.id.imgGuia);
+        View einaPaperera = findViewById(R.id.einaPaperera);
         TextView txtParaula = findViewById(R.id.txtParaula);
         pissarra = findViewById(R.id.pissarra);
         avisGuardat = findViewById(R.id.avisGuardat);
 
-        eines[0] = findViewById(R.id.einaLlapis);
-        eines[1] = findViewById(R.id.einaPinzell);
-        eines[2] = findViewById(R.id.einaGoma);
+        eines[0] = findViewById(R.id.einaPinzell);
+        eines[1] = findViewById(R.id.einaGoma);
 
         colors[0] = findViewById(R.id.colorNegre);
         colors[1] = findViewById(R.id.colorVermell);
@@ -84,9 +82,6 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
             casella = container.getInt("casella", 1);
         }
         txtParaula.setText(DibuixaSeleccioActivity.PARAULES[casella - 1]);
-        if (casella == 1) {
-            imgGuia.setVisibility(View.VISIBLE);
-        }
 
         File fitxer = Dades.fitxerDibuix(this, Dades.alumneActiu(this), casella);
         if (fitxer.exists()) {
@@ -127,12 +122,10 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
                 }
             });
             view.startAnimation(AnimationUtils.loadAnimation(this, R.anim.tremolor));
-        } else if (view.getId() == R.id.einaLlapis) {
-            triarEina(0);
         } else if (view.getId() == R.id.einaPinzell) {
-            triarEina(1);
+            triarEina(0);
         } else if (view.getId() == R.id.einaGoma) {
-            triarEina(2);
+            triarEina(1);
         } else {
             for (int i = 0; i < colors.length; i++) {
                 if (view.getId() == colors[i].getId()) {
@@ -146,10 +139,11 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
     private void triarEina(int eina) {
         einaActual = eina;
         for (int i = 0; i < eines.length; i++) {
+            eines[i].setSeleccionat(i == eina);
             if (i == eina) {
-                eines[i].animate().translationY(-14).setInterpolator(new OvershootInterpolator()).setDuration(250);
+                eines[i].animate().translationY(-10).scaleX(1.1f).scaleY(1.1f).setInterpolator(new OvershootInterpolator()).setDuration(250);
             } else {
-                eines[i].animate().translationY(0).setDuration(200);
+                eines[i].animate().translationY(0).scaleX(1).scaleY(1).setDuration(200);
             }
         }
         aplicarPinzell();
@@ -159,9 +153,13 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
         colorActual = color;
         for (int i = 0; i < colors.length; i++) {
             colors[i].setSeleccionat(i == color);
+            if (i == color) {
+                colors[i].animate().scaleX(1.22f).scaleY(1.22f).translationY(-4).setInterpolator(new OvershootInterpolator()).setDuration(250);
+            } else {
+                colors[i].animate().scaleX(1).scaleY(1).translationY(0).setDuration(200);
+            }
         }
-        Joc.aparicio(colors[color], 0);
-        if (einaActual == 2) {
+        if (einaActual == 1) {
             triarEina(0);
         } else {
             aplicarPinzell();
@@ -171,10 +169,7 @@ public class DibuixaActivity extends AppCompatActivity implements View.OnClickLi
     private void aplicarPinzell() {
         if (einaActual == 0) {
             pissarra.setColor(ContextCompat.getColor(this, valorsColors[colorActual]));
-            pissarra.setGruix(5);
-        } else if (einaActual == 1) {
-            pissarra.setColor(ContextCompat.getColor(this, valorsColors[colorActual]));
-            pissarra.setGruix(16);
+            pissarra.setGruix(9);
         } else {
             pissarra.setGoma();
             pissarra.setGruix(28);

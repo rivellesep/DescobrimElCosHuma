@@ -1,14 +1,15 @@
 package com.example.descobrimelcoshuma;
 
+import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
-import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -27,6 +28,7 @@ public class IdiomesActivity extends AppCompatActivity implements View.OnClickLi
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        Idioma.entrar(this);
 
         ImageView btnEnrere = findViewById(R.id.btnEnrere);
         btnCatala = findViewById(R.id.btnCatala);
@@ -62,8 +64,12 @@ public class IdiomesActivity extends AppCompatActivity implements View.OnClickLi
 
     private void canviarIdioma(String idioma) {
         marcarIdioma(idioma);
-        if (!idioma.equals(Dades.idioma(this))) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma));
-        }
+        Idioma.canviar(this, idioma, new Intent[]{new Intent(this, PerfilsActivity.class), new Intent(this, MenuActivity.class), new Intent(this, IdiomesActivity.class)});
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration novaConfiguracio) {
+        super.onConfigurationChanged(novaConfiguracio);
+        Idioma.configuracioCanviada(this);
     }
 }

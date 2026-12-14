@@ -17,7 +17,7 @@
         tools:targetApi="33">
 
         <activity
-            android:name=".PortadaActivity"
+            android:name=".PortadaActivity" android:configChanges="locale|layoutDirection"
             android:exported="true"
             android:screenOrientation="portrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity">
@@ -28,27 +28,27 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".PerfilsActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".PerfilActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".MenuActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".IdiomesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".NivellsActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".PerfilsActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".PerfilActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".MenuActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".IdiomesActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".NivellsActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
 
-        <activity android:name=".PronunciacioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".RelacionaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".PuzzleActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".InstruccionsActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".DibuixaSeleccioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".DibuixaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".PronunciacioActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".RelacionaActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".PuzzleActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".InstruccionsActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".DibuixaSeleccioActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".DibuixaActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
 
-        <activity android:name=".ZonaParesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".PropostesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".GravacionsActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".GaleriaActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".InformeActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".AlumnesActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".ConfiguracioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity android:name=".ComparacioActivity" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".ZonaParesActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".PropostesActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".GravacionsActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".GaleriaActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".InformeActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".AlumnesActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".ConfiguracioActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity android:name=".ComparacioActivity" android:configChanges="locale|layoutDirection" android:screenOrientation="portrait" tools:ignore="DiscouragedApi,LockedOrientationActivity" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

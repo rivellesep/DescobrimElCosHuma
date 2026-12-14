@@ -23,19 +23,22 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
 
     private int[] nomsParts = {
             R.string.paraula_cap, R.string.paraula_espatlla, R.string.paraula_pit, R.string.paraula_colze,
-            R.string.paraula_panxa, R.string.paraula_ma, R.string.paraula_cuixa, R.string.paraula_turmell
+            R.string.paraula_panxa, R.string.paraula_ma, R.string.paraula_cuixa, R.string.paraula_turmell,
+            R.string.paraula_coll, R.string.paraula_brac, R.string.paraula_genoll, R.string.paraula_peu
     };
     private int[] audiosParts = {
             R.raw.cap, R.raw.espatlla, R.raw.pit, R.raw.colze,
-            R.raw.panxa, R.raw.ma, R.raw.cuixa, R.raw.turmell
+            R.raw.panxa, R.raw.ma, R.raw.cuixa, R.raw.turmell,
+            R.raw.coll, R.raw.brac, R.raw.genoll, R.raw.peu
     };
-    private String[] clausParts = {"cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell"};
+    private String[] clausParts = {"cap", "espatlla", "pit", "colze", "panxa", "ma", "cuixa", "turmell", "coll", "brac", "genoll", "peu"};
+    private int[] totals = {4, 7, 12};
 
-    private CaixaCrayo[] punts = new CaixaCrayo[8];
-    private ImageView[] encertsPunts = new ImageView[8];
-    private View[] linies = new View[8];
-    private TextView[] etiquetes = new TextView[8];
-    private boolean[] relacionats = new boolean[8];
+    private CaixaCrayo[] punts = new CaixaCrayo[12];
+    private ImageView[] encertsPunts = new ImageView[12];
+    private View[] linies = new View[12];
+    private TextView[] etiquetes = new TextView[12];
+    private boolean[] relacionats = new boolean[12];
 
     private TextCrayo[] paraules = new TextCrayo[2];
     private int[] partDeParaula = {-1, -1};
@@ -77,6 +80,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         punts[5] = findViewById(R.id.puntMa);
         punts[6] = findViewById(R.id.puntCuixa);
         punts[7] = findViewById(R.id.puntTurmell);
+        punts[8] = findViewById(R.id.puntColl);
+        punts[9] = findViewById(R.id.puntBrac);
+        punts[10] = findViewById(R.id.puntGenoll);
+        punts[11] = findViewById(R.id.puntPeu);
 
         encertsPunts[0] = findViewById(R.id.encertCap);
         encertsPunts[1] = findViewById(R.id.encertEspatlla);
@@ -86,6 +93,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         encertsPunts[5] = findViewById(R.id.encertMa);
         encertsPunts[6] = findViewById(R.id.encertCuixa);
         encertsPunts[7] = findViewById(R.id.encertTurmell);
+        encertsPunts[8] = findViewById(R.id.encertColl);
+        encertsPunts[9] = findViewById(R.id.encertBrac);
+        encertsPunts[10] = findViewById(R.id.encertGenoll);
+        encertsPunts[11] = findViewById(R.id.encertPeu);
 
         linies[0] = findViewById(R.id.liniaCap);
         linies[1] = findViewById(R.id.liniaEspatlla);
@@ -95,6 +106,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         linies[5] = findViewById(R.id.liniaMa);
         linies[6] = findViewById(R.id.liniaCuixa);
         linies[7] = findViewById(R.id.liniaTurmell);
+        linies[8] = findViewById(R.id.liniaColl);
+        linies[9] = findViewById(R.id.liniaBrac);
+        linies[10] = findViewById(R.id.liniaGenoll);
+        linies[11] = findViewById(R.id.liniaPeu);
 
         etiquetes[0] = findViewById(R.id.etiquetaCap);
         etiquetes[1] = findViewById(R.id.etiquetaEspatlla);
@@ -104,6 +119,10 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         etiquetes[5] = findViewById(R.id.etiquetaMa);
         etiquetes[6] = findViewById(R.id.etiquetaCuixa);
         etiquetes[7] = findViewById(R.id.etiquetaTurmell);
+        etiquetes[8] = findViewById(R.id.etiquetaColl);
+        etiquetes[9] = findViewById(R.id.etiquetaBrac);
+        etiquetes[10] = findViewById(R.id.etiquetaGenoll);
+        etiquetes[11] = findViewById(R.id.etiquetaPeu);
 
         paraules[0] = findViewById(R.id.paraula1);
         paraules[1] = findViewById(R.id.paraula2);
@@ -153,11 +172,11 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
     private void prepararNivell() {
         for (int i = 0; i < punts.length; i++) {
             pendents.add(i);
-            Joc.aparicio(punts[i], i * 70);
+            Joc.aparicio(punts[i], i * 50);
         }
         Collections.shuffle(pendents);
 
-        total = nivell + 1;
+        total = totals[nivell - 1];
         while (pendents.size() > total) {
             pendents.remove(pendents.size() - 1);
         }
@@ -311,7 +330,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
 
         View linia = linies[part];
         linia.setVisibility(View.VISIBLE);
-        if (part == 1 || part == 7) {
+        if (part == 1 || part == 7 || part == 9 || part == 10 || part == 11) {
             linia.setPivotX(linia.getLayoutParams().width);
         } else {
             linia.setPivotX(0);
@@ -328,7 +347,7 @@ public class RelacionaActivity extends AppCompatActivity implements View.OnClick
         punt.getLocationOnScreen(pos);
         float centreX = pos[0] + punt.getWidth() / 2f;
         float centreY = pos[1] + punt.getHeight() / 2f;
-        float radi = 34 * getResources().getDisplayMetrics().density;
+        float radi = 26 * getResources().getDisplayMetrics().density;
         float dx = x - centreX;
         float dy = y - centreY;
         return dx * dx + dy * dy <= radi * radi;
